@@ -2039,7 +2039,13 @@ app.get('/', (c) => {
     }
     .th-live   { background: #7f0000; color: #ff6060; border: 1px solid #ff4040; }
     .th-new    { background: #5a4000; color: #d4af37; border: 1px solid #8b6914; }
-    .th-hiato  { background: #2a2a2a; color: #888; border: 1px solid #555; }
+    .th-hiato  { background: #2a2a2a; color: #888;    border: 1px solid #555;    }
+    .th-offline{ background: #1a1a1a; color: #666;    border: 1px solid #444;    }
+
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,60,60,0); opacity: 1; }
+      50%       { box-shadow: 0 0 8px 2px rgba(255,60,60,0.5); opacity: .85; }
+    }
 
     /* Foil shine */
     .th-front::after {
@@ -2139,7 +2145,7 @@ app.get('/', (c) => {
     <div class="tarot-grid-home">
 
       <!-- JURAKOTO & JUJU -->
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="jurakoto-juju">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
@@ -2163,7 +2169,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name">Jurakoto & Juju</div>
               <div class="th-alias">The Mad Scientists</div>
-              <span class="th-status th-live">● Live</span>
+              <span class="th-status th-live" data-badge>● Live</span>
             </div>
           </div>
           <div class="th-back">
@@ -2190,7 +2196,7 @@ app.get('/', (c) => {
       </div>
 
       <!-- MORA NIGHTSHADE -->
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="mora-nightshade">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
@@ -2215,7 +2221,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name">Mora Nightshade</div>
               <div class="th-alias">The Withered Rose</div>
-              <span class="th-status th-live">● Live</span>
+              <span class="th-status" data-badge>● Live</span>
             </div>
           </div>
           <div class="th-back">
@@ -2240,7 +2246,7 @@ app.get('/', (c) => {
       </div>
 
       <!-- CARVER GRIMWICK -->
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="carver-grimwick">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
@@ -2264,7 +2270,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name">Carver Grimwick</div>
               <div class="th-alias">The Chaos Spider</div>
-              <span class="th-status th-live">● Live</span>
+              <span class="th-status" data-badge>● Live</span>
             </div>
           </div>
           <div class="th-back">
@@ -2289,7 +2295,7 @@ app.get('/', (c) => {
       </div>
 
       <!-- THORN EVERBLOOM -->
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="thorn-everbloom">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
@@ -2314,7 +2320,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name">Thorn Everbloom</div>
               <div class="th-alias">The Garden Witch</div>
-              <span class="th-status th-hiato">◌ Hiatus</span>
+              <span class="th-status th-hiato" data-badge data-fixed>◌ Hiatus</span>
             </div>
           </div>
           <div class="th-back">
@@ -2346,7 +2352,7 @@ app.get('/', (c) => {
     <div class="tarot-grid-home">
 
       <!-- HEX DOLLMAKER -->
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="hex-dollmaker">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
@@ -2371,7 +2377,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name">Hex Dollmaker</div>
               <div class="th-alias">The Dream Thief</div>
-              <span class="th-status th-new">★ New</span>
+              <span class="th-status th-new" data-badge>★ New</span>
             </div>
           </div>
           <div class="th-back">
@@ -2396,7 +2402,7 @@ app.get('/', (c) => {
       </div>
 
       <!-- SABLE LUNARIS -->
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="sable-lunaris">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
@@ -2422,7 +2428,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name">Sable Lunaris</div>
               <div class="th-alias">The Moon Singer</div>
-              <span class="th-status th-new">★ New</span>
+              <span class="th-status th-new" data-badge>★ New</span>
             </div>
           </div>
           <div class="th-back">
@@ -2447,7 +2453,7 @@ app.get('/', (c) => {
       </div>
 
       <!-- VEX MIRRORBORN -->
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="vex-mirrorborn">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
@@ -2471,7 +2477,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name">Vex Mirrorborn</div>
               <div class="th-alias">The Silver Stage</div>
-              <span class="th-status th-new">★ New</span>
+              <span class="th-status th-new" data-badge>★ New</span>
             </div>
           </div>
           <div class="th-back">
@@ -2513,7 +2519,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name" style="color:rgba(212,175,55,.2);">???</div>
               <div class="th-alias" style="color:rgba(212,175,55,.15);">Identidade Redacted</div>
-              <span class="th-status th-new" style="opacity:.4;">Debut em breve</span>
+              <span class="th-status th-new" data-badge style="opacity:.4;">Debut em breve</span>
             </div>
           </div>
         </div>
@@ -2526,7 +2532,7 @@ app.get('/', (c) => {
   <div class="talents-panel" id="panel-all">
     <div class="tarot-grid-home">
 
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="jurakoto-juju">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
@@ -2561,7 +2567,7 @@ app.get('/', (c) => {
         </div>
       </div>
 
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="mora-nightshade">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
@@ -2576,7 +2582,7 @@ app.get('/', (c) => {
               <path d="M106 327 L110 320 L114 327" fill="#d4af37" fill-opacity=".5"/>
             </svg>
             <div class="th-numeral">✦ I ✦</div>
-            <div class="th-name-wrap"><div class="th-name">Mora Nightshade</div><div class="th-alias">Gen 1 · Horror</div><span class="th-status th-live">● Live</span></div>
+            <div class="th-name-wrap"><div class="th-name">Mora Nightshade</div><div class="th-alias">Gen 1 · Horror</div><span class="th-status th-live" data-badge>● Live</span></div>
           </div>
           <div class="th-back">
             <div class="th-back-top">✦ — I — ✦</div>
@@ -2596,7 +2602,7 @@ app.get('/', (c) => {
         </div>
       </div>
 
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="carver-grimwick">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
@@ -2611,7 +2617,7 @@ app.get('/', (c) => {
               <path d="M106 327 L110 320 L114 327" fill="#e06ad0" fill-opacity=".5"/>
             </svg>
             <div class="th-numeral">✦ III ✦</div>
-            <div class="th-name-wrap"><div class="th-name">Carver Grimwick</div><div class="th-alias">Gen 1 · Chaos</div><span class="th-status th-live">● Live</span></div>
+            <div class="th-name-wrap"><div class="th-name">Carver Grimwick</div><div class="th-alias">Gen 1 · Chaos</div><span class="th-status th-live" data-badge>● Live</span></div>
           </div>
           <div class="th-back">
             <div class="th-back-top">✦ — III — ✦</div>
@@ -2631,7 +2637,7 @@ app.get('/', (c) => {
         </div>
       </div>
 
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="thorn-everbloom">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
@@ -2666,7 +2672,7 @@ app.get('/', (c) => {
         </div>
       </div>
 
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="hex-dollmaker">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
@@ -2681,7 +2687,7 @@ app.get('/', (c) => {
               <path d="M106 327 L110 320 L114 327" fill="#bf7fff" fill-opacity=".5"/>
             </svg>
             <div class="th-numeral">✦ II ✦</div>
-            <div class="th-name-wrap"><div class="th-name">Hex Dollmaker</div><div class="th-alias">Gen 2 · Gothic</div><span class="th-status th-new">★ New</span></div>
+            <div class="th-name-wrap"><div class="th-name">Hex Dollmaker</div><div class="th-alias">Gen 2 · Gothic</div><span class="th-status th-new" data-badge>★ New</span></div>
           </div>
           <div class="th-back">
             <div class="th-back-top">✦ — II — ✦</div>
@@ -2701,7 +2707,7 @@ app.get('/', (c) => {
         </div>
       </div>
 
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="sable-lunaris">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
@@ -2716,7 +2722,7 @@ app.get('/', (c) => {
               <path d="M106 327 L110 320 L114 327" fill="#80b0ff" fill-opacity=".5"/>
             </svg>
             <div class="th-numeral">✦ IV ✦</div>
-            <div class="th-name-wrap"><div class="th-name">Sable Lunaris</div><div class="th-alias">Gen 2 · Music</div><span class="th-status th-new">★ New</span></div>
+            <div class="th-name-wrap"><div class="th-name">Sable Lunaris</div><div class="th-alias">Gen 2 · Music</div><span class="th-status th-new" data-badge>★ New</span></div>
           </div>
           <div class="th-back">
             <div class="th-back-top">✦ — IV — ✦</div>
@@ -2736,7 +2742,7 @@ app.get('/', (c) => {
         </div>
       </div>
 
-      <div class="th-scene reveal" onclick="flipTH(this)">
+      <div class="th-scene reveal" onclick="flipTH(this)" data-slug="vex-mirrorborn">
         <div class="th-card">
           <div class="th-front">
             <div class="th-art" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
@@ -2751,7 +2757,7 @@ app.get('/', (c) => {
               <path d="M106 327 L110 320 L114 327" fill="#c090ff" fill-opacity=".5"/>
             </svg>
             <div class="th-numeral">✦ VI ✦</div>
-            <div class="th-name-wrap"><div class="th-name">Vex Mirrorborn</div><div class="th-alias">Gen 2 · Theater</div><span class="th-status th-new">★ New</span></div>
+            <div class="th-name-wrap"><div class="th-name">Vex Mirrorborn</div><div class="th-alias">Gen 2 · Theater</div><span class="th-status th-new" data-badge>★ New</span></div>
           </div>
           <div class="th-back">
             <div class="th-back-top">✦ — VI — ✦</div>
@@ -2800,7 +2806,7 @@ app.get('/', (c) => {
     <div class="owners-grid">
 
       <!-- VIRØ-KXY — THE JOKER -->
-      <div class="owner-th-scene reveal" onclick="flipTH(this)">
+      <div class="owner-th-scene reveal" onclick="flipTH(this)" data-slug="virokxy">
         <div class="th-card">
           <!-- FRENTE -->
           <div class="th-front" style="border:2px solid #d4af37;">
@@ -2835,7 +2841,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name" style="font-size:.72rem;">VIRØ-KXY</div>
               <div class="th-alias">Fundadora &amp; CEO</div>
-              <span class="th-status th-live">● CEO</span>
+              <span class="th-status th-live" data-badge>● CEO</span>
             </div>
           </div>
           <!-- VERSO -->
@@ -2863,7 +2869,7 @@ app.get('/', (c) => {
       </div>
 
       <!-- DUQUESA — THE LOVERS -->
-      <div class="owner-th-scene reveal reveal-delay-2" onclick="flipTH(this)">
+      <div class="owner-th-scene reveal reveal-delay-2" onclick="flipTH(this)" data-slug="duquesa">
         <div class="th-card">
           <!-- FRENTE -->
           <div class="th-front" style="border:2px solid #9b1b6e;">
@@ -2896,7 +2902,7 @@ app.get('/', (c) => {
             <div class="th-name-wrap">
               <div class="th-name" style="font-size:.72rem;color:#e9d5ff;text-shadow:0 0 10px rgba(192,132,252,.5);">DUQUESA</div>
               <div class="th-alias" style="color:rgba(233,213,255,.5);">Co-Fundadora</div>
-              <span class="th-status th-new" style="background:#3b0764;color:#c084fc;border-color:#7c3aed;">● COO</span>
+              <span class="th-status th-new" data-badge style="background:#3b0764;color:#c084fc;border-color:#7c3aed;">● COO</span>
             </div>
           </div>
           <!-- VERSO -->
@@ -3497,6 +3503,58 @@ function switchTab(gen, btn) {
   }, 50);
 }
 
+// ===== LIVE STATUS — atualiza badges em tempo real =====
+(function initLiveStatus() {
+  // Classes e textos para cada estado
+  const STATE = {
+    live:   { cls: 'th-live',  text: '● Ao Vivo' },
+    offline:{ cls: 'th-new',   text: '◌ Offline'  },
+    hiatus: { cls: 'th-hiato', text: '◌ Hiatus'   },
+  }
+
+  // Slugs que são fixos (não verificar API)
+  const FIXED_SLUGS = new Set(['thorn-everbloom', 'em-breve', 'virokxy', 'duquesa'])
+
+  function applyStatus(slug, isLive) {
+    // Atualiza TODOS os cards com esse slug (repete em Gen1/Gen2/Todos)
+    document.querySelectorAll('[data-slug="' + slug + '"]').forEach(scene => {
+      const badge = scene.querySelector('[data-badge]')
+      if (!badge || badge.hasAttribute('data-fixed')) return
+
+      const s = isLive ? STATE.live : STATE.offline
+      badge.className = 'th-status ' + s.cls
+      badge.textContent = s.text
+
+      // Pulsa quando ao vivo
+      if (isLive) {
+        badge.style.animation = 'livePulse 1.8s ease-in-out infinite'
+      } else {
+        badge.style.animation = ''
+      }
+    })
+  }
+
+  async function fetchLiveStatus() {
+    try {
+      const res = await fetch('/api/live-status')
+      if (!res.ok) return
+      const json = await res.json()
+      if (!json.live) return
+
+      for (const [slug, isLive] of Object.entries(json.live)) {
+        if (FIXED_SLUGS.has(slug)) continue
+        applyStatus(slug, isLive)
+      }
+    } catch (e) {
+      // silencioso — badges ficam no estado padrão do HTML
+    }
+  }
+
+  // Executa na carga e refresca a cada 60s
+  fetchLiveStatus()
+  setInterval(fetchLiveStatus, 60_000)
+})()
+
 // ===== FLIP TH (tarot cards na home) =====
 function flipTH(scene) {
   const card = scene.querySelector('.th-card');
@@ -3934,6 +3992,115 @@ window.addEventListener('scroll', () => {
 
 </body>
 </html>`)
+})
+
+
+// =============================================
+// API /api/live-status — verifica quem está ao vivo
+// Twitch: Client Credentials OAuth (sem login de usuário)
+// TikTok: scraping server-side (sem CORS)
+// =============================================
+
+// Mapa de canais configurados: slug → { twitch?, tiktok? }
+const CHANNELS: Record<string, { twitch?: string; tiktok?: string }> = {
+  'virokxy':         { twitch: 'viroxynha',  tiktok: 'virokzynha' },
+  'jurakoto-juju':   {                        tiktok: 'jurakoto'   },
+  'mora-nightshade': {                                              },
+  'carver-grimwick': {                                              },
+  'thorn-everbloom': {                                              },
+  'hex-dollmaker':   {                                              },
+  'sable-lunaris':   {                                              },
+  'vex-mirrorborn':  {                                              },
+}
+
+// Cache em memória (60s) para evitar flood nas APIs
+let liveCache: { data: Record<string, boolean>; ts: number } | null = null
+const CACHE_TTL = 60_000 // 60 segundos
+
+async function getTwitchToken(clientId: string, clientSecret: string): Promise<string | null> {
+  try {
+    const res = await fetch('https://id.twitch.tv/oauth2/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `client_id=${clientId}&client_secret=${clientSecret}&grant_type=client_credentials`
+    })
+    if (!res.ok) return null
+    const json = await res.json() as { access_token?: string }
+    return json.access_token ?? null
+  } catch { return null }
+}
+
+async function checkTwitchLive(logins: string[], clientId: string, token: string): Promise<Set<string>> {
+  if (!logins.length) return new Set()
+  try {
+    const params = logins.map(l => `user_login=${encodeURIComponent(l)}`).join('&')
+    const res = await fetch(`https://api.twitch.tv/helix/streams?${params}`, {
+      headers: {
+        'Client-ID': clientId,
+        'Authorization': `Bearer ${token}`
+      }
+    })
+    if (!res.ok) return new Set()
+    const json = await res.json() as { data: Array<{ user_login: string; type: string }> }
+    return new Set(json.data.filter(s => s.type === 'live').map(s => s.user_login.toLowerCase()))
+  } catch { return new Set() }
+}
+
+async function checkTikTokLive(username: string): Promise<boolean> {
+  try {
+    const res = await fetch(`https://www.tiktok.com/@${username}/live`, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36',
+        'Accept-Language': 'pt-BR,pt;q=0.9'
+      },
+      redirect: 'follow'
+    })
+    if (!res.ok) return false
+    const html = await res.text()
+    // TikTok injeta "isLiveBroadcast":true quando está ao vivo
+    return html.includes('"isLiveBroadcast":true') || html.includes('isLiveBroadcast&quot;:true')
+  } catch { return false }
+}
+
+app.get('/api/live-status', async (c) => {
+  // Retorna cache se ainda válido
+  if (liveCache && Date.now() - liveCache.ts < CACHE_TTL) {
+    return c.json({ ok: true, live: liveCache.data, cached: true })
+  }
+
+  const env = c.env as { TWITCH_CLIENT_ID?: string; TWITCH_CLIENT_SECRET?: string }
+  const clientId     = env.TWITCH_CLIENT_ID     ?? ''
+  const clientSecret = env.TWITCH_CLIENT_SECRET ?? ''
+
+  const result: Record<string, boolean> = {}
+  for (const slug of Object.keys(CHANNELS)) result[slug] = false
+
+  // --- Twitch ---
+  const twitchLogins = Object.entries(CHANNELS)
+    .filter(([, v]) => v.twitch)
+    .map(([slug, v]) => ({ slug, login: v.twitch! }))
+
+  if (clientId && clientSecret && twitchLogins.length) {
+    const token = await getTwitchToken(clientId, clientSecret)
+    if (token) {
+      const liveLogins = await checkTwitchLive(twitchLogins.map(t => t.login), clientId, token)
+      for (const { slug, login } of twitchLogins) {
+        if (liveLogins.has(login.toLowerCase())) result[slug] = true
+      }
+    }
+  }
+
+  // --- TikTok (só verifica quem ainda não foi marcado live via Twitch) ---
+  const tiktokEntries = Object.entries(CHANNELS).filter(([slug, v]) => v.tiktok && !result[slug])
+  await Promise.all(
+    tiktokEntries.map(async ([slug, v]) => {
+      const isLive = await checkTikTokLive(v.tiktok!)
+      if (isLive) result[slug] = true
+    })
+  )
+
+  liveCache = { data: result, ts: Date.now() }
+  return c.json({ ok: true, live: result, cached: false })
 })
 
 // =============================================
