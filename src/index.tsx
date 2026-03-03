@@ -839,6 +839,293 @@ app.get('/', (c) => {
       cursor: not-allowed;
     }
 
+    /* ===== TALENTS SECTION ===== */
+    #talents {
+      padding: 8rem 2rem;
+      background: var(--midnight);
+    }
+    .talents-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1px solid rgba(212,175,55,0.15);
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    .talents-tab {
+      flex: 1;
+      padding: 0.7rem 1.5rem;
+      background: transparent;
+      border: none;
+      color: rgba(245,240,232,0.4);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .talents-tab.active {
+      background: linear-gradient(135deg, rgba(155,27,110,0.3), rgba(74,14,120,0.2));
+      color: var(--gold);
+    }
+    .talents-tab::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .talents-tab.active::after { transform: scaleX(1); }
+    .talents-panel { display: none; }
+    .talents-panel.active { display: block; }
+
+    /* ===== STAFF SECTION ===== */
+    #staff {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, var(--midnight) 0%, rgba(26,0,48,0.5) 50%, var(--midnight) 100%);
+    }
+    .staff-intro {
+      max-width: 700px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+    .staff-intro p {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.6);
+      line-height: 1.8;
+    }
+    .staff-owners {
+      max-width: 1100px;
+      margin: 0 auto 5rem;
+    }
+    .staff-owners-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .staff-owners-title::before, .staff-owners-title::after {
+      content: '';
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(to right, transparent, rgba(212,175,55,0.4));
+    }
+    .staff-owners-title::after { transform: scaleX(-1); }
+    .owners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .owner-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(139,0,0,0.12), rgba(74,14,120,0.18), rgba(13,0,24,0.9));
+      border: 1px solid rgba(212,175,55,0.2);
+      padding: 2.5rem;
+      display: flex;
+      gap: 1.8rem;
+      align-items: flex-start;
+      transition: all 0.4s;
+      overflow: hidden;
+    }
+    .owner-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--magenta), var(--blood));
+    }
+    .owner-card::after {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(212,175,55,0.04), transparent);
+      pointer-events: none;
+    }
+    .owner-card:hover {
+      border-color: rgba(212,175,55,0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.07);
+    }
+    .owner-avatar {
+      width: 90px; height: 90px;
+      flex-shrink: 0;
+      border: 2px solid rgba(212,175,55,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.2rem;
+      background: linear-gradient(135deg, rgba(74,14,120,0.5), rgba(139,0,0,0.3));
+      position: relative;
+      filter: drop-shadow(0 0 15px rgba(212,175,55,0.2));
+    }
+    .owner-crown {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      filter: drop-shadow(0 0 6px rgba(212,175,55,0.8));
+    }
+    .owner-body { flex: 1; }
+    .owner-role {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .owner-role-dot {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .owner-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .owner-handle {
+      font-family: 'Crimson Text', serif;
+      font-style: italic;
+      color: rgba(212,175,55,0.6);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .owner-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.65);
+      margin-bottom: 1.2rem;
+    }
+    .owner-skills {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .skill-tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border: 1px solid rgba(212,175,55,0.25);
+      color: rgba(212,175,55,0.7);
+      background: rgba(212,175,55,0.05);
+    }
+    .owner-socials {
+      display: flex; gap: 0.6rem;
+    }
+
+    /* Staff Team Grid */
+    .staff-team {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .team-dept {
+      margin-bottom: 3.5rem;
+    }
+    .dept-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .dept-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(212,175,55,0.15), transparent);
+    }
+    .dept-icon { color: var(--gold); }
+    .team-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .staff-card {
+      background: rgba(13,0,24,0.7);
+      border: 1px solid rgba(212,175,55,0.08);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .staff-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(155,27,110,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .staff-card:hover {
+      border-color: rgba(212,175,55,0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .staff-card:hover::before { opacity: 1; }
+    .staff-avatar-sm {
+      width: 52px; height: 52px;
+      flex-shrink: 0;
+      border: 1px solid rgba(212,175,55,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      background: rgba(74,14,120,0.2);
+    }
+    .staff-info { flex: 1; }
+    .staff-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.8rem;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+    .staff-role-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+      margin-bottom: 0.5rem;
+    }
+    .staff-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+    .status-online .status-dot { background: #4ade80; box-shadow: 0 0 6px rgba(74,222,128,0.6); }
+    .status-busy .status-dot { background: #facc15; box-shadow: 0 0 6px rgba(250,204,21,0.6); }
+    .status-away .status-dot { background: var(--silver); }
+    .status-online { color: #4ade80; }
+    .status-busy { color: #facc15; }
+    .status-away { color: var(--silver); }
+
     /* ===== STREAM SCHEDULE ===== */
     #schedule {
       padding: 8rem 2rem;
@@ -1280,7 +1567,8 @@ app.get('/', (c) => {
 <!-- Mobile Nav -->
 <div class="mobile-nav" id="mobileNav">
   <a href="#lore" onclick="closeMobile()">Lore</a>
-  <a href="#roster" onclick="closeMobile()">Roster</a>
+  <a href="#talents" onclick="closeMobile()">Talents</a>
+  <a href="#staff" onclick="closeMobile()">Staff</a>
   <a href="#wonderland" onclick="closeMobile()">Wonderland</a>
   <a href="#schedule" onclick="closeMobile()">Schedule</a>
   <a href="#auditions" onclick="closeMobile()">Audições</a>
@@ -1292,7 +1580,8 @@ app.get('/', (c) => {
   <a href="#" class="nav-logo">✦ The Cursed Bunnies</a>
   <ul class="nav-links">
     <li><a href="#lore">Lore</a></li>
-    <li><a href="#roster">Roster</a></li>
+    <li><a href="#talents">Talents</a></li>
+    <li><a href="#staff">Staff</a></li>
     <li><a href="#wonderland">Wonderland</a></li>
     <li><a href="#schedule">Schedule</a></li>
     <li><a href="#auditions">Audições</a></li>
@@ -1425,149 +1714,502 @@ app.get('/', (c) => {
   </div>
 </section>
 
-<!-- ===== ROSTER ===== -->
-<section id="roster">
+<!-- ===== TALENTS ===== -->
+<section id="talents">
   <div class="section-header reveal">
-    <span class="section-tag">✦ Nosso Elenco</span>
+    <span class="section-tag">✦ Nossos Talentos</span>
     <h2 class="section-title">Os Amaldiçoados</h2>
     <div class="section-line"><i class="fas fa-skull"></i></div>
+    <p style="font-family:'Crimson Text',serif;font-style:italic;color:rgba(245,240,232,0.5);margin-top:1rem;font-size:1rem;">
+      Cada um carregando uma maldição única. Clique para conhecer sua história.
+    </p>
   </div>
 
-  <div class="roster-grid">
-    <!-- Card 1 -->
-    <div class="vtuber-card reveal" onclick="openModal('mora')">
-      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(139,0,0,0.3), rgba(74,14,120,0.4));">
-        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(139,0,0,0.2), transparent);"></div>
-        <span class="vtuber-emoji">🐰</span>
-        <span class="vtuber-badge badge-live">● Live</span>
+  <!-- Tabs -->
+  <div class="talents-tabs reveal">
+    <button class="talents-tab active" onclick="switchTab('gen1', this)">✦ 1ª Geração</button>
+    <button class="talents-tab" onclick="switchTab('gen2', this)">✦ 2ª Geração</button>
+    <button class="talents-tab" onclick="switchTab('all', this)">✦ Todos</button>
+  </div>
+
+  <!-- GEN 1 -->
+  <div class="talents-panel active" id="panel-gen1">
+    <div class="roster-grid">
+      <div class="vtuber-card reveal" onclick="openModal('mora')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(139,0,0,0.3),rgba(74,14,120,0.4));">
+          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(139,0,0,0.2),transparent);"></div>
+          <span class="vtuber-emoji">🐰</span>
+          <span class="vtuber-badge badge-live">● Live</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Mora Nightshade</div>
+          <div class="vtuber-alias">"A Rainha Sem Coração"</div>
+          <div class="vtuber-tags"><span class="tag">RPG</span><span class="tag">Horror</span><span class="tag">ASMR</span></div>
+          <div class="vtuber-social">
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="vtuber-sub"><span class="sub-count">487K</span> assinantes</div>
+        </div>
       </div>
-      <div class="vtuber-info">
-        <div class="vtuber-name">Mora Nightshade</div>
-        <div class="vtuber-alias">"A Rainha Sem Coração"</div>
-        <div class="vtuber-tags">
-          <span class="tag">RPG</span>
-          <span class="tag">Horror</span>
-          <span class="tag">ASMR</span>
+
+      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('carver')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(100,0,80,0.4),rgba(50,0,90,0.5));">
+          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(100,0,80,0.3),transparent);"></div>
+          <span class="vtuber-emoji">🕷️</span>
+          <span class="vtuber-badge badge-live">● Live</span>
         </div>
-        <div class="vtuber-social">
-          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Carver Grimwick</div>
+          <div class="vtuber-alias">"O Escultor de Pesadelos"</div>
+          <div class="vtuber-tags"><span class="tag">FPS</span><span class="tag">Chaotic</span><span class="tag">Músico</span></div>
+          <div class="vtuber-social">
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="vtuber-sub"><span class="sub-count">321K</span> assinantes</div>
         </div>
-        <div class="vtuber-sub"><span class="sub-count">487K</span> assinantes</div>
+      </div>
+
+      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('thorn')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(20,60,0,0.3),rgba(50,20,80,0.4));">
+          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(20,80,0,0.2),transparent);"></div>
+          <span class="vtuber-emoji">🌹</span>
+          <span class="vtuber-badge badge-hiatus">◌ Hiatus</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Thorn Everbloom</div>
+          <div class="vtuber-alias">"A Jardineira do Caos"</div>
+          <div class="vtuber-tags"><span class="tag">Cozy</span><span class="tag">Nature</span><span class="tag">Art</span></div>
+          <div class="vtuber-social">
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="vtuber-sub"><span class="sub-count">89K</span> assinantes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GEN 2 -->
+  <div class="talents-panel" id="panel-gen2">
+    <div class="roster-grid">
+      <div class="vtuber-card reveal" onclick="openModal('hex')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(74,14,120,0.4),rgba(30,0,60,0.5));">
+          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(74,14,120,0.3),transparent);"></div>
+          <span class="vtuber-emoji">🦇</span>
+          <span class="vtuber-badge badge-new">★ New</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Hex Dollmaker</div>
+          <div class="vtuber-alias">"A Costureira dos Sonhos"</div>
+          <div class="vtuber-tags"><span class="tag">Criativo</span><span class="tag">Minecraft</span><span class="tag">Lore</span></div>
+          <div class="vtuber-social">
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="vtuber-sub"><span class="sub-count">203K</span> assinantes</div>
+        </div>
+      </div>
+
+      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('sable')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(0,30,60,0.5),rgba(74,14,120,0.3));">
+          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(0,50,100,0.2),transparent);"></div>
+          <span class="vtuber-emoji">🌙</span>
+          <span class="vtuber-badge badge-new">★ New</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Sable Lunaris</div>
+          <div class="vtuber-alias">"A Cantora da Lua Negra"</div>
+          <div class="vtuber-tags"><span class="tag">Karaokê</span><span class="tag">VN</span><span class="tag">Cute</span></div>
+          <div class="vtuber-social">
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="vtuber-sub"><span class="sub-count">156K</span> assinantes</div>
+        </div>
+      </div>
+
+      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('vex')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(50,0,80,0.5),rgba(80,20,0,0.3));">
+          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(80,0,120,0.2),transparent);"></div>
+          <span class="vtuber-emoji">🎭</span>
+          <span class="vtuber-badge badge-new">★ New</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Vex Mirrorborn</div>
+          <div class="vtuber-alias">"O Ator do Lado Sombrio"</div>
+          <div class="vtuber-tags"><span class="tag">Roleplay</span><span class="tag">Debate</span><span class="tag">IRL</span></div>
+          <div class="vtuber-social">
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="vtuber-sub"><span class="sub-count">71K</span> assinantes</div>
+        </div>
+      </div>
+
+      <!-- TEASER -->
+      <div class="vtuber-card reveal reveal-delay-3" style="cursor:default;">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(13,0,24,0.9),rgba(26,0,48,0.8));">
+          <span style="font-size:5rem;opacity:0.1;">?</span>
+          <span class="vtuber-badge badge-new" style="top:50%;right:50%;transform:translate(50%,-50%);">Em Breve</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name" style="color:rgba(245,240,232,0.15);">???</div>
+          <div class="vtuber-alias" style="color:rgba(212,175,55,0.15);">"Identidade Redacted"</div>
+          <div class="vtuber-sub" style="color:var(--gold);font-style:italic;">Debut em breve...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL -->
+  <div class="talents-panel" id="panel-all">
+    <div class="roster-grid">
+      <div class="vtuber-card reveal" onclick="openModal('mora')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(139,0,0,0.3),rgba(74,14,120,0.4));">
+          <span class="vtuber-emoji">🐰</span><span class="vtuber-badge badge-live">● Live</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Mora Nightshade</div>
+          <div class="vtuber-alias">"A Rainha Sem Coração"</div>
+          <div class="vtuber-tags"><span class="tag">Gen 1</span><span class="tag">RPG</span><span class="tag">Horror</span></div>
+          <div class="vtuber-sub"><span class="sub-count">487K</span> assinantes</div>
+        </div>
+      </div>
+      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('carver')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(100,0,80,0.4),rgba(50,0,90,0.5));">
+          <span class="vtuber-emoji">🕷️</span><span class="vtuber-badge badge-live">● Live</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Carver Grimwick</div>
+          <div class="vtuber-alias">"O Escultor de Pesadelos"</div>
+          <div class="vtuber-tags"><span class="tag">Gen 1</span><span class="tag">FPS</span><span class="tag">Músico</span></div>
+          <div class="vtuber-sub"><span class="sub-count">321K</span> assinantes</div>
+        </div>
+      </div>
+      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('thorn')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(20,60,0,0.3),rgba(50,20,80,0.4));">
+          <span class="vtuber-emoji">🌹</span><span class="vtuber-badge badge-hiatus">◌ Hiatus</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Thorn Everbloom</div>
+          <div class="vtuber-alias">"A Jardineira do Caos"</div>
+          <div class="vtuber-tags"><span class="tag">Gen 1</span><span class="tag">Art</span><span class="tag">Cozy</span></div>
+          <div class="vtuber-sub"><span class="sub-count">89K</span> assinantes</div>
+        </div>
+      </div>
+      <div class="vtuber-card reveal reveal-delay-3" onclick="openModal('hex')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(74,14,120,0.4),rgba(30,0,60,0.5));">
+          <span class="vtuber-emoji">🦇</span><span class="vtuber-badge badge-new">★ New</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Hex Dollmaker</div>
+          <div class="vtuber-alias">"A Costureira dos Sonhos"</div>
+          <div class="vtuber-tags"><span class="tag">Gen 2</span><span class="tag">Criativo</span><span class="tag">Lore</span></div>
+          <div class="vtuber-sub"><span class="sub-count">203K</span> assinantes</div>
+        </div>
+      </div>
+      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('sable')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(0,30,60,0.5),rgba(74,14,120,0.3));">
+          <span class="vtuber-emoji">🌙</span><span class="vtuber-badge badge-new">★ New</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Sable Lunaris</div>
+          <div class="vtuber-alias">"A Cantora da Lua Negra"</div>
+          <div class="vtuber-tags"><span class="tag">Gen 2</span><span class="tag">Karaokê</span><span class="tag">VN</span></div>
+          <div class="vtuber-sub"><span class="sub-count">156K</span> assinantes</div>
+        </div>
+      </div>
+      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('vex')">
+        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(50,0,80,0.5),rgba(80,20,0,0.3));">
+          <span class="vtuber-emoji">🎭</span><span class="vtuber-badge badge-new">★ New</span>
+        </div>
+        <div class="vtuber-info">
+          <div class="vtuber-name">Vex Mirrorborn</div>
+          <div class="vtuber-alias">"O Ator do Lado Sombrio"</div>
+          <div class="vtuber-tags"><span class="tag">Gen 2</span><span class="tag">Roleplay</span><span class="tag">Debate</span></div>
+          <div class="vtuber-sub"><span class="sub-count">71K</span> assinantes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STAFF ===== -->
+<section id="staff">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Por Trás do Espelho</span>
+    <h2 class="section-title">A Corte Oculta</h2>
+    <div class="section-line"><i class="fas fa-crown"></i></div>
+  </div>
+
+  <div class="staff-intro reveal">
+    <p>
+      Por trás de cada stream, cada debut e cada momento mágico existe uma equipe que vive
+      no lado mais sombrio do Wonderland — trabalhando nas sombras para que a magia nunca pare.
+      Conheça os arquitetos do caos.
+    </p>
+  </div>
+
+  <!-- OWNERS -->
+  <div class="staff-owners">
+    <div class="staff-owners-title reveal">
+      <i class="fas fa-crown" style="color:var(--gold);"></i>
+      Fundadoras &amp; Donas
+    </div>
+    <div class="owners-grid">
+
+      <div class="owner-card reveal">
+        <div class="owner-avatar">
+          👑
+          <span class="owner-crown">♛</span>
+        </div>
+        <div class="owner-body">
+          <div class="owner-role"><span class="owner-role-dot"></span>CEO &amp; Fundadora</div>
+          <div class="owner-name">Vesper Blackwood</div>
+          <div class="owner-handle">@VesperTCB</div>
+          <p class="owner-desc">
+            A visionária que sonhou com o Wonderland e o transformou em realidade. Gerencia toda a estratégia da agência, cuida do bem-estar dos talentos e mantém a visão artística da TCB intacta — com muito chá preto e pouco sono.
+          </p>
+          <div class="owner-skills">
+            <span class="skill-tag">Gestão</span>
+            <span class="skill-tag">Visão Criativa</span>
+            <span class="skill-tag">Talent Care</span>
+            <span class="skill-tag">Estratégia</span>
+          </div>
+          <div class="owner-socials">
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="owner-card reveal reveal-delay-2">
+        <div class="owner-avatar">
+          🌙
+          <span class="owner-crown">♛</span>
+        </div>
+        <div class="owner-body">
+          <div class="owner-role"><span class="owner-role-dot"></span>COO &amp; Co-Fundadora</div>
+          <div class="owner-name">Nyx Ravenmoor</div>
+          <div class="owner-handle">@NyxTCB</div>
+          <p class="owner-desc">
+            A engrenagem que faz a máquina girar. Responsável pelas operações do dia a dia, contratos, parcerias e pelos planos mais loucos que a TCB já colocou em prática. Se tem um evento happening, é obra da Nyx.
+          </p>
+          <div class="owner-skills">
+            <span class="skill-tag">Operações</span>
+            <span class="skill-tag">Parcerias</span>
+            <span class="skill-tag">Eventos</span>
+            <span class="skill-tag">Contratos</span>
+          </div>
+          <div class="owner-socials">
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TEAM DEPARTMENTS -->
+  <div class="staff-team">
+
+    <!-- Produção & Tech -->
+    <div class="team-dept reveal">
+      <div class="dept-title">
+        <span class="dept-icon"><i class="fas fa-cog"></i></span>
+        Produção &amp; Tecnologia
+      </div>
+      <div class="team-row">
+        <div class="staff-card">
+          <div class="staff-avatar-sm">⚙️</div>
+          <div class="staff-info">
+            <div class="staff-name">Orin Ashveil</div>
+            <div class="staff-role-tag">Diretor de Produção</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">💻</div>
+          <div class="staff-info">
+            <div class="staff-name">Lyra Codevane</div>
+            <div class="staff-role-tag">Engenheira de Stream</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">🎬</div>
+          <div class="staff-info">
+            <div class="staff-name">Dusk Reel</div>
+            <div class="staff-role-tag">Editor de Vídeo</div>
+            <div class="staff-status status-busy"><span class="status-dot"></span>Editando</div>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">🔊</div>
+          <div class="staff-info">
+            <div class="staff-name">Echos Null</div>
+            <div class="staff-role-tag">Engenheiro de Áudio</div>
+            <div class="staff-status status-away"><span class="status-dot"></span>Away</div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Card 2 -->
-    <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('hex')">
-      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(74,14,120,0.4), rgba(30,0,60,0.5));">
-        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(74,14,120,0.3), transparent);"></div>
-        <span class="vtuber-emoji">🦇</span>
-        <span class="vtuber-badge badge-new">★ New</span>
+    <!-- Arte & Design -->
+    <div class="team-dept reveal">
+      <div class="dept-title">
+        <span class="dept-icon"><i class="fas fa-palette"></i></span>
+        Arte &amp; Design
       </div>
-      <div class="vtuber-info">
-        <div class="vtuber-name">Hex Dollmaker</div>
-        <div class="vtuber-alias">"A Costureira dos Sonhos"</div>
-        <div class="vtuber-tags">
-          <span class="tag">Criativo</span>
-          <span class="tag">Minecraft</span>
-          <span class="tag">Lore</span>
+      <div class="team-row">
+        <div class="staff-card">
+          <div class="staff-avatar-sm">🎨</div>
+          <div class="staff-info">
+            <div class="staff-name">Crimson Sketch</div>
+            <div class="staff-role-tag">Diretora de Arte</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
         </div>
-        <div class="vtuber-social">
-          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">✏️</div>
+          <div class="staff-info">
+            <div class="staff-name">Wren Inkblot</div>
+            <div class="staff-role-tag">Illustradora de Modelos</div>
+            <div class="staff-status status-busy"><span class="status-dot"></span>Desenhando</div>
+          </div>
         </div>
-        <div class="vtuber-sub"><span class="sub-count">203K</span> assinantes</div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">🌙</div>
+          <div class="staff-info">
+            <div class="staff-name">Mori Graphix</div>
+            <div class="staff-role-tag">Designer Gráfico</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">🖥️</div>
+          <div class="staff-info">
+            <div class="staff-name">Pixel Grave</div>
+            <div class="staff-role-tag">Rigger 2D / Live2D</div>
+            <div class="staff-status status-busy"><span class="status-dot"></span>Rigging</div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Card 3 -->
-    <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('carver')">
-      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(100,0,80,0.4), rgba(50,0,90,0.5));">
-        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(100,0,80,0.3), transparent);"></div>
-        <span class="vtuber-emoji">🕷️</span>
-        <span class="vtuber-badge badge-live">● Live</span>
+    <!-- Comunidade & Social -->
+    <div class="team-dept reveal">
+      <div class="dept-title">
+        <span class="dept-icon"><i class="fas fa-users"></i></span>
+        Comunidade &amp; Social Media
       </div>
-      <div class="vtuber-info">
-        <div class="vtuber-name">Carver Grimwick</div>
-        <div class="vtuber-alias">"O Escultor de Pesadelos"</div>
-        <div class="vtuber-tags">
-          <span class="tag">FPS</span>
-          <span class="tag">Chaotic</span>
-          <span class="tag">Músico</span>
+      <div class="team-row">
+        <div class="staff-card">
+          <div class="staff-avatar-sm">💬</div>
+          <div class="staff-info">
+            <div class="staff-name">Ember Wildfire</div>
+            <div class="staff-role-tag">Community Manager</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
         </div>
-        <div class="vtuber-social">
-          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">📱</div>
+          <div class="staff-info">
+            <div class="staff-name">Zara Voidpost</div>
+            <div class="staff-role-tag">Social Media Manager</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Postando</div>
+          </div>
         </div>
-        <div class="vtuber-sub"><span class="sub-count">321K</span> assinantes</div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">🛡️</div>
+          <div class="staff-info">
+            <div class="staff-name">Rune Moderaux</div>
+            <div class="staff-role-tag">Head Moderador</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">📝</div>
+          <div class="staff-info">
+            <div class="staff-name">Lore Keeper Ash</div>
+            <div class="staff-role-tag">Escritor de Lore</div>
+            <div class="staff-status status-away"><span class="status-dot"></span>Escrevendo</div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Card 4 -->
-    <div class="vtuber-card reveal reveal-delay-3" onclick="openModal('sable')">
-      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(0,30,60,0.5), rgba(74,14,120,0.3));">
-        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(0,50,100,0.2), transparent);"></div>
-        <span class="vtuber-emoji">🌙</span>
-        <span class="vtuber-badge badge-new">★ New</span>
+    <!-- ADM & Suporte -->
+    <div class="team-dept reveal">
+      <div class="dept-title">
+        <span class="dept-icon"><i class="fas fa-briefcase"></i></span>
+        Administração &amp; Suporte
       </div>
-      <div class="vtuber-info">
-        <div class="vtuber-name">Sable Lunaris</div>
-        <div class="vtuber-alias">"A Cantora da Lua Negra"</div>
-        <div class="vtuber-tags">
-          <span class="tag">Karaokê</span>
-          <span class="tag">VN</span>
-          <span class="tag">Cute</span>
+      <div class="team-row">
+        <div class="staff-card">
+          <div class="staff-avatar-sm">📋</div>
+          <div class="staff-info">
+            <div class="staff-name">Vale Ironquill</div>
+            <div class="staff-role-tag">Talent Manager</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
         </div>
-        <div class="vtuber-social">
-          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">💰</div>
+          <div class="staff-info">
+            <div class="staff-name">Coins Darkledger</div>
+            <div class="staff-role-tag">Financeiro</div>
+            <div class="staff-status status-away"><span class="status-dot"></span>Away</div>
+          </div>
         </div>
-        <div class="vtuber-sub"><span class="sub-count">156K</span> assinantes</div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">🤝</div>
+          <div class="staff-info">
+            <div class="staff-name">Pact Holloway</div>
+            <div class="staff-role-tag">Parcerias &amp; Sponsors</div>
+            <div class="staff-status status-busy"><span class="status-dot"></span>Em reunião</div>
+          </div>
+        </div>
+        <div class="staff-card">
+          <div class="staff-avatar-sm">📦</div>
+          <div class="staff-info">
+            <div class="staff-name">Merch Thornback</div>
+            <div class="staff-role-tag">Coord. de Merch</div>
+            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Card 5 -->
-    <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('thorn')">
-      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(20,60,0,0.3), rgba(50,20,80,0.4));">
-        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(20,80,0,0.2), transparent);"></div>
-        <span class="vtuber-emoji">🌹</span>
-        <span class="vtuber-badge badge-hiatus">◌ Hiatus</span>
-      </div>
-      <div class="vtuber-info">
-        <div class="vtuber-name">Thorn Everbloom</div>
-        <div class="vtuber-alias">"A Jardineira do Caos"</div>
-        <div class="vtuber-tags">
-          <span class="tag">Cozy</span>
-          <span class="tag">Nature</span>
-          <span class="tag">Art</span>
-        </div>
-        <div class="vtuber-social">
-          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
-        </div>
-        <div class="vtuber-sub"><span class="sub-count">89K</span> assinantes</div>
-      </div>
-    </div>
+  </div>
 
-    <!-- Card 6 - TEASER -->
-    <div class="vtuber-card reveal reveal-delay-2" style="cursor: default;">
-      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(13,0,24,0.9), rgba(26,0,48,0.8));">
-        <span style="font-size:5rem; opacity:0.15;">?</span>
-        <span class="vtuber-badge badge-new" style="top:50%;right:50%;transform:translate(50%,-50%);">Em Breve</span>
-      </div>
-      <div class="vtuber-info">
-        <div class="vtuber-name" style="color:rgba(245,240,232,0.2);">???</div>
-        <div class="vtuber-alias" style="color:rgba(212,175,55,0.2);">"Identidade Redacted"</div>
-        <div class="vtuber-tags">
-          <span class="tag" style="opacity:0.2;">???</span>
-        </div>
-        <div class="vtuber-sub" style="color:var(--gold);font-style:italic;">Debut em breve...</div>
-      </div>
+  <!-- Join Staff CTA -->
+  <div class="reveal" style="text-align:center;margin-top:4rem;">
+    <div style="
+      display:inline-block;
+      padding:2.5rem 3rem;
+      border:1px solid rgba(212,175,55,0.15);
+      background:linear-gradient(135deg,rgba(26,0,48,0.5),rgba(13,0,24,0.8));
+      max-width:550px;
+      width:100%;
+    ">
+      <span style="font-size:2rem;">🐇</span>
+      <h3 style="font-family:'Cinzel Decorative',serif;font-size:1.1rem;color:var(--gold);margin:0.8rem 0 0.5rem;">Quer trabalhar no Wonderland?</h3>
+      <p style="font-family:'Crimson Text',serif;font-style:italic;color:rgba(245,240,232,0.55);font-size:0.95rem;margin-bottom:1.5rem;line-height:1.6;">
+        Sempre buscamos pessoas apaixonadas por VTubers e cultura digital para compor nossa equipe de bastidores.
+      </p>
+      <a href="mailto:staff@tcbagency.com" class="btn-secondary" style="font-size:0.75rem;padding:0.7rem 2rem;">
+        <i class="fas fa-envelope"></i> &nbsp;staff@tcbagency.com
+      </a>
     </div>
   </div>
 </section>
@@ -1956,7 +2598,8 @@ app.get('/', (c) => {
       <h4>Agência</h4>
       <ul>
         <li><a href="#lore">Sobre nós</a></li>
-        <li><a href="#roster">Nosso Elenco</a></li>
+        <li><a href="#talents">Nossos Talents</a></li>
+        <li><a href="#staff">Equipe Staff</a></li>
         <li><a href="#auditions">Audições</a></li>
         <li><a href="#merch">Merch Store</a></li>
         <li><a href="#">Parcerias</a></li>
@@ -2035,6 +2678,20 @@ app.get('/', (c) => {
 
 <!-- ===== SCRIPTS ===== -->
 <script>
+// ===== TALENTS TABS =====
+function switchTab(gen, btn) {
+  document.querySelectorAll('.talents-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.talents-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + gen).classList.add('active');
+  // Re-trigger reveal for newly shown cards
+  setTimeout(() => {
+    document.querySelectorAll('#panel-' + gen + ' .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  }, 50);
+}
+
 // ===== CURSOR =====
 const cursor = document.getElementById('cursor');
 const cursorDot = document.getElementById('cursorDot');
@@ -2174,6 +2831,12 @@ const vtubers = {
     tags: ['Cozy', 'Nature', 'Art', 'ASMR Botânico', 'Tranquilo'],
     desc: 'Thorn cultiva rosas negras e ervas que não deveriam existir em seu jardim além do espelho. Atualmente em hiatus para curar uma "maldição sazonal" (ela diz que está bem, prometeu voltar na primavera do Wonderland). Suas streams cozy são um oásis de calma dentro do caos usual das TCBs.',
     subs: '89K', debut: 'Maio 2024', color: '#143c00'
+  },
+  vex: {
+    emoji: '🎭', name: 'Vex Mirrorborn', alias: '"O Ator do Lado Sombrio"',
+    tags: ['Roleplay', 'Debate', 'IRL', 'Psicologia', 'Dark Comedy'],
+    desc: 'Vex emergiu do espelho como um reflexo distorcido — igual ao original, mas com todos os defeitos exagerados e uma risada que faz a audiência pensar se está rindo com ele ou sendo caçoada. Seus streams de roleplay e debates filosóficos constroem uma atmosfera única onde horror psicológico encontra humor negro.',
+    subs: '71K', debut: 'Novembro 2024', color: '#320050'
   }
 };
 
