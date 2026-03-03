@@ -1215,15 +1215,18 @@ app.get('/', (c) => {
     /* Reusa .th-scene / .th-card / .th-front / .th-back do bloco de talents */
     /* Apenas override de tamanho para as owner cards (um pouco maiores) */
     .owner-th-scene {
-      width: 260px; height: 390px;
-      perspective: 1000px;
+      width: 300px; height: 450px;
+      perspective: 1200px;
       cursor: pointer;
       transition: transform .3s;
       flex-shrink: 0;
     }
-    .owner-th-scene:hover { transform: translateY(-10px) scale(1.03); }
-    @media (max-width: 620px) {
+    .owner-th-scene:hover { transform: translateY(-12px) scale(1.03); }
+    @media (max-width: 700px) {
       .owners-grid { gap: 1.5rem; }
+      .owner-th-scene { width: 240px; height: 360px; }
+    }
+    @media (max-width: 520px) {
       .owner-th-scene { width: 200px; height: 300px; }
     }
 
@@ -1931,31 +1934,35 @@ app.get('/', (c) => {
     /* ===== TAROT CARDS NA HOME ===== */
     .tarot-grid-home {
       display: grid;
-      grid-template-columns: repeat(4, 220px);
-      gap: 2rem;
+      grid-template-columns: repeat(4, 280px);
+      gap: 2.5rem;
       justify-content: center;
       padding: 0 2rem 3rem;
     }
-    @media (max-width: 1100px) {
-      .tarot-grid-home { grid-template-columns: repeat(3, 200px); gap: 1.5rem; }
+    @media (max-width: 1300px) {
+      .tarot-grid-home { grid-template-columns: repeat(3, 260px); gap: 2rem; }
     }
-    @media (max-width: 750px) {
-      .tarot-grid-home { grid-template-columns: repeat(2, 160px); gap: 1rem; }
+    @media (max-width: 900px) {
+      .tarot-grid-home { grid-template-columns: repeat(2, 240px); gap: 1.5rem; }
     }
-    @media (max-width: 400px) {
-      .tarot-grid-home { grid-template-columns: repeat(2, 145px); gap: .75rem; }
+    @media (max-width: 560px) {
+      .tarot-grid-home { grid-template-columns: repeat(2, 165px); gap: 1rem; }
+    }
+    @media (max-width: 380px) {
+      .tarot-grid-home { grid-template-columns: repeat(1, 280px); gap: 1.25rem; }
     }
 
     .th-scene {
-      width: 220px; height: 330px;
-      perspective: 1000px;
+      width: 280px; height: 420px;
+      perspective: 1200px;
       cursor: pointer;
       transition: transform .3s;
     }
-    .th-scene:hover { transform: translateY(-8px) scale(1.03); }
-    @media (max-width: 1100px) { .th-scene { width: 200px; height: 300px; } }
-    @media (max-width: 750px)  { .th-scene { width: 160px; height: 240px; } }
-    @media (max-width: 400px)  { .th-scene { width: 145px; height: 218px; } }
+    .th-scene:hover { transform: translateY(-10px) scale(1.03); }
+    @media (max-width: 1300px) { .th-scene { width: 260px; height: 390px; } }
+    @media (max-width: 900px)  { .th-scene { width: 240px; height: 360px; } }
+    @media (max-width: 560px)  { .th-scene { width: 165px; height: 248px; } }
+    @media (max-width: 380px)  { .th-scene { width: 280px; height: 420px; } }
 
     .th-card {
       width: 100%; height: 100%;
@@ -1994,24 +2001,24 @@ app.get('/', (c) => {
       pointer-events: none; z-index: 3;
     }
     .th-numeral {
-      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
       z-index: 4;
       font-family: 'Cinzel', serif;
-      font-size: .6rem; letter-spacing: 3px;
+      font-size: .75rem; letter-spacing: 3px;
       color: #d4af37;
       text-shadow: 0 0 8px rgba(212,175,55,.6);
-      background: rgba(0,0,0,.55);
-      padding: .15rem .5rem;
+      background: rgba(0,0,0,.6);
+      padding: .2rem .65rem;
       white-space: nowrap;
     }
     .th-name-wrap {
       position: absolute; bottom: 0; left: 0; right: 0;
       z-index: 4; text-align: center;
-      padding: 0 .4rem 8px;
+      padding: 0 .6rem 12px;
     }
     .th-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(.48rem, 1.5vw, .65rem);
+      font-size: clamp(.7rem, 2vw, .9rem);
       color: #f0d060;
       letter-spacing: 1px;
       text-shadow: 0 0 10px rgba(212,175,55,.5);
@@ -2019,15 +2026,15 @@ app.get('/', (c) => {
     }
     .th-alias {
       font-family: 'Crimson Text', serif;
-      font-size: clamp(.42rem, 1.2vw, .56rem);
-      color: rgba(245,238,216,.55);
+      font-size: clamp(.6rem, 1.6vw, .78rem);
+      color: rgba(245,238,216,.6);
       font-style: italic;
     }
     .th-status {
       display: inline-block;
       font-family: 'Cinzel', serif;
-      font-size: .42rem; letter-spacing: 2px;
-      padding: .12rem .4rem; margin-top: 3px;
+      font-size: .55rem; letter-spacing: 2px;
+      padding: .18rem .55rem; margin-top: 5px;
       border-radius: 2px; text-transform: uppercase;
     }
     .th-live   { background: #7f0000; color: #ff6060; border: 1px solid #ff4040; }
@@ -2051,31 +2058,31 @@ app.get('/', (c) => {
       background: #0d0015;
       border: 2px solid #8b6914;
       display: flex; flex-direction: column; align-items: center;
-      padding: .9rem .6rem .8rem; gap: .45rem;
+      padding: 1.1rem .9rem 1rem; gap: .6rem;
     }
     .th-back-top {
       width: 100%; text-align: center;
-      color: #8b6914; font-size: .5rem; letter-spacing: 3px;
+      color: #8b6914; font-size: .65rem; letter-spacing: 3px;
       font-family: 'Cinzel', serif;
       border-bottom: 1px solid rgba(212,175,55,.2);
-      padding-bottom: .4rem;
+      padding-bottom: .5rem;
     }
     .th-back-photo {
-      width: 56px; height: 56px; border-radius: 50%;
+      width: 76px; height: 76px; border-radius: 50%;
       border: 2px solid #8b6914;
       background-size: cover; background-position: center top;
       background-color: #1a0028; flex-shrink: 0;
-      box-shadow: 0 0 16px rgba(212,175,55,.2);
+      box-shadow: 0 0 20px rgba(212,175,55,.25);
     }
     .th-back-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(.48rem, 1.3vw, .62rem);
+      font-size: clamp(.7rem, 1.8vw, .85rem);
       color: #f0d060; text-align: center; line-height: 1.3;
     }
     .th-back-alias {
       font-family: 'Crimson Text', serif;
-      font-size: clamp(.42rem, 1.1vw, .54rem);
-      color: rgba(245,238,216,.45); font-style: italic; text-align: center;
+      font-size: clamp(.6rem, 1.5vw, .75rem);
+      color: rgba(245,238,216,.5); font-style: italic; text-align: center;
     }
     .th-back-div {
       width: 80%; height: 1px;
@@ -2084,46 +2091,46 @@ app.get('/', (c) => {
     }
     .th-back-bio {
       font-family: 'Crimson Text', serif;
-      font-size: clamp(.45rem, 1.2vw, .58rem);
-      color: rgba(245,238,216,.7); text-align: center;
-      line-height: 1.5; font-style: italic; flex: 1;
+      font-size: clamp(.65rem, 1.6vw, .8rem);
+      color: rgba(245,238,216,.75); text-align: center;
+      line-height: 1.55; font-style: italic; flex: 1;
       overflow: hidden;
-      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+      display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical;
     }
     .th-back-tags {
-      display: flex; flex-wrap: wrap; gap: .25rem; justify-content: center;
+      display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center;
     }
     .th-back-tag {
-      font-family: 'Cinzel', serif; font-size: .38rem; letter-spacing: 1px;
-      padding: .12rem .35rem;
+      font-family: 'Cinzel', serif; font-size: .52rem; letter-spacing: 1px;
+      padding: .15rem .45rem;
       border: 1px solid rgba(212,175,55,.25);
-      color: rgba(212,175,55,.65); border-radius: 2px; text-transform: uppercase;
+      color: rgba(212,175,55,.7); border-radius: 2px; text-transform: uppercase;
     }
     .th-back-socials {
-      display: flex; gap: .6rem; justify-content: center;
+      display: flex; gap: .7rem; justify-content: center;
     }
     .th-soc {
       display: flex; align-items: center; justify-content: center;
-      width: 24px; height: 24px; border-radius: 50%;
+      width: 30px; height: 30px; border-radius: 50%;
       border: 1px solid rgba(212,175,55,.3);
-      color: rgba(245,238,216,.55);
-      text-decoration: none; font-size: .65rem;
+      color: rgba(245,238,216,.6);
+      text-decoration: none; font-size: .8rem;
       transition: all .25s; background: rgba(0,0,0,.3);
     }
-    .th-soc:hover { border-color: #d4af37; color: #d4af37; box-shadow: 0 0 8px rgba(212,175,55,.3); }
-    .th-soc.yt:hover { border-color: #f00; color: #f00; box-shadow: 0 0 8px rgba(255,0,0,.3); }
+    .th-soc:hover { border-color: #d4af37; color: #d4af37; box-shadow: 0 0 10px rgba(212,175,55,.35); }
+    .th-soc.yt:hover { border-color: #f00; color: #f00; box-shadow: 0 0 10px rgba(255,0,0,.35); }
     .th-soc.tw:hover { border-color: #9146ff; color: #9146ff; }
     .th-soc.tt:hover { border-color: #fe2c55; color: #fe2c55; }
     .th-back-debut {
-      font-family: 'Cinzel', serif; font-size: .42rem; letter-spacing: 2px;
-      color: rgba(212,175,55,.45); text-align: center;
+      font-family: 'Cinzel', serif; font-size: .55rem; letter-spacing: 2px;
+      color: rgba(212,175,55,.5); text-align: center;
     }
     .th-back-bot {
       width: 100%; text-align: center;
-      color: #8b6914; font-size: .5rem; letter-spacing: 3px;
+      color: #8b6914; font-size: .65rem; letter-spacing: 3px;
       font-family: 'Cinzel', serif;
       border-top: 1px solid rgba(212,175,55,.2);
-      padding-top: .4rem;
+      padding-top: .5rem;
     }
   </style>
 
@@ -2834,8 +2841,8 @@ app.get('/', (c) => {
           <!-- VERSO -->
           <div class="th-back" style="border:2px solid #d4af37;background:linear-gradient(160deg,#0d0005,#1a0000,#0d000e);">
             <div class="th-back-top" style="color:#d4af37;font-size:.55rem;">✦ — THE JOKER — ✦</div>
-            <div class="th-back-photo" style="background-image:url('/static/talents/virokxy-joker.jpg');border-color:#d4af37;width:68px;height:68px;box-shadow:0 0 20px rgba(212,175,55,.4);"></div>
-            <div class="th-back-name" style="font-size:.72rem;color:#f0d060;">VIRØ-KXY</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/virokxy-joker.jpg');border-color:#d4af37;width:86px;height:86px;box-shadow:0 0 24px rgba(212,175,55,.45);"></div>
+            <div class="th-back-name" style="font-size:.85rem;color:#f0d060;">VIRØ-KXY</div>
             <div class="th-back-alias" style="color:rgba(212,175,55,.6);">Fundadora &amp; CEO</div>
             <div class="th-back-div"></div>
             <div class="th-back-bio">Não entrou no Wonderland — ela o <em>compilou</em>. VIRØ-KXY é o sistema operacional da TCB: parte código, parte sangue, inteiramente imparável. Criadora da maldição. Arquiteta do caos.</div>
@@ -2895,8 +2902,8 @@ app.get('/', (c) => {
           <!-- VERSO -->
           <div class="th-back" style="border:2px solid #9b1b6e;background:linear-gradient(160deg,#0d0015,#1a0030,#0d0015);">
             <div class="th-back-top" style="color:#c084fc;font-size:.55rem;">♥ — THE LOVERS — ♥</div>
-            <div class="th-back-photo" style="background-image:url('/static/talents/duquesa-lovers.jpg');border-color:#9b1b6e;width:68px;height:68px;box-shadow:0 0 20px rgba(155,27,110,.4);"></div>
-            <div class="th-back-name" style="font-size:.72rem;color:#e9d5ff;">DUQUESA</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/duquesa-lovers.jpg');border-color:#9b1b6e;width:86px;height:86px;box-shadow:0 0 24px rgba(155,27,110,.45);"></div>
+            <div class="th-back-name" style="font-size:.85rem;color:#e9d5ff;">DUQUESA</div>
             <div class="th-back-alias" style="color:rgba(192,132,252,.6);">Co-Fundadora &amp; COO</div>
             <div class="th-back-div" style="background:linear-gradient(to right,transparent,rgba(192,132,252,.4),transparent);"></div>
             <div class="th-back-bio">Chegou ao Wonderland de mansinho — como todo gato faz. A presença elegante que equilibra o caos da agência. VTuber com alma de artista, o coração da TCB.</div>
