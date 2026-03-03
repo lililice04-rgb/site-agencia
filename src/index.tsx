@@ -463,132 +463,189 @@ app.get('/', (c) => {
       padding: 8rem 2rem;
       background: var(--midnight);
     }
+    /* ===== ROSTER GRID — estilo Mythos ===== */
     .roster-grid {
-      max-width: 1200px;
+      max-width: 1300px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
     }
+    @media (max-width: 600px) {
+      .roster-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    }
+
+    /* Card principal — retrato alto */
     .vtuber-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(26,0,48,0.8), rgba(13,0,24,0.9));
-      border: 1px solid rgba(212,175,55,0.1);
-      transition: all 0.4s ease;
+      background: rgba(10,0,20,0.6);
+      border: 1px solid rgba(155,27,110,0.2);
+      aspect-ratio: 3/5;
       cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
     }
     .vtuber-card:hover {
-      border-color: rgba(212,175,55,0.4);
-      transform: translateY(-8px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(155,27,110,0.2);
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(212,175,55,0.5);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 40px rgba(155,27,110,0.3);
     }
-    .vtuber-card::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(212,175,55,0.03), rgba(155,27,110,0.05));
-      opacity: 0;
-      transition: opacity 0.4s;
-    }
-    .vtuber-card:hover::before { opacity: 1; }
+
+    /* Arte do personagem — ocupa o card inteiro */
     .vtuber-art {
-      width: 100%;
-      aspect-ratio: 3/4;
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       overflow: hidden;
     }
     .vtuber-emoji {
-      font-size: 7rem;
-      filter: drop-shadow(0 0 20px rgba(155,27,110,0.5));
-      transition: transform 0.4s, filter 0.4s;
+      font-size: 9rem;
       position: relative; z-index: 2;
+      margin-bottom: 5rem;
+      filter: drop-shadow(0 0 30px rgba(155,27,110,0.6));
+      transition: transform 0.5s ease, filter 0.5s ease;
     }
     .vtuber-card:hover .vtuber-emoji {
-      transform: scale(1.1) translateY(-5px);
-      filter: drop-shadow(0 0 35px rgba(155,27,110,0.8));
+      transform: scale(1.08) translateY(-12px);
+      filter: drop-shadow(0 0 50px rgba(155,27,110,1));
     }
     .vtuber-art-bg {
       position: absolute; inset: 0;
-      transition: opacity 0.4s;
+      z-index: 0;
     }
-    .vtuber-badge {
-      position: absolute; top: 1rem; right: 1rem;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
-      border: 1px solid;
+
+    /* Gradiente de base — funde personagem com fundo */
+    .vtuber-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 30%,
+        rgba(10,0,20,0.3) 60%,
+        rgba(10,0,20,0.95) 100%
+      );
       z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Badge de status */
+    .vtuber-badge {
+      position: absolute; top: 0.8rem; right: 0.8rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid;
+      z-index: 10;
+      backdrop-filter: blur(4px);
     }
     .badge-live {
       color: #ff4444;
       border-color: #ff4444;
-      background: rgba(255,68,68,0.1);
+      background: rgba(255,68,68,0.12);
       animation: livePulse 1.5s ease-in-out infinite;
     }
     .badge-new {
       color: var(--gold);
-      border-color: var(--gold);
+      border-color: rgba(212,175,55,0.6);
       background: rgba(212,175,55,0.1);
     }
     .badge-hiatus {
       color: var(--silver);
-      border-color: var(--silver);
-      background: rgba(168,169,173,0.1);
+      border-color: rgba(168,169,173,0.5);
+      background: rgba(168,169,173,0.08);
     }
+
+    /* Info em overlay na base do card */
     .vtuber-info {
-      padding: 1.5rem;
-      border-top: 1px solid rgba(212,175,55,0.1);
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 5;
+      padding: 1.2rem 1rem 1rem;
+      background: linear-gradient(to top, rgba(10,0,20,0.98) 0%, rgba(10,0,20,0.7) 70%, transparent 100%);
+      transform: translateY(0);
+      transition: all 0.4s ease;
     }
     .vtuber-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.2rem;
+      font-size: 0.85rem;
       color: var(--cream);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.2rem;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
     }
     .vtuber-alias {
       font-family: 'Crimson Text', serif;
       font-style: italic;
       color: var(--gold);
-      font-size: 0.9rem;
-      margin-bottom: 0.8rem;
+      font-size: 0.8rem;
+      margin-bottom: 0;
+      opacity: 0.9;
     }
+
+    /* Tags — escondidas, surgem no hover */
     .vtuber-tags {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin-bottom: 1rem;
+      display: flex; flex-wrap: wrap; gap: 0.3rem;
+      margin-top: 0.6rem;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+    }
+    .vtuber-card:hover .vtuber-tags {
+      max-height: 60px;
+      opacity: 1;
     }
     .tag {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
+      font-size: 0.55rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.2rem 0.6rem;
-      border: 1px solid rgba(155,27,110,0.4);
-      color: rgba(245,240,232,0.6);
-      background: rgba(155,27,110,0.08);
+      padding: 0.15rem 0.5rem;
+      border: 1px solid rgba(155,27,110,0.35);
+      color: rgba(245,240,232,0.55);
+      background: rgba(155,27,110,0.06);
     }
+
+    /* Sociais — escondidos, surgem no hover */
     .vtuber-social {
-      display: flex; gap: 0.8rem;
+      display: flex; gap: 0.5rem;
+      margin-top: 0.7rem;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease 0.05s, opacity 0.4s ease 0.05s;
+    }
+    .vtuber-card:hover .vtuber-social {
+      max-height: 50px;
+      opacity: 1;
     }
     .social-btn {
-      width: 32px; height: 32px;
-      border: 1px solid rgba(212,175,55,0.2);
+      width: 28px; height: 28px;
+      border: 1px solid rgba(212,175,55,0.3);
       display: flex; align-items: center; justify-content: center;
-      color: rgba(245,240,232,0.5);
+      color: rgba(245,240,232,0.6);
       text-decoration: none;
-      transition: all 0.3s;
-      font-size: 0.8rem;
+      transition: all 0.25s;
+      font-size: 0.75rem;
+      background: rgba(10,0,20,0.5);
+      backdrop-filter: blur(4px);
     }
     .social-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
-      background: rgba(212,175,55,0.1);
+      background: rgba(212,175,55,0.15);
+      transform: scale(1.1);
     }
     .vtuber-sub {
-      font-size: 0.7rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem;
       color: rgba(245,240,232,0.3);
-      margin-top: 0.8rem;
-      letter-spacing: 0.1em;
+      margin-top: 0.5rem;
+      letter-spacing: 0.12em;
     }
     .sub-count { color: var(--gold); font-weight: 600; }
 
