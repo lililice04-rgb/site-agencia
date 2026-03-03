@@ -1997,7 +1997,7 @@ app.get('/', (c) => {
     <h2 class="section-title">Os Amaldiçoados</h2>
     <div class="section-line"><i class="fas fa-skull"></i></div>
     <p style="font-family:'Crimson Text',serif;font-style:italic;color:rgba(245,240,232,0.5);margin-top:1rem;font-size:1rem;">
-      Cada um carregando uma maldição única. Clique para conhecer sua história.
+      Cada carta revela uma alma amaldiçoada. Clique para desvelar os segredos.
     </p>
   </div>
 
@@ -2008,303 +2008,847 @@ app.get('/', (c) => {
     <button class="talents-tab" onclick="switchTab('all', this)">✦ Todos</button>
   </div>
 
+  <style>
+    /* ===== TAROT CARDS NA HOME ===== */
+    .tarot-grid-home {
+      display: grid;
+      grid-template-columns: repeat(4, 220px);
+      gap: 2rem;
+      justify-content: center;
+      padding: 0 2rem 3rem;
+    }
+    @media (max-width: 1100px) {
+      .tarot-grid-home { grid-template-columns: repeat(3, 200px); gap: 1.5rem; }
+    }
+    @media (max-width: 750px) {
+      .tarot-grid-home { grid-template-columns: repeat(2, 160px); gap: 1rem; }
+    }
+    @media (max-width: 400px) {
+      .tarot-grid-home { grid-template-columns: repeat(2, 145px); gap: .75rem; }
+    }
+
+    .th-scene {
+      width: 220px; height: 330px;
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform .3s;
+    }
+    .th-scene:hover { transform: translateY(-8px) scale(1.03); }
+    @media (max-width: 1100px) { .th-scene { width: 200px; height: 300px; } }
+    @media (max-width: 750px)  { .th-scene { width: 160px; height: 240px; } }
+    @media (max-width: 400px)  { .th-scene { width: 145px; height: 218px; } }
+
+    .th-card {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .85s cubic-bezier(.4,.2,.2,1);
+    }
+    .th-card.flipped { transform: rotateY(180deg); }
+
+    .th-front, .th-back {
+      position: absolute; inset: 0;
+      border-radius: 10px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* FRENTE */
+    .th-front {
+      border: 2px solid #111;
+      background: #08000e;
+    }
+    .th-art {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center top;
+    }
+    .th-grad {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 48%;
+      background: linear-gradient(to top, rgba(0,0,0,.97) 0%, rgba(0,0,0,.65) 60%, transparent 100%);
+      z-index: 2;
+    }
+    .th-frame {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 3;
+    }
+    .th-numeral {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      z-index: 4;
+      font-family: 'Cinzel', serif;
+      font-size: .6rem; letter-spacing: 3px;
+      color: #d4af37;
+      text-shadow: 0 0 8px rgba(212,175,55,.6);
+      background: rgba(0,0,0,.55);
+      padding: .15rem .5rem;
+      white-space: nowrap;
+    }
+    .th-name-wrap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      z-index: 4; text-align: center;
+      padding: 0 .4rem 8px;
+    }
+    .th-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(.48rem, 1.5vw, .65rem);
+      color: #f0d060;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(212,175,55,.5);
+      line-height: 1.3;
+    }
+    .th-alias {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(.42rem, 1.2vw, .56rem);
+      color: rgba(245,238,216,.55);
+      font-style: italic;
+    }
+    .th-status {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: .42rem; letter-spacing: 2px;
+      padding: .12rem .4rem; margin-top: 3px;
+      border-radius: 2px; text-transform: uppercase;
+    }
+    .th-live   { background: #7f0000; color: #ff6060; border: 1px solid #ff4040; }
+    .th-new    { background: #5a4000; color: #d4af37; border: 1px solid #8b6914; }
+    .th-hiato  { background: #2a2a2a; color: #888; border: 1px solid #555; }
+
+    /* Foil shine */
+    .th-front::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      background: radial-gradient(circle 100px at var(--mx,50%) var(--my,50%),
+        rgba(255,255,255,.08) 0%, rgba(212,175,55,.05) 40%, transparent 70%);
+      mix-blend-mode: screen; opacity: 0;
+      transition: opacity .3s; border-radius: 10px;
+    }
+    .th-scene:hover .th-front::after { opacity: 1; }
+
+    /* VERSO */
+    .th-back {
+      transform: rotateY(180deg);
+      background: #0d0015;
+      border: 2px solid #8b6914;
+      display: flex; flex-direction: column; align-items: center;
+      padding: .9rem .6rem .8rem; gap: .45rem;
+    }
+    .th-back-top {
+      width: 100%; text-align: center;
+      color: #8b6914; font-size: .5rem; letter-spacing: 3px;
+      font-family: 'Cinzel', serif;
+      border-bottom: 1px solid rgba(212,175,55,.2);
+      padding-bottom: .4rem;
+    }
+    .th-back-photo {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 2px solid #8b6914;
+      background-size: cover; background-position: center top;
+      background-color: #1a0028; flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(212,175,55,.2);
+    }
+    .th-back-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(.48rem, 1.3vw, .62rem);
+      color: #f0d060; text-align: center; line-height: 1.3;
+    }
+    .th-back-alias {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(.42rem, 1.1vw, .54rem);
+      color: rgba(245,238,216,.45); font-style: italic; text-align: center;
+    }
+    .th-back-div {
+      width: 80%; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,175,55,.4), transparent);
+      flex-shrink: 0;
+    }
+    .th-back-bio {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(.45rem, 1.2vw, .58rem);
+      color: rgba(245,238,216,.7); text-align: center;
+      line-height: 1.5; font-style: italic; flex: 1;
+      overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+    }
+    .th-back-tags {
+      display: flex; flex-wrap: wrap; gap: .25rem; justify-content: center;
+    }
+    .th-back-tag {
+      font-family: 'Cinzel', serif; font-size: .38rem; letter-spacing: 1px;
+      padding: .12rem .35rem;
+      border: 1px solid rgba(212,175,55,.25);
+      color: rgba(212,175,55,.65); border-radius: 2px; text-transform: uppercase;
+    }
+    .th-back-socials {
+      display: flex; gap: .6rem; justify-content: center;
+    }
+    .th-soc {
+      display: flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid rgba(212,175,55,.3);
+      color: rgba(245,238,216,.55);
+      text-decoration: none; font-size: .65rem;
+      transition: all .25s; background: rgba(0,0,0,.3);
+    }
+    .th-soc:hover { border-color: #d4af37; color: #d4af37; box-shadow: 0 0 8px rgba(212,175,55,.3); }
+    .th-soc.yt:hover { border-color: #f00; color: #f00; box-shadow: 0 0 8px rgba(255,0,0,.3); }
+    .th-soc.tw:hover { border-color: #9146ff; color: #9146ff; }
+    .th-soc.tt:hover { border-color: #fe2c55; color: #fe2c55; }
+    .th-back-debut {
+      font-family: 'Cinzel', serif; font-size: .42rem; letter-spacing: 2px;
+      color: rgba(212,175,55,.45); text-align: center;
+    }
+    .th-back-bot {
+      width: 100%; text-align: center;
+      color: #8b6914; font-size: .5rem; letter-spacing: 3px;
+      font-family: 'Cinzel', serif;
+      border-top: 1px solid rgba(212,175,55,.2);
+      padding-top: .4rem;
+    }
+  </style>
+
   <!-- GEN 1 -->
   <div class="talents-panel active" id="panel-gen1">
-    <div class="roster-grid">
+    <div class="tarot-grid-home">
 
-      <!-- ===== CARD DUPLO: JURAKOTO & JUJU ===== -->
-      <div class="duo-card reveal" onclick="openModal('jurajuju')">
-        <div class="card-foil"></div>
-        <div class="duo-art">
-          <!-- Imagem panorâmica dos dois -->
-          <img src="/static/jurajuju-full.png" alt="Jurakoto & Juju"
-            class="duo-profile-img"
-            loading="eager"
-          />
-          <!-- Nomes em overlay no canto inferior -->
-          <span style="position:absolute;bottom:0.9rem;left:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Juju</span>
-          <span style="position:absolute;bottom:0.9rem;right:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Jurakoto</span>
-          <!-- Badge Duo centralizado no topo -->
-          <span class="duo-badge-duo" style="bottom:auto;top:0.8rem;">✦ Duo • Gen 1</span>
-        </div>
-        <!-- Informações -->
-        <div class="duo-info">
-          <div class="duo-title-row">
-            <div class="duo-names">Jurakoto <span>&</span> Juju</div>
-            <div class="vtuber-tags" style="margin:0;">
-              <span class="tag">Duo</span>
-              <span class="tag">Dark Sci-Fi</span>
-              <span class="tag">Irmãs</span>
+      <!-- JURAKOTO & JUJU -->
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="hg-duo" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="50%" stop-color="#9060c0"/><stop offset="50%" stop-color="#d04040"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="url(#hg-duo)" stroke-width="1.5" stroke-opacity=".8"/>
+              <rect x="8" y="8" width="204" height="314" rx="6" fill="none" stroke="url(#hg-duo)" stroke-width=".4" stroke-opacity=".3"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#9060c0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#d04040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#9060c0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#d04040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#d4af37" fill-opacity=".6"/>
+              <path d="M106 327 L110 320 L114 327" fill="#d4af37" fill-opacity=".6"/>
+            </svg>
+            <div class="th-numeral">✦ VII ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name">Jurakoto & Juju</div>
+              <div class="th-alias">The Mad Scientists</div>
+              <span class="th-status th-live">● Live</span>
             </div>
           </div>
-          <div class="duo-alias">"Os Experimentos do Além-Espelho"</div>
-          <p class="duo-desc">
-            Dois corpos. Uma maldição. Vítimas de experimentos que cruzaram os limites do que deveria existir —
-            no Wonderland, finalmente encontraram um lugar onde ser amaldiçoado é ser livre.
-          </p>
-          <div class="duo-footer">
-            <div class="vtuber-tags" style="margin:0;">
-              <span class="tag">Gameplay</span>
-              <span class="tag">Lore</span>
-              <span class="tag">Colabs</span>
+          <div class="th-back">
+            <div class="th-back-top">✦ — VII — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
+            <div class="th-back-name">Jurakoto & Juju</div>
+            <div class="th-back-alias">The Mad Scientists</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Duo de cientistas loucos cujos experimentos cruzam ciência e magia. Vítimas do Além-Espelho que encontraram liberdade no Wonderland.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">Duo</span>
+              <span class="th-back-tag">Dark Sci-Fi</span>
+              <span class="th-back-tag">Gen 1</span>
             </div>
-            <div style="display:flex;gap:0.5rem;align-items:center;">
-              <a href="https://www.tiktok.com/@jurakoto" target="_blank" class="social-btn" title="TikTok" onclick="event.stopPropagation()"><i class="fab fa-tiktok"></i></a>
+            <div class="th-back-socials">
+              <a href="https://www.tiktok.com/@jurakoto" target="_blank" onclick="event.stopPropagation()" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
             </div>
+            <div class="th-back-debut">Debut: 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
           </div>
-        </div>
-      </div>
-      <!-- ===== FIM CARD DUPLO ===== -->
-      <div class="vtuber-card reveal" onclick="openModal('mora')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(139,0,0,0.3),rgba(74,14,120,0.4));">
-          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(139,0,0,0.2),transparent);"></div>
-          <span class="vtuber-emoji">🐰</span>
-          <span class="vtuber-badge badge-live">● Live</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Mora Nightshade</div>
-          <div class="vtuber-alias">"A Rainha Sem Coração"</div>
-          <div class="vtuber-tags"><span class="tag">RPG</span><span class="tag">Horror</span><span class="tag">ASMR</span></div>
-          <div class="vtuber-social">
-            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
-          </div>
-          <div class="vtuber-sub"><span class="sub-count">487K</span> assinantes</div>
         </div>
       </div>
 
-      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('carver')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(100,0,80,0.4),rgba(50,0,90,0.5));">
-          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(100,0,80,0.3),transparent);"></div>
-          <span class="vtuber-emoji">🕷️</span>
-          <span class="vtuber-badge badge-live">● Live</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Carver Grimwick</div>
-          <div class="vtuber-alias">"O Escultor de Pesadelos"</div>
-          <div class="vtuber-tags"><span class="tag">FPS</span><span class="tag">Chaotic</span><span class="tag">Músico</span></div>
-          <div class="vtuber-social">
-            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+      <!-- MORA NIGHTSHADE -->
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".7"/>
+              <rect x="8" y="8" width="204" height="314" rx="6" fill="none" stroke="#d4af37" stroke-width=".4" stroke-opacity=".3"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M14 14 L22 14 L14 22 Z" fill="#d4af37" fill-opacity=".3"/>
+              <path d="M206 14 L198 14 L206 22 Z" fill="#d4af37" fill-opacity=".3"/>
+              <path d="M14 316 L22 316 L14 308 Z" fill="#d4af37" fill-opacity=".3"/>
+              <path d="M206 316 L198 316 L206 308 Z" fill="#d4af37" fill-opacity=".3"/>
+              <path d="M106 3 L110 10 L114 3" fill="#d4af37" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#d4af37" fill-opacity=".5"/>
+              <path d="M3 110 L9 110 M3 118 L7 118 M3 126 L9 126" stroke="#d4af37" stroke-width=".5" stroke-opacity=".3"/>
+              <path d="M217 110 L211 110 M217 118 L213 118 M217 126 L211 126" stroke="#d4af37" stroke-width=".5" stroke-opacity=".3"/>
+            </svg>
+            <div class="th-numeral">✦ I ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name">Mora Nightshade</div>
+              <div class="th-alias">The Withered Rose</div>
+              <span class="th-status th-live">● Live</span>
+            </div>
           </div>
-          <div class="vtuber-sub"><span class="sub-count">321K</span> assinantes</div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — I — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
+            <div class="th-back-name">Mora Nightshade</div>
+            <div class="th-back-alias">The Withered Rose</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Criatura das sombras que floresce entre rosas mortas. Sua voz carrega o peso de histórias que ninguém deveria conhecer.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">RPG</span><span class="th-back-tag">Horror</span><span class="th-back-tag">ASMR</span>
+            </div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+              <a href="#" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="th-back-debut">487K assinantes · Debut 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
         </div>
       </div>
 
-      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('thorn')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(20,60,0,0.3),rgba(50,20,80,0.4));">
-          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(20,80,0,0.2),transparent);"></div>
-          <span class="vtuber-emoji">🌹</span>
-          <span class="vtuber-badge badge-hiatus">◌ Hiatus</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Thorn Everbloom</div>
-          <div class="vtuber-alias">"A Jardineira do Caos"</div>
-          <div class="vtuber-tags"><span class="tag">Cozy</span><span class="tag">Nature</span><span class="tag">Art</span></div>
-          <div class="vtuber-social">
-            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+      <!-- CARVER GRIMWICK -->
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".7"/>
+              <rect x="8" y="8" width="204" height="314" rx="6" fill="none" stroke="#e06ad0" stroke-width=".4" stroke-opacity=".3"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M14 14 L22 14 L14 22 Z" fill="#e06ad0" fill-opacity=".3"/>
+              <path d="M206 14 L198 14 L206 22 Z" fill="#e06ad0" fill-opacity=".3"/>
+              <path d="M14 316 L22 316 L14 308 Z" fill="#e06ad0" fill-opacity=".3"/>
+              <path d="M206 316 L198 316 L206 308 Z" fill="#e06ad0" fill-opacity=".3"/>
+              <path d="M106 3 L110 10 L114 3" fill="#e06ad0" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#e06ad0" fill-opacity=".5"/>
+              <path d="M14 24 L24 14 M206 24 L196 14" stroke="#e06ad0" stroke-width=".5" stroke-opacity=".25"/>
+            </svg>
+            <div class="th-numeral">✦ III ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name">Carver Grimwick</div>
+              <div class="th-alias">The Chaos Spider</div>
+              <span class="th-status th-live">● Live</span>
+            </div>
           </div>
-          <div class="vtuber-sub"><span class="sub-count">89K</span> assinantes</div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — III — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
+            <div class="th-back-name">Carver Grimwick</div>
+            <div class="th-back-alias">The Chaos Spider</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Tecelão do caos que tece teias invisíveis com suas palavras. O que parece desordem é sempre parte de um plano mais obscuro.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">FPS</span><span class="th-back-tag">Chaotic</span><span class="th-back-tag">Músico</span>
+            </div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+              <a href="#" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="th-back-debut">321K assinantes · Debut 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
         </div>
       </div>
+
+      <!-- THORN EVERBLOOM -->
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".7"/>
+              <rect x="8" y="8" width="204" height="314" rx="6" fill="none" stroke="#70c040" stroke-width=".4" stroke-opacity=".3"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M14 14 L22 14 L14 22 Z" fill="#70c040" fill-opacity=".3"/>
+              <path d="M206 14 L198 14 L206 22 Z" fill="#70c040" fill-opacity=".3"/>
+              <path d="M14 316 L22 316 L14 308 Z" fill="#70c040" fill-opacity=".3"/>
+              <path d="M206 316 L198 316 L206 308 Z" fill="#70c040" fill-opacity=".3"/>
+              <path d="M106 3 L110 10 L114 3" fill="#70c040" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#70c040" fill-opacity=".5"/>
+              <path d="M3 80 Q10 70 10 60 Q10 50 18 42" fill="none" stroke="#70c040" stroke-width=".6" stroke-opacity=".25"/>
+              <path d="M217 80 Q210 70 210 60 Q210 50 202 42" fill="none" stroke="#70c040" stroke-width=".6" stroke-opacity=".25"/>
+            </svg>
+            <div class="th-numeral">✦ V ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name">Thorn Everbloom</div>
+              <div class="th-alias">The Garden Witch</div>
+              <span class="th-status th-hiato">◌ Hiatus</span>
+            </div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — V — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
+            <div class="th-back-name">Thorn Everbloom</div>
+            <div class="th-back-alias">The Garden Witch</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Guardiã de um jardim que nunca para de crescer. Cada espinho carrega um veneno com memórias alheias.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">Cozy</span><span class="th-back-tag">Nature</span><span class="th-back-tag">Art</span>
+            </div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+              <a href="#" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="th-back-debut">89K assinantes · Debut 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
   <!-- GEN 2 -->
   <div class="talents-panel" id="panel-gen2">
-    <div class="roster-grid">
-      <div class="vtuber-card reveal" onclick="openModal('hex')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(74,14,120,0.4),rgba(30,0,60,0.5));">
-          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(74,14,120,0.3),transparent);"></div>
-          <span class="vtuber-emoji">🦇</span>
-          <span class="vtuber-badge badge-new">★ New</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Hex Dollmaker</div>
-          <div class="vtuber-alias">"A Costureira dos Sonhos"</div>
-          <div class="vtuber-tags"><span class="tag">Criativo</span><span class="tag">Minecraft</span><span class="tag">Lore</span></div>
-          <div class="vtuber-social">
-            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+    <div class="tarot-grid-home">
+
+      <!-- HEX DOLLMAKER -->
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".7"/>
+              <rect x="8" y="8" width="204" height="314" rx="6" fill="none" stroke="#bf7fff" stroke-width=".4" stroke-opacity=".3"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M14 14 L22 14 L14 22 Z" fill="#bf7fff" fill-opacity=".3"/>
+              <path d="M206 14 L198 14 L206 22 Z" fill="#bf7fff" fill-opacity=".3"/>
+              <path d="M14 316 L22 316 L14 308 Z" fill="#bf7fff" fill-opacity=".3"/>
+              <path d="M206 316 L198 316 L206 308 Z" fill="#bf7fff" fill-opacity=".3"/>
+              <path d="M106 3 L110 10 L114 3" fill="#bf7fff" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#bf7fff" fill-opacity=".5"/>
+              <path d="M11 11 L22 11 M11 11 L11 22 M11 11 L21 21" stroke="#bf7fff" stroke-width=".5" stroke-opacity=".3"/>
+              <path d="M209 11 L198 11 M209 11 L209 22 M209 11 L199 21" stroke="#bf7fff" stroke-width=".5" stroke-opacity=".3"/>
+            </svg>
+            <div class="th-numeral">✦ II ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name">Hex Dollmaker</div>
+              <div class="th-alias">The Dream Thief</div>
+              <span class="th-status th-new">★ New</span>
+            </div>
           </div>
-          <div class="vtuber-sub"><span class="sub-count">203K</span> assinantes</div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — II — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
+            <div class="th-back-name">Hex Dollmaker</div>
+            <div class="th-back-alias">The Dream Thief</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Artesã de bonecas que rouba sonhos. Cada peça guarda um fragmento da alma de quem passou por suas mãos.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">Criativo</span><span class="th-back-tag">Minecraft</span><span class="th-back-tag">Lore</span>
+            </div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+              <a href="#" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="th-back-debut">203K assinantes · Debut 2025</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
         </div>
       </div>
 
-      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('sable')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(0,30,60,0.5),rgba(74,14,120,0.3));">
-          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(0,50,100,0.2),transparent);"></div>
-          <span class="vtuber-emoji">🌙</span>
-          <span class="vtuber-badge badge-new">★ New</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Sable Lunaris</div>
-          <div class="vtuber-alias">"A Cantora da Lua Negra"</div>
-          <div class="vtuber-tags"><span class="tag">Karaokê</span><span class="tag">VN</span><span class="tag">Cute</span></div>
-          <div class="vtuber-social">
-            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+      <!-- SABLE LUNARIS -->
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".7"/>
+              <rect x="8" y="8" width="204" height="314" rx="6" fill="none" stroke="#80b0ff" stroke-width=".4" stroke-opacity=".3"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M14 14 L22 14 L14 22 Z" fill="#80b0ff" fill-opacity=".3"/>
+              <path d="M206 14 L198 14 L206 22 Z" fill="#80b0ff" fill-opacity=".3"/>
+              <path d="M14 316 L22 316 L14 308 Z" fill="#80b0ff" fill-opacity=".3"/>
+              <path d="M206 316 L198 316 L206 308 Z" fill="#80b0ff" fill-opacity=".3"/>
+              <path d="M106 3 L110 10 L114 3" fill="#80b0ff" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#80b0ff" fill-opacity=".5"/>
+              <circle cx="110" cy="7" r="1.2" fill="#80b0ff" fill-opacity=".4"/>
+              <path d="M11 11 Q17 17 11 23" fill="none" stroke="#80b0ff" stroke-width=".7" stroke-opacity=".3"/>
+              <path d="M209 11 Q203 17 209 23" fill="none" stroke="#80b0ff" stroke-width=".7" stroke-opacity=".3"/>
+            </svg>
+            <div class="th-numeral">✦ IV ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name">Sable Lunaris</div>
+              <div class="th-alias">The Moon Singer</div>
+              <span class="th-status th-new">★ New</span>
+            </div>
           </div>
-          <div class="vtuber-sub"><span class="sub-count">156K</span> assinantes</div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — IV — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
+            <div class="th-back-name">Sable Lunaris</div>
+            <div class="th-back-alias">The Moon Singer</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Sua voz chega da lua e carrega a melancolia das marés. Canta para as almas perdidas sob a luz do luar.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">Karaokê</span><span class="th-back-tag">VN</span><span class="th-back-tag">ASMR</span>
+            </div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+              <a href="#" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="th-back-debut">156K assinantes · Debut 2023</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
         </div>
       </div>
 
-      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('vex')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(50,0,80,0.5),rgba(80,20,0,0.3));">
-          <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(80,0,120,0.2),transparent);"></div>
-          <span class="vtuber-emoji">🎭</span>
-          <span class="vtuber-badge badge-new">★ New</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Vex Mirrorborn</div>
-          <div class="vtuber-alias">"O Ator do Lado Sombrio"</div>
-          <div class="vtuber-tags"><span class="tag">Roleplay</span><span class="tag">Debate</span><span class="tag">IRL</span></div>
-          <div class="vtuber-social">
-            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+      <!-- VEX MIRRORBORN -->
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".7"/>
+              <rect x="8" y="8" width="204" height="314" rx="6" fill="none" stroke="#c090ff" stroke-width=".4" stroke-opacity=".3"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M14 14 L22 14 L14 22 Z" fill="#c090ff" fill-opacity=".3"/>
+              <path d="M206 14 L198 14 L206 22 Z" fill="#c090ff" fill-opacity=".3"/>
+              <path d="M14 316 L22 316 L14 308 Z" fill="#c090ff" fill-opacity=".3"/>
+              <path d="M206 316 L198 316 L206 308 Z" fill="#c090ff" fill-opacity=".3"/>
+              <path d="M106 3 L110 10 L114 3" fill="#c090ff" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#c090ff" fill-opacity=".5"/>
+              <path d="M110 3 L94 16 M110 3 L122 14 M110 3 L126 24" stroke="#c090ff" stroke-width=".4" stroke-opacity=".2"/>
+            </svg>
+            <div class="th-numeral">✦ VI ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name">Vex Mirrorborn</div>
+              <div class="th-alias">The Silver Stage</div>
+              <span class="th-status th-new">★ New</span>
+            </div>
           </div>
-          <div class="vtuber-sub"><span class="sub-count">71K</span> assinantes</div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — VI — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
+            <div class="th-back-name">Vex Mirrorborn</div>
+            <div class="th-back-alias">The Silver Stage</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Nascido de um espelho partido, existe em múltiplos reflexos. Cada performance revela uma faceta diferente.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">Roleplay</span><span class="th-back-tag">Debate</span><span class="th-back-tag">IRL</span>
+            </div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+              <a href="#" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="th-back-debut">71K assinantes · Debut 2025</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
         </div>
       </div>
 
       <!-- TEASER -->
-      <div class="vtuber-card reveal reveal-delay-3" style="cursor:default;">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(13,0,24,0.9),rgba(26,0,48,0.8));">
-          <span style="font-size:5rem;opacity:0.1;">?</span>
-          <span class="vtuber-badge badge-new" style="top:50%;right:50%;transform:translate(50%,-50%);">Em Breve</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name" style="color:rgba(245,240,232,0.15);">???</div>
-          <div class="vtuber-alias" style="color:rgba(212,175,55,0.15);">"Identidade Redacted"</div>
-          <div class="vtuber-sub" style="color:var(--gold);font-style:italic;">Debut em breve...</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ALL -->
-  <div class="talents-panel" id="panel-all">
-    <div class="roster-grid">
-      <!-- Card duo no painel todos -->
-      <div class="duo-card reveal" onclick="openModal('jurajuju')">
-        <div class="card-foil"></div>
-        <div class="duo-art">
-          <img src="/static/jurajuju-full.png" alt="Jurakoto & Juju" class="duo-profile-img" loading="eager" />
-          <span style="position:absolute;bottom:0.9rem;left:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Juju</span>
-          <span style="position:absolute;bottom:0.9rem;right:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Jurakoto</span>
-          <span class="duo-badge-duo" style="bottom:auto;top:0.8rem;">✦ Duo • Gen 1</span>
-        </div>
-        <div class="duo-info">
-          <div class="duo-title-row">
-            <div class="duo-names">Jurakoto <span>&</span> Juju</div>
-            <div class="vtuber-tags" style="margin:0;"><span class="tag">Gen 1</span><span class="tag">Duo</span><span class="tag">Dark Sci-Fi</span></div>
+      <div class="th-scene reveal" style="cursor:default;pointer-events:none;">
+        <div class="th-card">
+          <div class="th-front" style="background:#080010;border-color:#2a0040;">
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;">
+              <span style="font-size:3.5rem;opacity:.07;color:#fff;">?</span>
+              <span style="font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:3px;color:rgba(212,175,55,.4);">EM BREVE</span>
+            </div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#2a0040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#2a0040" stroke-width="1.5" stroke-opacity=".4"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#2a0040" stroke-width="1.5" stroke-opacity=".4"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#2a0040" stroke-width="1.5" stroke-opacity=".4"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#2a0040" stroke-width="1.5" stroke-opacity=".4"/>
+            </svg>
+            <div class="th-name-wrap">
+              <div class="th-name" style="color:rgba(212,175,55,.2);">???</div>
+              <div class="th-alias" style="color:rgba(212,175,55,.15);">Identidade Redacted</div>
+              <span class="th-status th-new" style="opacity:.4;">Debut em breve</span>
+            </div>
           </div>
-          <div class="duo-alias">"Os Experimentos do Além-Espelho"</div>
         </div>
       </div>
-            <div class="vtuber-card reveal" onclick="openModal('mora')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(139,0,0,0.3),rgba(74,14,120,0.4));">
-          <span class="vtuber-emoji">🐰</span><span class="vtuber-badge badge-live">● Live</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Mora Nightshade</div>
-          <div class="vtuber-alias">"A Rainha Sem Coração"</div>
-          <div class="vtuber-tags"><span class="tag">Gen 1</span><span class="tag">RPG</span><span class="tag">Horror</span></div>
-          <div class="vtuber-sub"><span class="sub-count">487K</span> assinantes</div>
-        </div>
-      </div>
-      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('carver')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(100,0,80,0.4),rgba(50,0,90,0.5));">
-          <span class="vtuber-emoji">🕷️</span><span class="vtuber-badge badge-live">● Live</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Carver Grimwick</div>
-          <div class="vtuber-alias">"O Escultor de Pesadelos"</div>
-          <div class="vtuber-tags"><span class="tag">Gen 1</span><span class="tag">FPS</span><span class="tag">Músico</span></div>
-          <div class="vtuber-sub"><span class="sub-count">321K</span> assinantes</div>
-        </div>
-      </div>
-      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('thorn')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(20,60,0,0.3),rgba(50,20,80,0.4));">
-          <span class="vtuber-emoji">🌹</span><span class="vtuber-badge badge-hiatus">◌ Hiatus</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Thorn Everbloom</div>
-          <div class="vtuber-alias">"A Jardineira do Caos"</div>
-          <div class="vtuber-tags"><span class="tag">Gen 1</span><span class="tag">Art</span><span class="tag">Cozy</span></div>
-          <div class="vtuber-sub"><span class="sub-count">89K</span> assinantes</div>
-        </div>
-      </div>
-      <div class="vtuber-card reveal reveal-delay-3" onclick="openModal('hex')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(74,14,120,0.4),rgba(30,0,60,0.5));">
-          <span class="vtuber-emoji">🦇</span><span class="vtuber-badge badge-new">★ New</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Hex Dollmaker</div>
-          <div class="vtuber-alias">"A Costureira dos Sonhos"</div>
-          <div class="vtuber-tags"><span class="tag">Gen 2</span><span class="tag">Criativo</span><span class="tag">Lore</span></div>
-          <div class="vtuber-sub"><span class="sub-count">203K</span> assinantes</div>
-        </div>
-      </div>
-      <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('sable')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(0,30,60,0.5),rgba(74,14,120,0.3));">
-          <span class="vtuber-emoji">🌙</span><span class="vtuber-badge badge-new">★ New</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Sable Lunaris</div>
-          <div class="vtuber-alias">"A Cantora da Lua Negra"</div>
-          <div class="vtuber-tags"><span class="tag">Gen 2</span><span class="tag">Karaokê</span><span class="tag">VN</span></div>
-          <div class="vtuber-sub"><span class="sub-count">156K</span> assinantes</div>
-        </div>
-      </div>
-      <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('vex')">
-        <div class="card-foil"></div>
-        <div class="card-border"></div>
-        <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(50,0,80,0.5),rgba(80,20,0,0.3));">
-          <span class="vtuber-emoji">🎭</span><span class="vtuber-badge badge-new">★ New</span>
-        </div>
-        <div class="vtuber-info">
-          <div class="vtuber-name">Vex Mirrorborn</div>
-          <div class="vtuber-alias">"O Ator do Lado Sombrio"</div>
-          <div class="vtuber-tags"><span class="tag">Gen 2</span><span class="tag">Roleplay</span><span class="tag">Debate</span></div>
-          <div class="vtuber-sub"><span class="sub-count">71K</span> assinantes</div>
-        </div>
-      </div>
+
     </div>
   </div>
-</section>
 
+  <!-- TODOS -->
+  <div class="talents-panel" id="panel-all">
+    <div class="tarot-grid-home">
+
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <defs><linearGradient id="hg-duo2" x1="0" y1="0" x2="1" y2="0"><stop offset="50%" stop-color="#9060c0"/><stop offset="50%" stop-color="#d04040"/></linearGradient></defs>
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="url(#hg-duo2)" stroke-width="1.5" stroke-opacity=".8"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#9060c0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#d04040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#9060c0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#d04040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#d4af37" fill-opacity=".6"/>
+              <path d="M106 327 L110 320 L114 327" fill="#d4af37" fill-opacity=".6"/>
+            </svg>
+            <div class="th-numeral">✦ VII ✦</div>
+            <div class="th-name-wrap"><div class="th-name">Jurakoto & Juju</div><div class="th-alias">Gen 1 · Duo</div></div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — VII — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
+            <div class="th-back-name">Jurakoto & Juju</div>
+            <div class="th-back-alias">The Mad Scientists</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Duo de cientistas loucos — vítimas do Além-Espelho que encontraram liberdade no Wonderland.</div>
+            <div class="th-back-tags"><span class="th-back-tag">Gen 1</span><span class="th-back-tag">Duo</span></div>
+            <div class="th-back-socials">
+              <a href="https://www.tiktok.com/@jurakoto" target="_blank" onclick="event.stopPropagation()" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="th-back-debut">Debut 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".7"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#d4af37" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#d4af37" fill-opacity=".5"/>
+            </svg>
+            <div class="th-numeral">✦ I ✦</div>
+            <div class="th-name-wrap"><div class="th-name">Mora Nightshade</div><div class="th-alias">Gen 1 · Horror</div><span class="th-status th-live">● Live</span></div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — I — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
+            <div class="th-back-name">Mora Nightshade</div>
+            <div class="th-back-alias">The Withered Rose</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Floresce entre rosas mortas. Voz que carrega o peso de histórias que ninguém deveria conhecer.</div>
+            <div class="th-back-tags"><span class="th-back-tag">Gen 1</span><span class="th-back-tag">RPG</span><span class="th-back-tag">Horror</span></div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+            </div>
+            <div class="th-back-debut">487K · Debut 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".7"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#e06ad0" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#e06ad0" fill-opacity=".5"/>
+            </svg>
+            <div class="th-numeral">✦ III ✦</div>
+            <div class="th-name-wrap"><div class="th-name">Carver Grimwick</div><div class="th-alias">Gen 1 · Chaos</div><span class="th-status th-live">● Live</span></div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — III — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
+            <div class="th-back-name">Carver Grimwick</div>
+            <div class="th-back-alias">The Chaos Spider</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Tecelão do caos — o que parece desordem é sempre parte de um plano mais obscuro.</div>
+            <div class="th-back-tags"><span class="th-back-tag">Gen 1</span><span class="th-back-tag">FPS</span><span class="th-back-tag">Músico</span></div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+            </div>
+            <div class="th-back-debut">321K · Debut 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".7"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#70c040" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#70c040" fill-opacity=".5"/>
+            </svg>
+            <div class="th-numeral">✦ V ✦</div>
+            <div class="th-name-wrap"><div class="th-name">Thorn Everbloom</div><div class="th-alias">Gen 1 · Nature</div><span class="th-status th-hiato">◌ Hiatus</span></div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — V — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
+            <div class="th-back-name">Thorn Everbloom</div>
+            <div class="th-back-alias">The Garden Witch</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Guardiã de um jardim que nunca para de crescer — cada espinho guarda um segredo.</div>
+            <div class="th-back-tags"><span class="th-back-tag">Gen 1</span><span class="th-back-tag">Cozy</span><span class="th-back-tag">Art</span></div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+            </div>
+            <div class="th-back-debut">89K · Debut 2024</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".7"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#bf7fff" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#bf7fff" fill-opacity=".5"/>
+            </svg>
+            <div class="th-numeral">✦ II ✦</div>
+            <div class="th-name-wrap"><div class="th-name">Hex Dollmaker</div><div class="th-alias">Gen 2 · Gothic</div><span class="th-status th-new">★ New</span></div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — II — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
+            <div class="th-back-name">Hex Dollmaker</div>
+            <div class="th-back-alias">The Dream Thief</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Artesã de bonecas que rouba sonhos — cada peça guarda um fragmento de alma.</div>
+            <div class="th-back-tags"><span class="th-back-tag">Gen 2</span><span class="th-back-tag">Criativo</span></div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+            </div>
+            <div class="th-back-debut">203K · Debut 2025</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".7"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#80b0ff" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#80b0ff" fill-opacity=".5"/>
+            </svg>
+            <div class="th-numeral">✦ IV ✦</div>
+            <div class="th-name-wrap"><div class="th-name">Sable Lunaris</div><div class="th-alias">Gen 2 · Music</div><span class="th-status th-new">★ New</span></div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — IV — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
+            <div class="th-back-name">Sable Lunaris</div>
+            <div class="th-back-alias">The Moon Singer</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Voz que chega da lua — canta para as almas perdidas sob a luz do luar.</div>
+            <div class="th-back-tags"><span class="th-back-tag">Gen 2</span><span class="th-back-tag">Karaokê</span></div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+            </div>
+            <div class="th-back-debut">156K · Debut 2023</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <div class="th-front">
+            <div class="th-art" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
+            <div class="th-grad"></div>
+            <svg class="th-frame" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect x="3" y="3" width="214" height="324" rx="8" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".7"/>
+              <path d="M3 32 Q3 3 32 3" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 32 Q217 3 188 3" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M3 298 Q3 327 32 327" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M217 298 Q217 327 188 327" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+              <path d="M106 3 L110 10 L114 3" fill="#c090ff" fill-opacity=".5"/>
+              <path d="M106 327 L110 320 L114 327" fill="#c090ff" fill-opacity=".5"/>
+            </svg>
+            <div class="th-numeral">✦ VI ✦</div>
+            <div class="th-name-wrap"><div class="th-name">Vex Mirrorborn</div><div class="th-alias">Gen 2 · Theater</div><span class="th-status th-new">★ New</span></div>
+          </div>
+          <div class="th-back">
+            <div class="th-back-top">✦ — VI — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
+            <div class="th-back-name">Vex Mirrorborn</div>
+            <div class="th-back-alias">The Silver Stage</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Nascido de um espelho partido — cada performance revela uma faceta diferente.</div>
+            <div class="th-back-tags"><span class="th-back-tag">Gen 2</span><span class="th-back-tag">Roleplay</span></div>
+            <div class="th-back-socials">
+              <a href="#" class="th-soc yt"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+            </div>
+            <div class="th-back-debut">71K · Debut 2025</div>
+            <div class="th-back-bot">✦ — TCB — ✦</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
 <!-- ===== STAFF ===== -->
 <section id="staff">
   <div class="section-header reveal">
@@ -2957,6 +3501,13 @@ function switchTab(gen, btn) {
       el.classList.add('visible');
     });
   }, 50);
+}
+
+// ===== FLIP TH (tarot cards na home) =====
+function flipTH(scene) {
+  const card = scene.querySelector('.th-card');
+  if (!card) return;
+  card.classList.toggle('flipped');
 }
 
 // ===== CURSOR =====
