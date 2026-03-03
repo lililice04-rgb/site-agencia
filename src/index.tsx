@@ -49,29 +49,23 @@ app.get('/', (c) => {
 
     /* ===== CUSTOM CURSOR ===== */
     .cursor {
-      width: 20px; height: 20px;
-      border: 2px solid var(--gold);
-      border-radius: 50%;
+      width: 32px; height: 32px;
       position: fixed;
       pointer-events: none;
       z-index: 99999;
-      transform: translate(-50%, -50%);
-      transition: width 0.2s, height 0.2s, background 0.2s;
-      mix-blend-mode: difference;
-    }
-    .cursor-dot {
-      width: 6px; height: 6px;
-      background: var(--gold);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 99999;
-      transform: translate(-50%, -50%);
+      transform: rotate(-45deg);
+      transform-origin: top left;
+      filter: drop-shadow(0 0 5px rgba(212,175,55,0.8)) invert(1) sepia(1) saturate(3) hue-rotate(5deg);
+      background-image: url('https://www.genspark.ai/api/files/s/e07WDWaw');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
     }
     .cursor.hovered {
-      width: 50px; height: 50px;
-      background: rgba(212, 175, 55, 0.15);
+      width: 42px; height: 42px;
+      filter: drop-shadow(0 0 16px rgba(212,175,55,1)) drop-shadow(0 0 6px rgba(155,27,110,0.8)) invert(1) sepia(1) saturate(3) hue-rotate(5deg);
     }
+    .cursor-dot { display: none; }
 
     /* ===== NOISE OVERLAY ===== */
     body::before {
@@ -1559,7 +1553,6 @@ app.get('/', (c) => {
 
 <!-- Custom Cursor -->
 <div class="cursor" id="cursor"></div>
-<div class="cursor-dot" id="cursorDot"></div>
 
 <!-- Particles Canvas -->
 <canvas id="particles-canvas"></canvas>
@@ -2598,21 +2591,19 @@ function switchTab(gen, btn) {
 
 // ===== CURSOR =====
 const cursor = document.getElementById('cursor');
-const cursorDot = document.getElementById('cursorDot');
 let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
 
 document.addEventListener('mousemove', (e) => {
   mouseX = e.clientX;
   mouseY = e.clientY;
-  cursorDot.style.left = mouseX + 'px';
-  cursorDot.style.top = mouseY + 'px';
 });
 
 function animateCursor() {
-  curX += (mouseX - curX) * 0.12;
-  curY += (mouseY - curY) * 0.12;
-  cursor.style.left = curX + 'px';
-  cursor.style.top = curY + 'px';
+  curX += (mouseX - curX) * 0.15;
+  curY += (mouseY - curY) * 0.15;
+  // ponta do ás aponta para cima-direita: offset leve pra hotspot ficar na ponta
+  cursor.style.left = (curX - 4) + 'px';
+  cursor.style.top = (curY - 4) + 'px';
   requestAnimationFrame(animateCursor);
 }
 animateCursor();
