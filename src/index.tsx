@@ -128,10 +128,10 @@ app.get('/', (c) => {
       gap: 0.5rem;
     }
     .nav-logo-img {
-      width: 32px; height: 32px;
+      width: 30px; height: 30px;
       object-fit: contain;
       mix-blend-mode: screen;
-      filter: brightness(1.3) drop-shadow(0 0 6px rgba(155,27,110,0.6));
+      filter: brightness(1.6) contrast(1.1) drop-shadow(0 0 5px rgba(155,27,110,0.7));
       flex-shrink: 0;
     }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
@@ -1582,7 +1582,7 @@ app.get('/', (c) => {
 
 <!-- Navigation -->
 <nav id="mainNav">
-  <a href="#" class="nav-logo"><img src="/tcb-logo.png" alt="TCB" class="nav-logo-img" /> The Cursed Bunnies</a>
+  <a href="#" class="nav-logo"><img src="/static/tcb-logo.png" alt="TCB" class="nav-logo-img" /> The Cursed Bunnies</a>
   <ul class="nav-links">
     <li><a href="#lore">Lore</a></li>
     <li><a href="#talents">Talents</a></li>
