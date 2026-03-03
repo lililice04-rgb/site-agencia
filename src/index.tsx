@@ -44,26 +44,28 @@ app.get('/', (c) => {
       background-color: var(--midnight);
       color: var(--cream);
       overflow-x: hidden;
-      cursor: none;
     }
 
     /* ===== CUSTOM CURSOR ===== */
+    * { cursor: none !important; }
     .cursor {
-      width: 32px; height: 32px;
+      width: 36px; height: 36px;
       position: fixed;
+      top: 0; left: 0;
       pointer-events: none;
       z-index: 99999;
-      transform: rotate(-45deg);
-      transform-origin: top left;
-      filter: drop-shadow(0 0 5px rgba(212,175,55,0.8)) invert(1) sepia(1) saturate(3) hue-rotate(5deg);
-      background-image: url('https://www.genspark.ai/api/files/s/e07WDWaw');
+      filter: drop-shadow(0 0 6px rgba(212,175,55,0.9));
+      transition: width 0.2s, height 0.2s, filter 0.2s;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 8 C50 8 10 48 10 68 C10 85 28 96 45 90 C41 102 32 108 32 108 L68 108 C68 108 59 102 55 90 C72 96 90 85 90 68 C90 48 50 8 50 8Z' fill='%23d4af37'/%3E%3C/svg%3E");
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
+      /* rotaciona para apontar -> tipo cursor */
+      transform: rotate(135deg);
     }
     .cursor.hovered {
-      width: 42px; height: 42px;
-      filter: drop-shadow(0 0 16px rgba(212,175,55,1)) drop-shadow(0 0 6px rgba(155,27,110,0.8)) invert(1) sepia(1) saturate(3) hue-rotate(5deg);
+      width: 46px; height: 46px;
+      filter: drop-shadow(0 0 18px rgba(212,175,55,1)) drop-shadow(0 0 8px rgba(155,27,110,0.9));
     }
     .cursor-dot { display: none; }
 
