@@ -49,7 +49,7 @@ app.get('/', (c) => {
     /* ===== CUSTOM CURSOR ===== */
     * { cursor: none !important; }
     .cursor {
-      width: 36px; height: 36px;
+      width: 22px; height: 22px;
       position: fixed;
       top: 0; left: 0;
       pointer-events: none;
@@ -64,7 +64,7 @@ app.get('/', (c) => {
       transform: rotate(135deg);
     }
     .cursor.hovered {
-      width: 46px; height: 46px;
+      width: 30px; height: 30px;
       filter: drop-shadow(0 0 18px rgba(212,175,55,1)) drop-shadow(0 0 8px rgba(155,27,110,0.9));
     }
     .cursor-dot { display: none; }
@@ -123,6 +123,16 @@ app.get('/', (c) => {
       -webkit-text-fill-color: transparent;
       letter-spacing: 0.05em;
       text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo-img {
+      width: 32px; height: 32px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      filter: brightness(1.3) drop-shadow(0 0 6px rgba(155,27,110,0.6));
+      flex-shrink: 0;
     }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a {
@@ -1572,7 +1582,7 @@ app.get('/', (c) => {
 
 <!-- Navigation -->
 <nav id="mainNav">
-  <a href="#" class="nav-logo">✦ The Cursed Bunnies</a>
+  <a href="#" class="nav-logo"><img src="/tcb-logo.png" alt="TCB" class="nav-logo-img" /> The Cursed Bunnies</a>
   <ul class="nav-links">
     <li><a href="#lore">Lore</a></li>
     <li><a href="#talents">Talents</a></li>
