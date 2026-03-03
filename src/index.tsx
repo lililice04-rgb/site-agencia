@@ -3901,7 +3901,7 @@ app.get('/talents', (c) => {
   <div class="tarot-scene reveal" id="scene-mora" data-tags="live horror" onclick="flipCard(this)">
     <div class="tarot-card">
       <div class="tarot-face">
-        <div class="tarot-art" style="background-image:url('/static/talents/mora-nightshade.png')"></div>
+        <div class="tarot-art" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
         <div class="tarot-gradient"></div>
         <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <!-- Outer frame -->
@@ -3945,7 +3945,7 @@ app.get('/talents', (c) => {
       </div>
       <div class="tarot-back">
         <div class="back-top-ornament">✦ — I — ✦</div>
-        <div class="back-photo" style="background-image:url('/static/talents/mora-nightshade.png')"></div>
+        <div class="back-photo" style="background-image:url('/static/talents/mora-nightshade.jpg')"></div>
         <div class="back-name">Mora Nightshade</div>
         <div class="back-alias">The Withered Rose</div>
         <div class="back-divider"></div>
@@ -3971,7 +3971,7 @@ app.get('/talents', (c) => {
   <div class="tarot-scene reveal" id="scene-hex" data-tags="new horror" onclick="flipCard(this)">
     <div class="tarot-card">
       <div class="tarot-face">
-        <div class="tarot-art" style="background-image:url('/static/talents/hex-dollmaker.png')"></div>
+        <div class="tarot-art" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
         <div class="tarot-gradient"></div>
         <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".7"/>
@@ -4001,7 +4001,7 @@ app.get('/talents', (c) => {
       </div>
       <div class="tarot-back">
         <div class="back-top-ornament">✦ — II — ✦</div>
-        <div class="back-photo" style="background-image:url('/static/talents/hex-dollmaker.png')"></div>
+        <div class="back-photo" style="background-image:url('/static/talents/hex-dollmaker.jpg')"></div>
         <div class="back-name">Hex Dollmaker</div>
         <div class="back-alias">The Dream Thief</div>
         <div class="back-divider"></div>
@@ -4027,7 +4027,7 @@ app.get('/talents', (c) => {
   <div class="tarot-scene reveal" id="scene-carver" data-tags="live horror" onclick="flipCard(this)">
     <div class="tarot-card">
       <div class="tarot-face">
-        <div class="tarot-art" style="background-image:url('/static/talents/carver-grimwick.png')"></div>
+        <div class="tarot-art" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
         <div class="tarot-gradient"></div>
         <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".7"/>
@@ -4055,7 +4055,7 @@ app.get('/talents', (c) => {
       </div>
       <div class="tarot-back">
         <div class="back-top-ornament">✦ — III — ✦</div>
-        <div class="back-photo" style="background-image:url('/static/talents/carver-grimwick.png')"></div>
+        <div class="back-photo" style="background-image:url('/static/talents/carver-grimwick.jpg')"></div>
         <div class="back-name">Carver Grimwick</div>
         <div class="back-alias">The Chaos Spider</div>
         <div class="back-divider"></div>
@@ -4081,7 +4081,7 @@ app.get('/talents', (c) => {
   <div class="tarot-scene reveal" id="scene-sable" data-tags="music" onclick="flipCard(this)">
     <div class="tarot-card">
       <div class="tarot-face">
-        <div class="tarot-art" style="background-image:url('/static/talents/sable-lunaris.png')"></div>
+        <div class="tarot-art" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
         <div class="tarot-gradient"></div>
         <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".7"/>
@@ -4113,7 +4113,7 @@ app.get('/talents', (c) => {
       </div>
       <div class="tarot-back">
         <div class="back-top-ornament">✦ — IV — ✦</div>
-        <div class="back-photo" style="background-image:url('/static/talents/sable-lunaris.png')"></div>
+        <div class="back-photo" style="background-image:url('/static/talents/sable-lunaris.jpg')"></div>
         <div class="back-name">Sable Lunaris</div>
         <div class="back-alias">The Moon Singer</div>
         <div class="back-divider"></div>
@@ -4139,7 +4139,7 @@ app.get('/talents', (c) => {
   <div class="tarot-scene reveal" id="scene-thorn" data-tags="nature live" onclick="flipCard(this)">
     <div class="tarot-card">
       <div class="tarot-face">
-        <div class="tarot-art" style="background-image:url('/static/talents/thorn-everbloom.png')"></div>
+        <div class="tarot-art" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
         <div class="tarot-gradient"></div>
         <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".7"/>
@@ -4169,7 +4169,7 @@ app.get('/talents', (c) => {
       </div>
       <div class="tarot-back">
         <div class="back-top-ornament">✦ — V — ✦</div>
-        <div class="back-photo" style="background-image:url('/static/talents/thorn-everbloom.png')"></div>
+        <div class="back-photo" style="background-image:url('/static/talents/thorn-everbloom.jpg')"></div>
         <div class="back-name">Thorn Everbloom</div>
         <div class="back-alias">The Garden Witch</div>
         <div class="back-divider"></div>
@@ -4195,7 +4195,7 @@ app.get('/talents', (c) => {
   <div class="tarot-scene reveal" id="scene-vex" data-tags="theater new" onclick="flipCard(this)">
     <div class="tarot-card">
       <div class="tarot-face">
-        <div class="tarot-art" style="background-image:url('/static/talents/vex-mirrorborn.png')"></div>
+        <div class="tarot-art" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
         <div class="tarot-gradient"></div>
         <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".7"/>
@@ -4222,7 +4222,7 @@ app.get('/talents', (c) => {
       </div>
       <div class="tarot-back">
         <div class="back-top-ornament">✦ — VI — ✦</div>
-        <div class="back-photo" style="background-image:url('/static/talents/vex-mirrorborn.png')"></div>
+        <div class="back-photo" style="background-image:url('/static/talents/vex-mirrorborn.jpg')"></div>
         <div class="back-name">Vex Mirrorborn</div>
         <div class="back-alias">The Silver Stage</div>
         <div class="back-divider"></div>
@@ -4248,7 +4248,7 @@ app.get('/talents', (c) => {
   <div class="tarot-scene reveal" id="scene-jura" data-tags="science" onclick="flipCard(this)">
     <div class="tarot-card">
       <div class="tarot-face">
-        <div class="tarot-art" style="background-image:url('/static/talents/jurakoto-juju.png')"></div>
+        <div class="tarot-art" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
         <div class="tarot-gradient"></div>
         <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <!-- Split gold/red frame -->
@@ -4286,7 +4286,7 @@ app.get('/talents', (c) => {
       </div>
       <div class="tarot-back">
         <div class="back-top-ornament">✦ — VII — ✦</div>
-        <div class="back-photo" style="background-image:url('/static/talents/jurakoto-juju.png')"></div>
+        <div class="back-photo" style="background-image:url('/static/talents/jurakoto-juju.jpg')"></div>
         <div class="back-name">Jurakoto & Juju</div>
         <div class="back-alias">The Mad Scientists</div>
         <div class="back-divider"></div>
@@ -4325,7 +4325,7 @@ app.get('/talents', (c) => {
     <div class="tarot-scene staff-card reveal" id="scene-virokxy" onclick="flipCard(this)">
       <div class="tarot-card">
         <div class="tarot-face">
-          <div class="tarot-art" style="background-image:url('/static/talents/virokxy-joker.png')"></div>
+          <div class="tarot-art" style="background-image:url('/static/talents/virokxy-joker.jpg')"></div>
           <div class="tarot-gradient"></div>
           <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
             <defs>
@@ -4365,7 +4365,7 @@ app.get('/talents', (c) => {
         </div>
         <div class="tarot-back" style="background:#0a0800;border-color:var(--gold)">
           <div class="back-top-ornament">♠ — JOKER — ♦</div>
-          <div class="back-photo" style="background-image:url('/static/talents/virokxy-joker.png');border-color:var(--gold);box-shadow:0 0 30px rgba(212,175,55,.4)"></div>
+          <div class="back-photo" style="background-image:url('/static/talents/virokxy-joker.jpg');border-color:var(--gold);box-shadow:0 0 30px rgba(212,175,55,.4)"></div>
           <div class="back-name" style="color:var(--gold-light);font-size:.8rem">Virokxy</div>
           <div class="back-alias">Fundadora · The Cursed Bunnies</div>
           <div class="back-divider"></div>
@@ -4389,7 +4389,7 @@ app.get('/talents', (c) => {
     <div class="tarot-scene staff-card reveal" id="scene-duquesa" onclick="flipCard(this)">
       <div class="tarot-card">
         <div class="tarot-face">
-          <div class="tarot-art" style="background-image:url('/static/talents/duquesa-lovers.png')"></div>
+          <div class="tarot-art" style="background-image:url('/static/talents/duquesa-lovers.jpg')"></div>
           <div class="tarot-gradient"></div>
           <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
             <defs>
@@ -4425,7 +4425,7 @@ app.get('/talents', (c) => {
         </div>
         <div class="tarot-back" style="background:#0a0010;border-color:#8040a0">
           <div class="back-top-ornament" style="color:#c060c0;border-color:rgba(192,96,192,.2)">♥ — THE LOVERS — ♥</div>
-          <div class="back-photo" style="background-image:url('/static/talents/duquesa-lovers.png');border-color:#8040a0;box-shadow:0 0 30px rgba(192,96,192,.3)"></div>
+          <div class="back-photo" style="background-image:url('/static/talents/duquesa-lovers.jpg');border-color:#8040a0;box-shadow:0 0 30px rgba(192,96,192,.3)"></div>
           <div class="back-name" style="color:#e0a0e0;font-size:.8rem">Duquesa</div>
           <div class="back-alias">COO · The Cursed Bunnies</div>
           <div class="back-divider" style="background:linear-gradient(to right,transparent,rgba(192,96,192,.4),transparent)"></div>
