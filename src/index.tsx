@@ -1203,133 +1203,28 @@ app.get('/', (c) => {
       background: linear-gradient(to right, transparent, rgba(212,175,55,0.4));
     }
     .staff-owners-title::after { transform: scaleX(-1); }
+    /* ===== OWNER TAROT CARDS (Fundação & Liderança) ===== */
     .owners-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-    }
-    .owner-card {
-      position: relative;
-      background: linear-gradient(135deg, rgba(139,0,0,0.12), rgba(74,14,120,0.18), rgba(13,0,24,0.9));
-      border: 1px solid rgba(212,175,55,0.2);
-      padding: 2rem 2.5rem;
       display: flex;
-      gap: 1.8rem;
-      align-items: center;
-      transition: all 0.4s;
-      overflow: hidden;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0 1rem 1rem;
     }
-    .owner-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0;
-      width: 3px; height: 100%;
-      background: linear-gradient(to bottom, var(--gold), var(--magenta), var(--blood));
-    }
-    .owner-card::after {
-      content: '';
-      position: absolute; top: 0; right: 0;
-      width: 100%; height: 100%;
-      background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(212,175,55,0.04), transparent);
-      pointer-events: none;
-    }
-    .owner-card:hover {
-      border-color: rgba(212,175,55,0.4);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.07);
-    }
-    .owner-avatar {
-      width: 110px; height: 165px;
+
+    /* Reusa .th-scene / .th-card / .th-front / .th-back do bloco de talents */
+    /* Apenas override de tamanho para as owner cards (um pouco maiores) */
+    .owner-th-scene {
+      width: 260px; height: 390px;
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform .3s;
       flex-shrink: 0;
-      border: 2px solid rgba(212,175,55,0.5);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3.2rem;
-      background: #08000e;
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      filter: drop-shadow(0 0 18px rgba(212,175,55,0.3));
     }
-    .owner-avatar-img {
-      position: absolute; inset: 0;
-      background-size: cover;
-      background-position: center top;
-    }
-    .owner-avatar-grad {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 45%;
-      background: linear-gradient(to top, rgba(0,0,0,.92) 0%, transparent 100%);
-    }
-    .owner-avatar-card-num {
-      position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
-      font-family: 'Cinzel', serif; font-size: .5rem; letter-spacing: 3px;
-      color: #d4af37; background: rgba(0,0,0,.6); padding: .1rem .4rem;
-      white-space: nowrap; z-index: 3;
-    }
-    .owner-avatar-label {
-      position: absolute; bottom: 5px; left: 0; right: 0;
-      text-align: center; z-index: 3;
-      font-family: 'Cinzel Decorative', serif;
-      font-size: .48rem; color: #f0d060; letter-spacing: .5px;
-    }
-    .owner-crown {
-      position: absolute;
-      top: -12px; left: 50%;
-      transform: translateX(-50%);
-      font-size: 1rem;
-      filter: drop-shadow(0 0 6px rgba(212,175,55,0.8));
-    }
-    .owner-body { flex: 1; }
-    .owner-role {
-      font-size: 0.65rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .owner-role-dot {
-      width: 4px; height: 4px;
-      background: var(--gold);
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .owner-name {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.3rem;
-      color: var(--cream);
-      margin-bottom: 0.3rem;
-    }
-    .owner-handle {
-      font-family: 'Crimson Text', serif;
-      font-style: italic;
-      color: rgba(212,175,55,0.6);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-    .owner-desc {
-      font-family: 'Crimson Text', serif;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: rgba(245,240,232,0.65);
-      margin-bottom: 1.2rem;
-    }
-    .owner-skills {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin-bottom: 1.2rem;
-    }
-    .skill-tag {
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
-      border: 1px solid rgba(212,175,55,0.25);
-      color: rgba(212,175,55,0.7);
-      background: rgba(212,175,55,0.05);
-    }
-    .owner-socials {
-      display: flex; gap: 0.6rem;
+    .owner-th-scene:hover { transform: translateY(-10px) scale(1.03); }
+    @media (max-width: 620px) {
+      .owners-grid { gap: 1.5rem; }
+      .owner-th-scene { width: 200px; height: 300px; }
     }
 
     /* Staff Team Grid */
@@ -2897,61 +2792,125 @@ app.get('/', (c) => {
     </div>
     <div class="owners-grid">
 
-      <!-- VIRØ-KXY -->
-      <div class="owner-card reveal">
-        <div class="owner-avatar" style="border-color:rgba(212,175,55,0.7);box-shadow:0 0 24px rgba(212,175,55,0.25),inset 0 0 20px rgba(212,175,55,0.05);">
-          <div class="owner-avatar-img" style="background-image:url('/static/talents/virokxy-joker.jpg')"></div>
-          <div class="owner-avatar-grad"></div>
-          <div class="owner-avatar-card-num">✦ THE JOKER ✦</div>
-          <div class="owner-avatar-label">VIRØ-KXY</div>
-        </div>
-        <div class="owner-body">
-          <div class="owner-role"><span class="owner-role-dot"></span>Fundadora &amp; CEO</div>
-          <div class="owner-name" style="font-size:1.15rem;letter-spacing:0.05em;">VIRØ-KXY</div>
-          <div class="owner-handle">@virokzynha</div>
-          <p class="owner-desc">
-            Não entrou no Wonderland — ela o <em>compilou</em>. VIRØ-KXY é o sistema operacional da TCB: parte código, parte sangue, inteiramente imparável. Enquanto o mundo dorme, ela está debugando a realidade e reescrevendo as regras do jogo VTuber com uma frieza que faz flores murcharem e timelines tremerem.
-            Criadora da maldição. Arquiteta do caos. A razão de tudo isso existir.
-          </p>
-          <div class="owner-skills">
-            <span class="skill-tag">Fundadora</span>
-            <span class="skill-tag">Estratégia</span>
-            <span class="skill-tag">Visão Criativa</span>
-            <span class="skill-tag">VTuber</span>
-            <span class="skill-tag">Talent Care</span>
+      <!-- VIRØ-KXY — THE JOKER -->
+      <div class="owner-th-scene reveal" onclick="flipTH(this)">
+        <div class="th-card">
+          <!-- FRENTE -->
+          <div class="th-front" style="border:2px solid #d4af37;">
+            <div class="th-art" style="background-image:url('/static/talents/virokxy-joker.jpg')"></div>
+            <div class="th-grad"></div>
+            <!-- Borda SVG tripla dourada (especial owner) -->
+            <svg class="th-frame" viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="joker-g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#d4af37"/><stop offset="50%" stop-color="#8b0000"/><stop offset="100%" stop-color="#d4af37"/>
+                </linearGradient>
+              </defs>
+              <!-- tripla borda -->
+              <rect x="3"  y="3"  width="254" height="384" rx="8"  fill="none" stroke="url(#joker-g)" stroke-width="2"   stroke-opacity=".9"/>
+              <rect x="8"  y="8"  width="244" height="374" rx="6"  fill="none" stroke="#d4af37"        stroke-width=".6"  stroke-opacity=".45"/>
+              <rect x="13" y="13" width="234" height="364" rx="4"  fill="none" stroke="#d4af37"        stroke-width=".3"  stroke-opacity=".2"/>
+              <!-- ornamentos cantos -->
+              <path d="M3 40 Q3 3 40 3"   fill="none" stroke="#d4af37" stroke-width="1.8" stroke-opacity=".7"/>
+              <path d="M257 40 Q257 3 220 3"   fill="none" stroke="#d4af37" stroke-width="1.8" stroke-opacity=".7"/>
+              <path d="M3 350 Q3 387 40 387"   fill="none" stroke="#d4af37" stroke-width="1.8" stroke-opacity=".7"/>
+              <path d="M257 350 Q257 387 220 387" fill="none" stroke="#d4af37" stroke-width="1.8" stroke-opacity=".7"/>
+              <!-- símbolo do joker topo/base -->
+              <text x="130" y="22" text-anchor="middle" font-family="serif" font-size="12" fill="#d4af37" fill-opacity=".8">★</text>
+              <text x="130" y="382" text-anchor="middle" font-family="serif" font-size="12" fill="#d4af37" fill-opacity=".8">★</text>
+              <!-- naipes nos cantos -->
+              <text x="18"  y="34"  font-family="serif" font-size="9" fill="#d4af37" fill-opacity=".6">♠</text>
+              <text x="236" y="34"  font-family="serif" font-size="9" fill="#d4af37" fill-opacity=".6">♦</text>
+              <text x="18"  y="374" font-family="serif" font-size="9" fill="#d4af37" fill-opacity=".6">♣</text>
+              <text x="236" y="374" font-family="serif" font-size="9" fill="#d4af37" fill-opacity=".6">♥</text>
+            </svg>
+            <div class="th-numeral" style="font-size:.65rem;">✦ THE JOKER ✦</div>
+            <div class="th-name-wrap">
+              <div class="th-name" style="font-size:.72rem;">VIRØ-KXY</div>
+              <div class="th-alias">Fundadora &amp; CEO</div>
+              <span class="th-status th-live">● CEO</span>
+            </div>
           </div>
-          <div class="owner-socials">
-            <a href="https://www.tiktok.com/@virokzynha" target="_blank" class="social-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
-            <a href="https://www.twitch.tv/viroxynha" target="_blank" class="social-btn" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <!-- VERSO -->
+          <div class="th-back" style="border:2px solid #d4af37;background:linear-gradient(160deg,#0d0005,#1a0000,#0d000e);">
+            <div class="th-back-top" style="color:#d4af37;font-size:.55rem;">✦ — THE JOKER — ✦</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/virokxy-joker.jpg');border-color:#d4af37;width:68px;height:68px;box-shadow:0 0 20px rgba(212,175,55,.4);"></div>
+            <div class="th-back-name" style="font-size:.72rem;color:#f0d060;">VIRØ-KXY</div>
+            <div class="th-back-alias" style="color:rgba(212,175,55,.6);">Fundadora &amp; CEO</div>
+            <div class="th-back-div"></div>
+            <div class="th-back-bio">Não entrou no Wonderland — ela o <em>compilou</em>. VIRØ-KXY é o sistema operacional da TCB: parte código, parte sangue, inteiramente imparável. Criadora da maldição. Arquiteta do caos.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag">Fundadora</span>
+              <span class="th-back-tag">CEO</span>
+              <span class="th-back-tag">VTuber</span>
+              <span class="th-back-tag">The Joker</span>
+            </div>
+            <div class="th-back-socials">
+              <a href="https://www.tiktok.com/@virokzynha" target="_blank" onclick="event.stopPropagation()" class="th-soc tt"><i class="fab fa-tiktok"></i></a>
+              <a href="https://www.twitch.tv/viroxynha" target="_blank" onclick="event.stopPropagation()" class="th-soc tw"><i class="fab fa-twitch"></i></a>
+            </div>
+            <div class="th-back-debut" style="color:rgba(212,175,55,.6);">Fundadora • TCB</div>
+            <div class="th-back-bot" style="color:#d4af37;">✦ — TCB — ✦</div>
           </div>
         </div>
       </div>
 
-      <!-- DUQUESA -->
-      <div class="owner-card reveal reveal-delay-2">
-        <div class="owner-avatar" style="border-color:rgba(180,100,255,0.7);box-shadow:0 0 24px rgba(155,27,110,0.3),inset 0 0 20px rgba(180,100,255,0.05);">
-          <div class="owner-avatar-img" style="background-image:url('/static/talents/duquesa-lovers.jpg')"></div>
-          <div class="owner-avatar-grad"></div>
-          <div class="owner-avatar-card-num" style="color:#c084fc;">✦ THE LOVERS ✦</div>
-          <div class="owner-avatar-label" style="color:#e9d5ff;">DUQUESA</div>
-        </div>
-        <div class="owner-body">
-          <div class="owner-role"><span class="owner-role-dot"></span>Co-Fundadora &amp; Duquesa</div>
-          <div class="owner-name">Duquesa</div>
-          <div class="owner-handle">VTuber • Comissões Abertas</div>
-          <p class="owner-desc">
-            Chegou ao Wonderland de mansinho — como todo gato faz. A Duquesa não precisa de barulho para ocupar espaço: sua presença é a elegância silenciosa que equilibra o caos da agência. VTuber com alma de artista, ela vive entre comissões, sonhos e o fio invisível que mantém tudo costurado.
-            Quando a TCB precisa de coração, é ela quem aparece.
-          </p>
-          <div class="owner-skills">
-            <span class="skill-tag">Co-Fundadora</span>
-            <span class="skill-tag">VTuber</span>
-            <span class="skill-tag">Arte</span>
-            <span class="skill-tag">Comissões</span>
-            <span class="skill-tag">Criativa</span>
+      <!-- DUQUESA — THE LOVERS -->
+      <div class="owner-th-scene reveal reveal-delay-2" onclick="flipTH(this)">
+        <div class="th-card">
+          <!-- FRENTE -->
+          <div class="th-front" style="border:2px solid #9b1b6e;">
+            <div class="th-art" style="background-image:url('/static/talents/duquesa-lovers.jpg')"></div>
+            <div class="th-grad" style="background:linear-gradient(to top,rgba(30,0,50,.97) 0%,rgba(30,0,50,.6) 60%,transparent 100%);"></div>
+            <!-- Borda SVG corações violeta (especial owner) -->
+            <svg class="th-frame" viewBox="0 0 260 390" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="lovers-g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c084fc"/><stop offset="50%" stop-color="#9b1b6e"/><stop offset="100%" stop-color="#c084fc"/>
+                </linearGradient>
+              </defs>
+              <rect x="3"  y="3"  width="254" height="384" rx="8" fill="none" stroke="url(#lovers-g)" stroke-width="2"  stroke-opacity=".9"/>
+              <rect x="8"  y="8"  width="244" height="374" rx="6" fill="none" stroke="#c084fc"         stroke-width=".5" stroke-opacity=".35"/>
+              <!-- cantos curvos -->
+              <path d="M3 40 Q3 3 40 3"   fill="none" stroke="#c084fc" stroke-width="1.8" stroke-opacity=".65"/>
+              <path d="M257 40 Q257 3 220 3"   fill="none" stroke="#c084fc" stroke-width="1.8" stroke-opacity=".65"/>
+              <path d="M3 350 Q3 387 40 387"   fill="none" stroke="#c084fc" stroke-width="1.8" stroke-opacity=".65"/>
+              <path d="M257 350 Q257 387 220 387" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-opacity=".65"/>
+              <!-- corações topo/base -->
+              <text x="130" y="23" text-anchor="middle" font-family="serif" font-size="13" fill="#c084fc" fill-opacity=".85">♥</text>
+              <text x="130" y="383" text-anchor="middle" font-family="serif" font-size="13" fill="#c084fc" fill-opacity=".85">♥</text>
+              <!-- corações cantos -->
+              <text x="17"  y="34"  font-family="serif" font-size="9" fill="#c084fc" fill-opacity=".55">♥</text>
+              <text x="235" y="34"  font-family="serif" font-size="9" fill="#c084fc" fill-opacity=".55">♥</text>
+              <text x="17"  y="375" font-family="serif" font-size="9" fill="#c084fc" fill-opacity=".55">♥</text>
+              <text x="235" y="375" font-family="serif" font-size="9" fill="#c084fc" fill-opacity=".55">♥</text>
+            </svg>
+            <div class="th-numeral" style="font-size:.65rem;color:#c084fc;text-shadow:0 0 8px rgba(192,132,252,.6);">♥ THE LOVERS ♥</div>
+            <div class="th-name-wrap">
+              <div class="th-name" style="font-size:.72rem;color:#e9d5ff;text-shadow:0 0 10px rgba(192,132,252,.5);">DUQUESA</div>
+              <div class="th-alias" style="color:rgba(233,213,255,.5);">Co-Fundadora</div>
+              <span class="th-status th-new" style="background:#3b0764;color:#c084fc;border-color:#7c3aed;">● COO</span>
+            </div>
           </div>
-          <div class="owner-socials">
-            <span style="font-size:0.7rem;color:rgba(245,240,232,0.3);letter-spacing:0.1em;font-style:italic;">redes em breve ✦</span>
+          <!-- VERSO -->
+          <div class="th-back" style="border:2px solid #9b1b6e;background:linear-gradient(160deg,#0d0015,#1a0030,#0d0015);">
+            <div class="th-back-top" style="color:#c084fc;font-size:.55rem;">♥ — THE LOVERS — ♥</div>
+            <div class="th-back-photo" style="background-image:url('/static/talents/duquesa-lovers.jpg');border-color:#9b1b6e;width:68px;height:68px;box-shadow:0 0 20px rgba(155,27,110,.4);"></div>
+            <div class="th-back-name" style="font-size:.72rem;color:#e9d5ff;">DUQUESA</div>
+            <div class="th-back-alias" style="color:rgba(192,132,252,.6);">Co-Fundadora &amp; COO</div>
+            <div class="th-back-div" style="background:linear-gradient(to right,transparent,rgba(192,132,252,.4),transparent);"></div>
+            <div class="th-back-bio">Chegou ao Wonderland de mansinho — como todo gato faz. A presença elegante que equilibra o caos da agência. VTuber com alma de artista, o coração da TCB.</div>
+            <div class="th-back-tags">
+              <span class="th-back-tag" style="border-color:rgba(192,132,252,.3);color:rgba(192,132,252,.7);">Co-Fundadora</span>
+              <span class="th-back-tag" style="border-color:rgba(192,132,252,.3);color:rgba(192,132,252,.7);">VTuber</span>
+              <span class="th-back-tag" style="border-color:rgba(192,132,252,.3);color:rgba(192,132,252,.7);">Arte</span>
+              <span class="th-back-tag" style="border-color:rgba(192,132,252,.3);color:rgba(192,132,252,.7);">The Lovers</span>
+            </div>
+            <div class="th-back-socials">
+              <span style="font-size:.5rem;color:rgba(192,132,252,.4);font-style:italic;font-family:'Crimson Text',serif;">redes em breve ✦</span>
+            </div>
+            <div class="th-back-debut" style="color:rgba(192,132,252,.5);">Co-Fundadora • TCB</div>
+            <div class="th-back-bot" style="color:#9b1b6e;">♥ — TCB — ♥</div>
           </div>
         </div>
       </div>
