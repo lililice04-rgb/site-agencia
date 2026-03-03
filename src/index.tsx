@@ -463,35 +463,133 @@ app.get('/', (c) => {
       padding: 8rem 2rem;
       background: var(--midnight);
     }
-    /* ===== ROSTER GRID — estilo Mythos ===== */
+    /* ===== ROSTER GRID — carta mágica ===== */
     .roster-grid {
       max-width: 1300px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+      perspective: 1200px;
     }
     @media (max-width: 600px) {
       .roster-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     }
 
-    /* Card principal — retrato alto */
+    /* ---- CARD — carta mágica 3D ---- */
     .vtuber-card {
       position: relative;
-      overflow: hidden;
-      background: rgba(10,0,20,0.6);
-      border: 1px solid rgba(155,27,110,0.2);
-      aspect-ratio: 3/5;
+      aspect-ratio: 2/3;
       cursor: pointer;
-      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-    }
-    .vtuber-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      border-color: rgba(212,175,55,0.5);
-      box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 40px rgba(155,27,110,0.3);
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      border-radius: 12px;
+      will-change: transform;
+      /* tilt é aplicado via JS inline */
     }
 
-    /* Arte do personagem — ocupa o card inteiro */
+    /* Camada interna que recebe o tilt */
+    .card-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(155,27,110,0.4);
+      background: rgba(8,0,18,0.9);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .vtuber-card:hover .card-inner {
+      border-color: rgba(212,175,55,0.7);
+      box-shadow:
+        0 0 0 1px rgba(212,175,55,0.15) inset,
+        0 25px 60px rgba(0,0,0,0.8),
+        0 0 50px rgba(155,27,110,0.35);
+    }
+
+    /* Borda decorativa interna (cantos e laterais como carta) */
+    .card-border {
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(155,27,110,0.25);
+      border-radius: 8px;
+      z-index: 4;
+      pointer-events: none;
+      transition: border-color 0.3s;
+    }
+    .vtuber-card:hover .card-border {
+      border-color: rgba(212,175,55,0.35);
+    }
+    /* Cantos decorativos */
+    .card-border::before, .card-border::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.6;
+    }
+    .card-border::before {
+      top: -1px; left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+    .card-border::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 2px 2px 0;
+    }
+    /* Cantos extras via pseudo em .card-inner */
+    .card-inner::before {
+      content: '';
+      position: absolute;
+      top: 13px; right: 13px;
+      width: 16px; height: 16px;
+      border-top: 2px solid rgba(212,175,55,0.6);
+      border-right: 2px solid rgba(212,175,55,0.6);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .card-inner::after {
+      content: '';
+      position: absolute;
+      bottom: 13px; left: 13px;
+      width: 16px; height: 16px;
+      border-bottom: 2px solid rgba(212,175,55,0.6);
+      border-left: 2px solid rgba(212,175,55,0.6);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Efeito holográfico/foil que segue o mouse */
+    .card-foil {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      /* Gradiente radial no ponto do mouse + shimmer arco-íris */
+      background:
+        radial-gradient(
+          ellipse 80% 80% at var(--mx, 50%) var(--my, 50%),
+          rgba(255,255,255,0.14) 0%,
+          rgba(212,175,55,0.20) 15%,
+          rgba(200,50,180,0.18) 35%,
+          rgba(74,14,120,0.14) 60%,
+          transparent 80%
+        ),
+        linear-gradient(
+          calc(var(--mx, 50%) * 1.8deg + 80deg),
+          rgba(212,175,55,0.06) 0%,
+          rgba(155,27,110,0.08) 25%,
+          rgba(74,14,120,0.06) 50%,
+          rgba(212,175,55,0.05) 75%,
+          rgba(200,50,180,0.06) 100%
+        );
+      mix-blend-mode: screen;
+    }
+    .vtuber-card:hover .card-foil { opacity: 1; }
+
+    /* Arte — preenche o card inteiro */
     .vtuber-art {
       position: absolute;
       inset: 0;
@@ -499,153 +597,137 @@ app.get('/', (c) => {
       align-items: flex-end;
       justify-content: center;
       overflow: hidden;
+      z-index: 1;
     }
     .vtuber-emoji {
-      font-size: 9rem;
+      font-size: 10rem;
       position: relative; z-index: 2;
-      margin-bottom: 5rem;
-      filter: drop-shadow(0 0 30px rgba(155,27,110,0.6));
+      margin-bottom: 4.5rem;
+      filter: drop-shadow(0 0 25px rgba(155,27,110,0.55));
       transition: transform 0.5s ease, filter 0.5s ease;
+      line-height: 1;
     }
     .vtuber-card:hover .vtuber-emoji {
-      transform: scale(1.08) translateY(-12px);
-      filter: drop-shadow(0 0 50px rgba(155,27,110,1));
+      transform: scale(1.1) translateY(-14px);
+      filter: drop-shadow(0 0 55px rgba(155,27,110,1)) drop-shadow(0 0 20px rgba(212,175,55,0.5));
     }
     .vtuber-art-bg {
       position: absolute; inset: 0;
       z-index: 0;
+      transition: transform 0.5s ease;
+    }
+    .vtuber-card:hover .vtuber-art-bg {
+      transform: scale(1.05);
     }
 
-    /* Gradiente de base — funde personagem com fundo */
+    /* Gradiente base — cria profundidade */
     .vtuber-art::after {
       content: '';
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(
         to bottom,
-        transparent 30%,
-        rgba(10,0,20,0.3) 60%,
-        rgba(10,0,20,0.95) 100%
+        rgba(8,0,18,0.1) 0%,
+        transparent 35%,
+        rgba(8,0,18,0.5) 65%,
+        rgba(8,0,18,0.97) 100%
       );
       z-index: 3;
       pointer-events: none;
     }
 
-    /* Badge de status */
+    /* Badge */
     .vtuber-badge {
-      position: absolute; top: 0.8rem; right: 0.8rem;
+      position: absolute; top: 10px; right: 10px;
       font-family: 'Josefin Sans', sans-serif;
-      font-size: 0.55rem;
+      font-size: 0.52rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      padding: 0.25rem 0.6rem;
+      padding: 0.22rem 0.55rem;
       border: 1px solid;
       z-index: 10;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
     }
     .badge-live {
-      color: #ff4444;
-      border-color: #ff4444;
+      color: #ff4444; border-color: #ff4444;
       background: rgba(255,68,68,0.12);
       animation: livePulse 1.5s ease-in-out infinite;
     }
     .badge-new {
-      color: var(--gold);
-      border-color: rgba(212,175,55,0.6);
+      color: var(--gold); border-color: rgba(212,175,55,0.6);
       background: rgba(212,175,55,0.1);
     }
     .badge-hiatus {
-      color: var(--silver);
-      border-color: rgba(168,169,173,0.5);
+      color: var(--silver); border-color: rgba(168,169,173,0.5);
       background: rgba(168,169,173,0.08);
     }
 
-    /* Info em overlay na base do card */
+    /* Info overlay na base */
     .vtuber-info {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      z-index: 5;
-      padding: 1.2rem 1rem 1rem;
-      background: linear-gradient(to top, rgba(10,0,20,0.98) 0%, rgba(10,0,20,0.7) 70%, transparent 100%);
-      transform: translateY(0);
-      transition: all 0.4s ease;
+      z-index: 8;
+      padding: 1rem 1rem 0.9rem;
+      background: linear-gradient(to top, rgba(8,0,18,0.98) 0%, rgba(8,0,18,0.8) 60%, transparent 100%);
     }
     .vtuber-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--cream);
-      margin-bottom: 0.2rem;
-      letter-spacing: 0.05em;
+      margin-bottom: 0.15rem;
+      letter-spacing: 0.04em;
       line-height: 1.3;
     }
     .vtuber-alias {
       font-family: 'Crimson Text', serif;
       font-style: italic;
       color: var(--gold);
-      font-size: 0.8rem;
-      margin-bottom: 0;
+      font-size: 0.78rem;
       opacity: 0.9;
     }
 
-    /* Tags — escondidas, surgem no hover */
+    /* Tags — reveladas no hover */
     .vtuber-tags {
       display: flex; flex-wrap: wrap; gap: 0.3rem;
-      margin-top: 0.6rem;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.4s ease, opacity 0.4s ease;
+      margin-top: 0.5rem;
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
     }
-    .vtuber-card:hover .vtuber-tags {
-      max-height: 60px;
-      opacity: 1;
-    }
+    .vtuber-card:hover .vtuber-tags { max-height: 60px; opacity: 1; }
     .tag {
-      font-size: 0.55rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.15rem 0.5rem;
+      font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.12rem 0.45rem;
       border: 1px solid rgba(155,27,110,0.35);
-      color: rgba(245,240,232,0.55);
+      color: rgba(245,240,232,0.5);
       background: rgba(155,27,110,0.06);
     }
 
-    /* Sociais — escondidos, surgem no hover */
+    /* Sociais — reveladas no hover */
     .vtuber-social {
-      display: flex; gap: 0.5rem;
-      margin-top: 0.7rem;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.4s ease 0.05s, opacity 0.4s ease 0.05s;
+      display: flex; gap: 0.45rem; margin-top: 0.6rem;
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height 0.35s ease 0.05s, opacity 0.35s ease 0.05s;
     }
-    .vtuber-card:hover .vtuber-social {
-      max-height: 50px;
-      opacity: 1;
-    }
+    .vtuber-card:hover .vtuber-social { max-height: 50px; opacity: 1; }
     .social-btn {
-      width: 28px; height: 28px;
+      width: 26px; height: 26px;
       border: 1px solid rgba(212,175,55,0.3);
       display: flex; align-items: center; justify-content: center;
       color: rgba(245,240,232,0.6);
       text-decoration: none;
       transition: all 0.25s;
-      font-size: 0.75rem;
-      background: rgba(10,0,20,0.5);
+      font-size: 0.72rem;
+      background: rgba(8,0,18,0.6);
       backdrop-filter: blur(4px);
     }
     .social-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+      border-color: var(--gold); color: var(--gold);
       background: rgba(212,175,55,0.15);
-      transform: scale(1.1);
+      transform: scale(1.12);
     }
     .vtuber-sub {
       font-family: 'Josefin Sans', sans-serif;
-      font-size: 0.6rem;
-      color: rgba(245,240,232,0.3);
-      margin-top: 0.5rem;
-      letter-spacing: 0.12em;
+      font-size: 0.58rem; color: rgba(245,240,232,0.28);
+      margin-top: 0.4rem; letter-spacing: 0.12em;
     }
     .sub-count { color: var(--gold); font-weight: 600; }
 
@@ -910,13 +992,14 @@ app.get('/', (c) => {
       overflow: hidden;
       background: linear-gradient(135deg, rgba(26,0,48,0.85), rgba(13,0,24,0.95));
       border: 1px solid rgba(155,27,110,0.35);
-      transition: all 0.4s ease;
+      transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.3s ease;
       cursor: pointer;
+      border-radius: 12px;
+      will-change: transform;
+      transform-style: preserve-3d;
     }
     .duo-card:hover {
-      border-color: rgba(155,27,110,0.7);
-      transform: translateY(-8px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 50px rgba(155,27,110,0.25);
+      border-color: rgba(212,175,55,0.6);
     }
     .duo-card::before {
       content: '';
@@ -1931,6 +2014,7 @@ app.get('/', (c) => {
 
       <!-- ===== CARD DUPLO: JURAKOTO & JUJU ===== -->
       <div class="duo-card reveal" onclick="openModal('jurajuju')">
+        <div class="card-foil"></div>
         <div class="duo-art">
           <!-- Imagem panorâmica dos dois -->
           <img src="/static/jurajuju-full.png" alt="Jurakoto & Juju"
@@ -1972,6 +2056,8 @@ app.get('/', (c) => {
       </div>
       <!-- ===== FIM CARD DUPLO ===== -->
       <div class="vtuber-card reveal" onclick="openModal('mora')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(139,0,0,0.3),rgba(74,14,120,0.4));">
           <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(139,0,0,0.2),transparent);"></div>
           <span class="vtuber-emoji">🐰</span>
@@ -1991,6 +2077,8 @@ app.get('/', (c) => {
       </div>
 
       <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('carver')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(100,0,80,0.4),rgba(50,0,90,0.5));">
           <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(100,0,80,0.3),transparent);"></div>
           <span class="vtuber-emoji">🕷️</span>
@@ -2010,6 +2098,8 @@ app.get('/', (c) => {
       </div>
 
       <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('thorn')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(20,60,0,0.3),rgba(50,20,80,0.4));">
           <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(20,80,0,0.2),transparent);"></div>
           <span class="vtuber-emoji">🌹</span>
@@ -2034,6 +2124,8 @@ app.get('/', (c) => {
   <div class="talents-panel" id="panel-gen2">
     <div class="roster-grid">
       <div class="vtuber-card reveal" onclick="openModal('hex')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(74,14,120,0.4),rgba(30,0,60,0.5));">
           <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(74,14,120,0.3),transparent);"></div>
           <span class="vtuber-emoji">🦇</span>
@@ -2053,6 +2145,8 @@ app.get('/', (c) => {
       </div>
 
       <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('sable')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(0,30,60,0.5),rgba(74,14,120,0.3));">
           <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(0,50,100,0.2),transparent);"></div>
           <span class="vtuber-emoji">🌙</span>
@@ -2072,6 +2166,8 @@ app.get('/', (c) => {
       </div>
 
       <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('vex')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(50,0,80,0.5),rgba(80,20,0,0.3));">
           <div class="vtuber-art-bg" style="background:radial-gradient(circle,rgba(80,0,120,0.2),transparent);"></div>
           <span class="vtuber-emoji">🎭</span>
@@ -2092,6 +2188,8 @@ app.get('/', (c) => {
 
       <!-- TEASER -->
       <div class="vtuber-card reveal reveal-delay-3" style="cursor:default;">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(13,0,24,0.9),rgba(26,0,48,0.8));">
           <span style="font-size:5rem;opacity:0.1;">?</span>
           <span class="vtuber-badge badge-new" style="top:50%;right:50%;transform:translate(50%,-50%);">Em Breve</span>
@@ -2110,6 +2208,7 @@ app.get('/', (c) => {
     <div class="roster-grid">
       <!-- Card duo no painel todos -->
       <div class="duo-card reveal" onclick="openModal('jurajuju')">
+        <div class="card-foil"></div>
         <div class="duo-art">
           <img src="/static/jurajuju-full.png" alt="Jurakoto & Juju" class="duo-profile-img" loading="eager" />
           <span style="position:absolute;bottom:0.9rem;left:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Juju</span>
@@ -2125,6 +2224,8 @@ app.get('/', (c) => {
         </div>
       </div>
             <div class="vtuber-card reveal" onclick="openModal('mora')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(139,0,0,0.3),rgba(74,14,120,0.4));">
           <span class="vtuber-emoji">🐰</span><span class="vtuber-badge badge-live">● Live</span>
         </div>
@@ -2136,6 +2237,8 @@ app.get('/', (c) => {
         </div>
       </div>
       <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('carver')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(100,0,80,0.4),rgba(50,0,90,0.5));">
           <span class="vtuber-emoji">🕷️</span><span class="vtuber-badge badge-live">● Live</span>
         </div>
@@ -2147,6 +2250,8 @@ app.get('/', (c) => {
         </div>
       </div>
       <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('thorn')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(20,60,0,0.3),rgba(50,20,80,0.4));">
           <span class="vtuber-emoji">🌹</span><span class="vtuber-badge badge-hiatus">◌ Hiatus</span>
         </div>
@@ -2158,6 +2263,8 @@ app.get('/', (c) => {
         </div>
       </div>
       <div class="vtuber-card reveal reveal-delay-3" onclick="openModal('hex')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(74,14,120,0.4),rgba(30,0,60,0.5));">
           <span class="vtuber-emoji">🦇</span><span class="vtuber-badge badge-new">★ New</span>
         </div>
@@ -2169,6 +2276,8 @@ app.get('/', (c) => {
         </div>
       </div>
       <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('sable')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(0,30,60,0.5),rgba(74,14,120,0.3));">
           <span class="vtuber-emoji">🌙</span><span class="vtuber-badge badge-new">★ New</span>
         </div>
@@ -2180,6 +2289,8 @@ app.get('/', (c) => {
         </div>
       </div>
       <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('vex')">
+        <div class="card-foil"></div>
+        <div class="card-border"></div>
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(50,0,80,0.5),rgba(80,20,0,0.3));">
           <span class="vtuber-emoji">🎭</span><span class="vtuber-badge badge-new">★ New</span>
         </div>
@@ -3180,6 +3291,86 @@ if (heroTitle) {
     heroTitle.style.transform = '';
   });
 }
+
+// ===== 3D CARD TILT (Mythos-style) =====
+(function() {
+  const MAX_TILT = 18;       // graus máximos de inclinação
+  const SCALE_ON  = 1.06;    // zoom no hover
+  const SCALE_OFF = 1.0;
+
+  function applyTilt(card, e) {
+    const rect  = card.getBoundingClientRect();
+    const cx    = rect.left + rect.width  / 2;
+    const cy    = rect.top  + rect.height / 2;
+    const dx    = (e.clientX - cx) / (rect.width  / 2);  // -1 … +1
+    const dy    = (e.clientY - cy) / (rect.height / 2);  // -1 … +1
+
+    const rotY  =  dx * MAX_TILT;   // eixo Y → vira esquerda/direita
+    const rotX  = -dy * MAX_TILT;   // eixo X → vira cima/baixo
+
+    card.style.transform =
+      \`perspective(900px) rotateX(\${rotX}deg) rotateY(\${rotY}deg) scale(\${SCALE_ON})\`;
+
+    // Brilho holográfico segue o mouse (via variáveis CSS)
+    const foil = card.querySelector('.card-foil');
+    if (foil) {
+      const px = ((dx + 1) / 2 * 100).toFixed(1);   // 0–100%
+      const py = ((dy + 1) / 2 * 100).toFixed(1);
+      foil.style.setProperty('--mx', px + '%');
+      foil.style.setProperty('--my', py + '%');
+      foil.style.opacity = '1';
+    }
+
+    // Sombra dinâmica: segue a direção do tilt
+    const sx = (-dx * 20).toFixed(1);
+    const sy = (-dy * 20).toFixed(1);
+    card.style.boxShadow =
+      \`\${sx}px \${sy}px 40px rgba(155,27,110,0.55),
+       \${sx}px \${sy}px 80px rgba(0,0,0,0.6),
+       0 0 30px rgba(212,175,55,0.2)\`;
+  }
+
+  function resetTilt(card) {
+    card.style.transform   = \`perspective(900px) rotateX(0deg) rotateY(0deg) scale(\${SCALE_OFF})\`;
+    card.style.boxShadow   = '';
+    card.style.transition  = 'transform 0.5s ease, box-shadow 0.5s ease';
+    const foil = card.querySelector('.card-foil');
+    if (foil) foil.style.opacity = '0';
+  }
+
+  function attachTilt(card) {
+    card.style.transition = 'transform 0.08s linear, box-shadow 0.08s linear';
+
+    card.addEventListener('mouseenter', function() {
+      this.style.transition = 'transform 0.08s linear, box-shadow 0.08s linear';
+    });
+
+    card.addEventListener('mousemove', function(e) {
+      applyTilt(this, e);
+    });
+
+    card.addEventListener('mouseleave', function() {
+      resetTilt(this);
+    });
+  }
+
+  // Aplicar em todos os cards de vtuber e no duo
+  document.querySelectorAll('.vtuber-card, .duo-card').forEach(attachTilt);
+
+  // Re-aplicar quando tabs mudam (cards ficam ocultos/visíveis)
+  document.querySelectorAll('.talents-tab').forEach(btn => {
+    btn.addEventListener('click', function() {
+      setTimeout(() => {
+        document.querySelectorAll('.vtuber-card, .duo-card').forEach(card => {
+          if (!card._tiltAttached) {
+            attachTilt(card);
+            card._tiltAttached = true;
+          }
+        });
+      }, 100);
+    });
+  });
+})();
 
 // ===== ACTIVE NAV LINK =====
 const sections = document.querySelectorAll('section[id]');
