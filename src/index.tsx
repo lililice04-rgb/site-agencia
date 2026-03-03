@@ -847,7 +847,7 @@ app.get('/', (c) => {
 
     /* ===== TALENTS SECTION ===== */
 
-    /* ---- CARD DUPLO (irmãos/duo) ---- */
+    /* ---- CARD DUPLO (irmãos/duo) — formato igual vtuber-card ---- */
     .duo-card {
       position: relative;
       overflow: hidden;
@@ -870,181 +870,112 @@ app.get('/', (c) => {
       opacity: 0; transition: opacity 0.4s;
     }
     .duo-card:hover::before { opacity: 1; }
-    /* linha central divisória */
-    .duo-card::after {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0;
-      left: 50%;
-      width: 1px;
-      background: linear-gradient(to bottom, transparent, rgba(155,27,110,0.6), rgba(212,175,55,0.4), rgba(155,27,110,0.6), transparent);
-      z-index: 4;
-    }
+    /* Área de arte do duo — mesmo padrão do vtuber-art */
     .duo-art {
       width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: relative;
-      overflow: hidden;
-      min-height: 360px;
-    }
-    .duo-art-half {
-      position: relative;
+      aspect-ratio: 3/4;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      position: relative;
       overflow: hidden;
-      padding-bottom: 0;
+      background: linear-gradient(180deg, rgba(74,14,120,0.5) 0%, rgba(155,27,110,0.3) 50%, rgba(10,0,20,0.9) 100%);
     }
-    .duo-art-half img {
-      width: 100%;
-      height: 360px;
-      object-fit: contain;
-      object-position: bottom center;
-      filter: drop-shadow(0 0 25px rgba(155,27,110,0.6));
-      transition: transform 0.5s ease, filter 0.5s ease;
-      position: relative; z-index: 2;
-    }
-    .duo-art-half.juju-side img {
-      filter: drop-shadow(0 0 25px rgba(180,40,130,0.7)) brightness(1.05);
-    }
-    .duo-art-half.jurakoto-side img {
-      filter: drop-shadow(0 0 25px rgba(100,20,180,0.7)) brightness(1.0);
-    }
-    .duo-card:hover .duo-art-half img {
-      transform: scale(1.06) translateY(-8px);
-      filter: drop-shadow(0 0 45px rgba(155,27,110,1)) brightness(1.08);
-    }
-    .duo-card:hover .duo-art-half.juju-side img {
-      filter: drop-shadow(0 0 45px rgba(200,50,150,1)) brightness(1.12);
-    }
-    .duo-card:hover .duo-art-half.jurakoto-side img {
-      filter: drop-shadow(0 0 45px rgba(120,30,200,1)) brightness(1.08);
-    }
-    /* Hover na foto circular de perfil */
-    .duo-card:hover .duo-art-half img[style*="border-radius:50%"] {
-      transform: scale(1.06);
-      box-shadow: 0 0 50px rgba(155,27,110,0.9), 0 0 90px rgba(74,14,120,0.5), 0 0 20px rgba(212,175,55,0.3) !important;
-      border-color: rgba(212,175,55,0.9) !important;
-    }
-    .duo-art-half-bg {
+    .duo-art::after {
+      content: '';
       position: absolute; inset: 0;
-      z-index: 1;
+      background: radial-gradient(ellipse at 50% 40%, rgba(155,27,110,0.2) 0%, transparent 70%);
+      pointer-events: none;
     }
-    .duo-name-overlay {
-      position: absolute;
-      bottom: 0.8rem;
-      z-index: 5;
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: rgba(245,240,232,0.7);
-      text-shadow: 0 0 10px rgba(0,0,0,0.8);
+    /* Foto de perfil circular dentro da área */
+    .duo-profile-img {
+      width: 72%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(212,175,55,0.55);
+      box-shadow: 0 0 35px rgba(155,27,110,0.65), 0 0 70px rgba(74,14,120,0.35);
+      position: relative; z-index: 2;
+      transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
     }
-    .duo-name-overlay.left { left: 0.8rem; }
-    .duo-name-overlay.right { right: 0.8rem; text-align: right; }
+    .duo-card:hover .duo-profile-img {
+      transform: scale(1.07) translateY(-6px);
+      box-shadow: 0 0 55px rgba(155,27,110,0.95), 0 0 100px rgba(74,14,120,0.55), 0 0 25px rgba(212,175,55,0.35);
+      border-color: rgba(212,175,55,0.9);
+    }
+    /* Badge DUO centralizado */
     .duo-badge-duo {
       position: absolute;
-      top: 1rem; left: 50%;
+      bottom: 1rem; left: 50%;
       transform: translateX(-50%);
       z-index: 6;
       font-size: 0.6rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      padding: 0.3rem 1rem;
+      padding: 0.3rem 1.2rem;
       border: 1px solid rgba(155,27,110,0.6);
-      background: rgba(74,14,120,0.5);
+      background: rgba(74,14,120,0.6);
       color: rgba(245,240,232,0.9);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(6px);
       white-space: nowrap;
+      font-family: 'Josefin Sans', sans-serif;
     }
+    /* Partículas decorativas */
+    .duo-particles span {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatParticle 4s ease-in-out infinite;
+    }
+    @keyframes floatParticle {
+      0%,100% { transform: translateY(0) scale(1); opacity: 0.6; }
+      50% { transform: translateY(-10px) scale(1.3); opacity: 1; }
+    }
+    /* Info section */
     .duo-info {
-      padding: 1.5rem 2rem;
+      padding: 1.2rem 1.5rem 1.4rem;
       border-top: 1px solid rgba(155,27,110,0.2);
     }
     .duo-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.5rem;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
     .duo-names {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.2rem;
+      font-size: 1rem;
       color: var(--cream);
       text-shadow: 0 0 20px rgba(155,27,110,0.3);
     }
     .duo-names span {
       color: var(--magenta);
-      font-size: 1rem;
-      margin: 0 0.5rem;
-      text-shadow: 0 0 10px rgba(155,27,110,0.5);
+      font-size: 0.85rem;
+      margin: 0 0.4rem;
     }
     .duo-alias {
       font-family: 'Crimson Text', serif;
       font-style: italic;
       color: var(--gold);
-      font-size: 0.9rem;
-      margin-bottom: 0.8rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.7rem;
     }
     .duo-desc {
       font-family: 'Crimson Text', serif;
-      font-size: 1rem;
-      line-height: 1.75;
-      color: rgba(245,240,232,0.72);
-      margin-bottom: 1rem;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.65);
+      margin-bottom: 0.9rem;
     }
     .duo-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.6rem;
     }
-    #talents {
-      padding: 8rem 2rem;
-      background: var(--midnight);
-    }
-    .talents-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      margin-bottom: 3rem;
-      border: 1px solid rgba(212,175,55,0.15);
-      max-width: 420px;
-      margin-left: auto;
-      margin-right: auto;
-      position: relative;
-    }
-    .talents-tab {
-      flex: 1;
-      padding: 0.7rem 1.5rem;
-      background: transparent;
-      border: none;
-      color: rgba(245,240,232,0.4);
-      font-family: 'Josefin Sans', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.3s;
-      position: relative;
-    }
-    .talents-tab.active {
-      background: linear-gradient(135deg, rgba(155,27,110,0.3), rgba(74,14,120,0.2));
-      color: var(--gold);
-    }
-    .talents-tab::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.3s;
-    }
-    .talents-tab.active::after { transform: scaleX(1); }
     .talents-panel { display: none; }
     .talents-panel.active { display: block; }
 
@@ -1900,51 +1831,48 @@ app.get('/', (c) => {
 
       <!-- ===== CARD DUPLO: JURAKOTO & JUJU ===== -->
       <div class="duo-card reveal" onclick="openModal('jurajuju')">
-        <div class="duo-art" style="grid-template-columns:1fr;min-height:300px;">
-          <!-- FOTO DE PERFIL CENTRALIZADA -->
-          <div class="duo-art-half juju-side" style="justify-content:center;align-items:center;background:linear-gradient(180deg,rgba(80,0,120,0.5) 0%,rgba(155,27,110,0.35) 50%,rgba(20,0,40,0.8) 100%);">
-            <div class="duo-art-half-bg" style="background:radial-gradient(ellipse at center,rgba(155,27,110,0.3) 0%,rgba(74,14,120,0.2) 50%,transparent 80%);"></div>
-            <!-- Partículas decorativas -->
-            <div style="position:absolute;inset:0;z-index:1;overflow:hidden;">
-              <div style="position:absolute;top:15%;left:10%;width:4px;height:4px;border-radius:50%;background:rgba(212,175,55,0.6);box-shadow:0 0 8px rgba(212,175,55,0.8);"></div>
-              <div style="position:absolute;top:25%;right:12%;width:3px;height:3px;border-radius:50%;background:rgba(155,27,110,0.8);box-shadow:0 0 6px rgba(155,27,110,1);"></div>
-              <div style="position:absolute;bottom:30%;left:8%;width:3px;height:3px;border-radius:50%;background:rgba(212,175,55,0.5);box-shadow:0 0 6px rgba(212,175,55,0.7);"></div>
-              <div style="position:absolute;top:40%;right:8%;width:5px;height:5px;border-radius:50%;background:rgba(155,27,110,0.5);box-shadow:0 0 10px rgba(155,27,110,0.8);"></div>
-            </div>
-            <img src="/static/jurajuju-profile.png" alt="Jurakoto & Juju" loading="eager"
-              style="width:220px;height:220px;object-fit:cover;border-radius:50%;border:2px solid rgba(212,175,55,0.5);box-shadow:0 0 30px rgba(155,27,110,0.6),0 0 60px rgba(74,14,120,0.3);position:relative;z-index:2;transition:all 0.4s ease;"
-            />
-            <!-- Badge sobre a imagem -->
-            <div style="position:absolute;bottom:0.6rem;left:50%;transform:translateX(-50%);background:rgba(15,0,30,0.85);border:1px solid rgba(212,175,55,0.4);padding:0.2rem 1rem;font-family:'Josefin Sans',sans-serif;font-size:0.55rem;letter-spacing:0.2em;color:var(--gold);white-space:nowrap;z-index:3;backdrop-filter:blur(4px);">✦ IRMÃS DO WONDERLAND ✦</div>
+        <!-- Área de arte — mesmo formato que .vtuber-art -->
+        <div class="duo-art">
+          <!-- Fundo radial decorativo -->
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(155,27,110,0.25) 0%,rgba(74,14,120,0.15) 50%,transparent 80%);z-index:1;pointer-events:none;"></div>
+          <!-- Partículas decorativas -->
+          <div class="duo-particles" style="position:absolute;inset:0;z-index:1;">
+            <span style="top:12%;left:14%;width:5px;height:5px;background:rgba(212,175,55,0.7);box-shadow:0 0 8px rgba(212,175,55,0.9);animation-delay:0s;"></span>
+            <span style="top:20%;right:16%;width:3px;height:3px;background:rgba(155,27,110,0.9);box-shadow:0 0 6px rgba(155,27,110,1);animation-delay:1s;"></span>
+            <span style="bottom:25%;left:10%;width:4px;height:4px;background:rgba(212,175,55,0.6);box-shadow:0 0 7px rgba(212,175,55,0.8);animation-delay:2s;"></span>
+            <span style="top:60%;right:12%;width:4px;height:4px;background:rgba(155,27,110,0.7);box-shadow:0 0 8px rgba(155,27,110,0.9);animation-delay:0.5s;"></span>
+            <span style="top:35%;left:8%;width:3px;height:3px;background:rgba(255,200,220,0.5);box-shadow:0 0 5px rgba(255,180,210,0.7);animation-delay:1.5s;"></span>
           </div>
+          <!-- Foto de perfil circular -->
+          <img src="/static/jurajuju-profile.png" alt="Jurakoto & Juju"
+            class="duo-profile-img"
+            loading="eager"
+          />
+          <!-- Badge no rodapé da arte -->
           <span class="duo-badge-duo">✦ Duo • Gen 1</span>
         </div>
+        <!-- Informações -->
         <div class="duo-info">
           <div class="duo-title-row">
             <div class="duo-names">Jurakoto <span>&</span> Juju</div>
             <div class="vtuber-tags" style="margin:0;">
               <span class="tag">Duo</span>
               <span class="tag">Dark Sci-Fi</span>
-              <span class="tag">Irmãos</span>
+              <span class="tag">Irmãs</span>
             </div>
           </div>
           <div class="duo-alias">"Os Experimentos do Além-Espelho"</div>
           <p class="duo-desc">
-            Dois corpos. Uma maldição. Jurakoto e Juju não chegaram ao Wonderland — eles foram <em>trazidos</em>.
-            Vítimas de experimentos científicos que ultrapassaram os limites do que deveria existir,
-            as irmãs carregam marcas que nenhum laboratório conseguiu apagar: olhos que enxergam o que
-            outros não veem, e uma ligação entre si que nem a morte separaria.
-            No Wonderland, finalmente encontraram um lugar onde ser amaldiçoado é ser livre.
+            Dois corpos. Uma maldição. Vítimas de experimentos que cruzaram os limites do que deveria existir —
+            no Wonderland, finalmente encontraram um lugar onde ser amaldiçoado é ser livre.
           </p>
           <div class="duo-footer">
             <div class="vtuber-tags" style="margin:0;">
               <span class="tag">Gameplay</span>
               <span class="tag">Lore</span>
-              <span class="tag">Dark Sci-Fi</span>
               <span class="tag">Colabs</span>
             </div>
-            <div style="display:flex;gap:0.6rem;align-items:center;">
-              <span style="font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.15em;color:rgba(245,240,232,0.4);text-transform:uppercase;">Clique para ver +</span>
+            <div style="display:flex;gap:0.5rem;align-items:center;">
               <a href="https://www.tiktok.com/@jurakoto" target="_blank" class="social-btn" title="TikTok" onclick="event.stopPropagation()"><i class="fab fa-tiktok"></i></a>
             </div>
           </div>
@@ -2089,15 +2017,15 @@ app.get('/', (c) => {
   <div class="talents-panel" id="panel-all">
     <div class="roster-grid">
       <!-- Card duo no painel todos -->
-      <div class="duo-card reveal" onclick="openModal('jurajuju')" style="grid-column:span 2;">
-        <div class="duo-art" style="grid-template-columns:1fr;min-height:240px;">
-          <div class="duo-art-half juju-side" style="justify-content:center;align-items:center;background:linear-gradient(180deg,rgba(80,0,120,0.5),rgba(155,27,110,0.35),rgba(20,0,40,0.8));">
-            <div class="duo-art-half-bg" style="background:radial-gradient(ellipse at center,rgba(155,27,110,0.3),rgba(74,14,120,0.2) 50%,transparent 80%);"></div>
-            <img src="/static/jurajuju-profile.png" alt="Jurakoto & Juju" loading="eager"
-              style="width:180px;height:180px;object-fit:cover;border-radius:50%;border:2px solid rgba(212,175,55,0.5);box-shadow:0 0 30px rgba(155,27,110,0.6),0 0 60px rgba(74,14,120,0.3);position:relative;z-index:2;"
-            />
-            <div style="position:absolute;bottom:0.6rem;left:50%;transform:translateX(-50%);background:rgba(15,0,30,0.85);border:1px solid rgba(212,175,55,0.4);padding:0.2rem 1rem;font-family:'Josefin Sans',sans-serif;font-size:0.55rem;letter-spacing:0.2em;color:var(--gold);white-space:nowrap;z-index:3;">✦ IRMÃS DO WONDERLAND ✦</div>
+      <div class="duo-card reveal" onclick="openModal('jurajuju')">
+        <div class="duo-art">
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(155,27,110,0.25),rgba(74,14,120,0.15) 50%,transparent 80%);z-index:1;pointer-events:none;"></div>
+          <div class="duo-particles" style="position:absolute;inset:0;z-index:1;">
+            <span style="top:12%;left:14%;width:5px;height:5px;background:rgba(212,175,55,0.7);box-shadow:0 0 8px rgba(212,175,55,0.9);animation-delay:0s;"></span>
+            <span style="top:20%;right:16%;width:3px;height:3px;background:rgba(155,27,110,0.9);box-shadow:0 0 6px rgba(155,27,110,1);animation-delay:1s;"></span>
+            <span style="bottom:25%;left:10%;width:4px;height:4px;background:rgba(212,175,55,0.6);box-shadow:0 0 7px rgba(212,175,55,0.8);animation-delay:2s;"></span>
           </div>
+          <img src="/static/jurajuju-profile.png" alt="Jurakoto & Juju" class="duo-profile-img" loading="eager" />
           <span class="duo-badge-duo">✦ Duo • Gen 1</span>
         </div>
         <div class="duo-info">
@@ -2108,7 +2036,7 @@ app.get('/', (c) => {
           <div class="duo-alias">"Os Experimentos do Além-Espelho"</div>
         </div>
       </div>
-      <div class="vtuber-card reveal" onclick="openModal('mora')">
+            <div class="vtuber-card reveal" onclick="openModal('mora')">
         <div class="vtuber-art" style="background:linear-gradient(135deg,rgba(139,0,0,0.3),rgba(74,14,120,0.4));">
           <span class="vtuber-emoji">🐰</span><span class="vtuber-badge badge-live">● Live</span>
         </div>
