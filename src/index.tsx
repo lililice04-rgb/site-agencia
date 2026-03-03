@@ -855,9 +855,7 @@ app.get('/', (c) => {
       border: 1px solid rgba(155,27,110,0.35);
       transition: all 0.4s ease;
       cursor: pointer;
-      grid-column: span 2;
     }
-    @media (max-width: 640px) { .duo-card { grid-column: span 1; } }
     .duo-card:hover {
       border-color: rgba(155,27,110,0.7);
       transform: translateY(-8px);
