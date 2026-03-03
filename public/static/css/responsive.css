@@ -1,0 +1,48 @@
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1300px) {
+  .tarot-grid-home { grid-template-columns: repeat(3, 260px); gap: 2rem; }
+  .th-scene { width: 260px; height: 390px; }
+}
+
+@media (max-width: 900px) {
+  .tarot-grid-home { grid-template-columns: repeat(2, 240px); gap: 1.5rem; }
+  .th-scene { width: 240px; height: 360px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  .lore-container { grid-template-columns: 1fr; }
+  .lore-card { width: 260px; height: 340px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .requirements { grid-template-columns: 1fr; }
+  .hero-title { font-size: clamp(2rem, 10vw, 4rem); }
+  .schedule-row td { padding: 0.8rem 0.5rem; font-size: 0.8rem; }
+  .sch-content { display: none; }
+}
+
+@media (max-width: 700px) {
+  .owners-grid { gap: 1.5rem; }
+  .owner-th-scene { width: 240px; height: 360px; }
+}
+
+@media (max-width: 600px) {
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .schedule-table { font-size: 0.8rem; }
+  .sch-platform { display: none; }
+}
+
+@media (max-width: 560px) {
+  .tarot-grid-home { grid-template-columns: repeat(2, 165px); gap: 1rem; }
+  .th-scene { width: 165px; height: 248px; }
+}
+
+@media (max-width: 520px) {
+  .owner-th-scene { width: 200px; height: 300px; }
+}
+
+@media (max-width: 380px) {
+  .tarot-grid-home { grid-template-columns: repeat(1, 280px); gap: 1.25rem; }
+  .th-scene { width: 280px; height: 420px; }
+}
