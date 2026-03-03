@@ -977,6 +977,50 @@ app.get('/', (c) => {
     .talents-panel { display: none; }
     .talents-panel.active { display: block; }
 
+    /* ===== TABS DE GERAÇÃO ===== */
+    .talents-tabs {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .talents-tab {
+      position: relative;
+      padding: 0.65rem 1.8rem;
+      background: transparent;
+      border: 1px solid rgba(212,175,55,0.2);
+      color: rgba(245,240,232,0.45);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      outline: none;
+    }
+    .talents-tab:hover {
+      border-color: rgba(212,175,55,0.5);
+      color: rgba(245,240,232,0.8);
+      background: rgba(212,175,55,0.06);
+      transform: translateY(-2px);
+    }
+    .talents-tab.active {
+      background: linear-gradient(135deg, rgba(155,27,110,0.35), rgba(74,14,120,0.3));
+      border-color: rgba(212,175,55,0.6);
+      color: var(--gold);
+      box-shadow: 0 0 18px rgba(155,27,110,0.3), 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .talents-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
     /* ===== STAFF SECTION ===== */
     #staff {
       padding: 8rem 2rem;
