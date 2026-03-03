@@ -3392,1010 +3392,564 @@ window.addEventListener('scroll', () => {
 })
 
 // =============================================
-// PÁGINA /TALENTS — Cartas de Baralho Góticas
+// PÁGINA /TALENTS — Tarot Cards Premium v2
 // =============================================
 app.get('/talents', (c) => {
   return c.html(`<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Talents — The Cursed Bunnies</title>
-  <meta name="description" content="Os talentos amaldiçoados do Wonderland, em forma de cartas do destino."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
-<style>
-/* ── RESET & VARS ── */
-*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-:root {
-  --blood:   #8b0000; --rose:   #c0392b; --magenta:#9b1b6e;
-  --violet:  #4a0e78; --deep:   #1a0030; --midnight:#0d0018;
-  --gold:    #d4af37; --gold2:  #f0d060; --silver: #a8a9ad;
-  --cream:   #f5f0e8;
-  --card-w:  200px;   --card-h: 320px;
-}
-body {
-  font-family:'Josefin Sans',sans-serif;
-  background:var(--midnight); color:var(--cream);
-  overflow-x:hidden; min-height:100vh;
-}
-* { cursor:none !important; }
-#cur {
-  width:22px;height:22px;position:fixed;top:0;left:0;
-  pointer-events:none;z-index:99999;
-  filter:drop-shadow(0 0 6px rgba(212,175,55,.9));
-  transition:width .2s,height .2s,filter .2s;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 8C50 8 10 48 10 68C10 85 28 96 45 90C41 102 32 108 32 108L68 108C68 108 59 102 55 90C72 96 90 85 90 68C90 48 50 8 50 8Z' fill='%23d4af37'/%3E%3C/svg%3E");
-  background-size:contain;background-repeat:no-repeat;background-position:center;
-  transform:rotate(135deg);
-}
-#cur.h{width:30px;height:30px;filter:drop-shadow(0 0 18px rgba(212,175,55,1)) drop-shadow(0 0 8px rgba(155,27,110,.9));}
-::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--midnight)}::-webkit-scrollbar-thumb{background:var(--magenta);border-radius:3px}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.3;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--gold:#d4af37;--gold-light:#f0d060;--blood:#8b0000;--midnight:#0a0010;--cream:#f5e6c8;--silver:#c0c0c0}
+    body{background:var(--midnight);background-image:radial-gradient(ellipse at 20% 50%,rgba(139,0,0,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(74,14,120,.1) 0%,transparent 60%);min-height:100vh;color:var(--cream);font-family:'Crimson Text',serif}
 
-/* ── NAV ── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.85rem 2rem;
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(13,0,24,.96);border-bottom:1px solid rgba(212,175,55,.18);backdrop-filter:blur(10px);}
-.nav-logo{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:.95rem;
-  text-decoration:none;display:flex;align-items:center;gap:.5rem;
-  background:linear-gradient(135deg,var(--gold),var(--rose),var(--magenta));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-logo img{width:26px;height:26px;object-fit:contain;mix-blend-mode:screen;filter:brightness(1.6) drop-shadow(0 0 5px rgba(155,27,110,.7));}
-.nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none;}
-.nav-links a{color:rgba(245,240,232,.6);text-decoration:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:color .25s;}
-.nav-links a:hover,.nav-links a.active{color:var(--gold);}
-.nav-back{display:flex;align-items:center;gap:.4rem;color:rgba(245,240,232,.45);text-decoration:none;
-  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
-  border:1px solid rgba(212,175,55,.18);padding:.3rem .75rem;transition:all .25s;}
-.nav-back:hover{color:var(--gold);border-color:rgba(212,175,55,.55);}
-@media(max-width:700px){.nav-links{display:none;}.nav-back span{display:none;}}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,0,16,.97);border-bottom:1px solid rgba(212,175,55,.25);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Cinzel Decorative',serif;font-size:1rem;color:var(--gold);letter-spacing:.15em;text-decoration:none}
+    .nav-links{display:flex;gap:2rem;list-style:none}
+    .nav-links a{color:rgba(245,230,200,.7);text-decoration:none;font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;transition:color .3s}
+    .nav-links a:hover,.nav-links a.active{color:var(--gold)}
 
-/* ── HERO ── */
-.hero{padding:7.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;}
-.hero::before{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(74,14,120,.5),transparent 70%);pointer-events:none;}
-.hero-sup{font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.38em;
-  text-transform:uppercase;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:.7rem;margin-bottom:.9rem;}
-.hero-sup::before,.hero-sup::after{content:'';flex:1;max-width:55px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.5));}
-.hero-sup::after{transform:scaleX(-1);}
-.hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5.5vw,4rem);
-  font-weight:900;line-height:1.1;margin-bottom:1rem;}
-.hero-title .g{background:linear-gradient(135deg,var(--gold),var(--rose),var(--magenta));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.hero-sub{font-family:'Crimson Text',serif;font-style:italic;
-  font-size:clamp(.95rem,2.3vw,1.18rem);color:rgba(245,240,232,.55);
-  max-width:480px;margin:0 auto 2rem;line-height:1.7;}
-.divider{display:flex;align-items:center;justify-content:center;gap:.55rem;
-  margin:0 auto 2.5rem;max-width:240px;}
-.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.4));}
-.divider-line:last-child{transform:scaleX(-1);}
-.divider i{color:rgba(212,175,55,.5);font-size:.58rem;}
+    .page-hero{padding:9rem 2rem 3rem;text-align:center;position:relative}
+    .hero-ornament{font-size:1.2rem;color:var(--gold);opacity:.6;letter-spacing:.5em;margin-bottom:1rem;display:block}
+    .hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--gold);letter-spacing:.1em;text-shadow:0 0 40px rgba(212,175,55,.3),0 2px 4px rgba(0,0,0,.8);margin-bottom:.5rem}
+    .hero-sub{font-family:'Cinzel',serif;font-size:.8rem;color:rgba(212,175,55,.6);letter-spacing:.3em;text-transform:uppercase;margin-bottom:2rem}
+    .hero-divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto 3rem;max-width:400px}
+    .hero-divider::before,.hero-divider::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.5))}
+    .hero-divider::after{background:linear-gradient(to left,transparent,rgba(212,175,55,.5))}
+    .hero-divider span{color:var(--gold);font-size:1.2rem}
 
-/* ── FILTER TABS ── */
-.tabs{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1.5rem;}
-.tab{font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:.18em;
-  text-transform:uppercase;padding:.5rem 1.3rem;border:1px solid rgba(212,175,55,.22);
-  background:transparent;color:rgba(245,240,232,.45);transition:all .3s;position:relative;overflow:hidden;}
-.tab::before{content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(155,27,110,.12),rgba(74,14,120,.12));opacity:0;transition:opacity .3s;}
-.tab:hover::before,.tab.active::before{opacity:1;}
-.tab:hover,.tab.active{color:var(--gold);border-color:rgba(212,175,55,.55);}
-.tab.active{box-shadow:0 0 22px rgba(212,175,55,.15),inset 0 -2px 0 var(--gold);}
+    .filter-bar{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:0 2rem 3rem}
+    .filter-btn{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1.4rem;border:1px solid rgba(212,175,55,.3);border-radius:0;background:transparent;color:rgba(212,175,55,.6);cursor:pointer;transition:all .3s;clip-path:polygon(8px 0%,calc(100% - 8px) 0%,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0% calc(100% - 8px),0% 8px)}
+    .filter-btn:hover,.filter-btn.active{background:rgba(212,175,55,.12);color:var(--gold);border-color:var(--gold);box-shadow:0 0 15px rgba(212,175,55,.2)}
 
-/* ── CARDS STAGE ── */
-.stage{
-  max-width:1380px;margin:0 auto;
-  padding:1rem 2rem 5rem;
-}
-/* Grid de cartas */
-.deck{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(var(--card-w),1fr));
-  gap:2.2rem 1.6rem;
-  justify-items:center;
-}
-@media(max-width:640px){
-  :root{--card-w:155px;--card-h:248px;}
-  .deck{gap:1.4rem .9rem;}
-}
-@media(max-width:400px){
-  :root{--card-w:140px;--card-h:224px;}
-  .deck{gap:1rem .7rem;}
-}
+    /* GRID */
+    .tarot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2.5rem 2rem;padding:1rem 3rem 6rem;max-width:1400px;margin:0 auto;justify-items:center}
 
-/* ── GERAÇÃO LABEL ── */
-.gen-sep{
-  grid-column:1/-1;
-  display:flex;align-items:center;gap:.9rem;
-  font-family:'Josefin Sans',sans-serif;font-size:.58rem;letter-spacing:.32em;
-  text-transform:uppercase;color:rgba(212,175,55,.45);
-  margin-top:.5rem;margin-bottom:-.6rem;
-}
-.gen-sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.2),transparent);}
+    /* CARD WRAPPER */
+    .tarot-wrap{perspective:1200px;width:200px;height:340px;cursor:pointer;transition:transform .3s ease}
+    .tarot-wrap:hover{transform:translateY(-8px) scale(1.03)}
+    .tarot-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+    .tarot-wrap.flipped .tarot-inner{transform:rotateY(180deg)}
+    .tarot-front,.tarot-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden}
+    .tarot-back{transform:rotateY(180deg)}
 
-/* ── CARTA WRAPPER ── */
-.card-wrap{
-  width:var(--card-w);height:var(--card-h);
-  perspective:900px;
-  will-change:transform;
-}
-/* scene — recebe o tilt */
-.card-scene{
-  width:100%;height:100%;
-  position:relative;
-  transform-style:preserve-3d;
-  transition:transform .55s ease,box-shadow .55s ease;
-}
-/* frente e verso */
-.card-face{
-  position:absolute;inset:0;
-  border-radius:12px;overflow:hidden;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-.card-back{transform:rotateY(180deg);}
-/* flip ao hover */
-.card-wrap:hover .card-scene{transform:rotateY(180deg) scale(1.06);}
+    /* CARD FACE BASE */
+    .card-face{width:100%;height:100%;position:relative;border-radius:8px;overflow:hidden}
+    .card-face::before{content:'';position:absolute;inset:5px;border:1px solid rgba(212,175,55,.4);border-radius:5px;z-index:10;pointer-events:none}
+    .card-face::after{content:'';position:absolute;inset:0;border:3px solid rgba(212,175,55,.4);border-radius:8px;z-index:10;pointer-events:none}
 
-/* ── VERSO DA CARTA (padrão TCB) ── */
-.card-back{
-  background:linear-gradient(160deg,var(--deep),var(--midnight));
-  border:2px solid rgba(212,175,55,.35);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:.7rem;
-  position:relative;overflow:hidden;
-}
-.card-back::before{
-  content:'';position:absolute;inset:8px;
-  border:1px solid rgba(212,175,55,.18);border-radius:7px;pointer-events:none;
-}
-/* padrão losango */
-.card-back::after{
-  content:'';position:absolute;inset:0;opacity:.06;
-  background-image:
-    repeating-linear-gradient(45deg,rgba(212,175,55,.6) 0,rgba(212,175,55,.6) 1px,transparent 0,transparent 50%),
-    repeating-linear-gradient(-45deg,rgba(212,175,55,.6) 0,rgba(212,175,55,.6) 1px,transparent 0,transparent 50%);
-  background-size:22px 22px;
-}
-.back-logo{
-  width:56px;height:56px;object-fit:contain;
-  mix-blend-mode:screen;filter:brightness(2) drop-shadow(0 0 10px rgba(212,175,55,.6));
-  position:relative;z-index:2;
-}
-.back-title{
-  font-family:'UnifrakturMaguntia',cursive;
-  font-size:clamp(.95rem,3vw,1.1rem);
-  color:var(--gold);letter-spacing:.06em;
-  position:relative;z-index:2;text-align:center;line-height:1.3;
-}
-.back-sub{
-  font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.28em;
-  text-transform:uppercase;color:rgba(212,175,55,.4);
-  position:relative;z-index:2;
-}
-/* cantos dourados no verso */
-.back-corner{position:absolute;width:18px;height:18px;z-index:3;}
-.back-corner.tl{top:14px;left:14px;border-top:2px solid rgba(212,175,55,.55);border-left:2px solid rgba(212,175,55,.55);}
-.back-corner.tr{top:14px;right:14px;border-top:2px solid rgba(212,175,55,.55);border-right:2px solid rgba(212,175,55,.55);}
-.back-corner.bl{bottom:14px;left:14px;border-bottom:2px solid rgba(212,175,55,.55);border-left:2px solid rgba(212,175,55,.55);}
-.back-corner.br{bottom:14px;right:14px;border-bottom:2px solid rgba(212,175,55,.55);border-right:2px solid rgba(212,175,55,.55);}
+    /* Elementos internos */
+    .card-numeral{position:absolute;top:12px;left:0;right:0;text-align:center;z-index:20;font-family:'Cinzel',serif;font-size:.65rem;font-weight:600;letter-spacing:.3em;color:var(--gold);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+    .card-art{position:absolute;inset:32px 6px 82px;z-index:5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .card-art-emoji{font-size:5rem;filter:drop-shadow(0 4px 20px rgba(0,0,0,.6));line-height:1}
+    .card-divider-line{position:absolute;bottom:76px;left:12px;right:12px;z-index:20;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.5) 30%,rgba(212,175,55,.5) 70%,transparent)}
+    .card-title-band{position:absolute;bottom:0;left:0;right:0;z-index:20;padding:1rem .5rem .7rem}
+    .card-name{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-align:center;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 4px rgba(0,0,0,.9);line-height:1.2;display:block}
+    .card-alias{font-family:'Crimson Text',serif;font-size:.6rem;font-style:italic;color:rgba(245,230,200,.75);text-align:center;display:block;margin-top:2px}
 
-/* ── FRENTE DA CARTA ── */
-.card-front{
-  background:var(--midnight);
-  border:2px solid rgba(212,175,55,.28);
-  display:flex;flex-direction:column;
-  position:relative;overflow:hidden;
-}
-/* borda interna */
-.card-front::before{
-  content:'';position:absolute;inset:6px;
-  border:1px solid rgba(212,175,55,.14);border-radius:7px;
-  z-index:6;pointer-events:none;
-}
-/* cantos da frente */
-.front-tl,.front-tr,.front-bl,.front-br{
-  position:absolute;width:14px;height:14px;z-index:7;pointer-events:none;
-}
-.front-tl{top:10px;left:10px;border-top:2px solid rgba(212,175,55,.5);border-left:2px solid rgba(212,175,55,.5);}
-.front-tr{top:10px;right:10px;border-top:2px solid rgba(212,175,55,.5);border-right:2px solid rgba(212,175,55,.5);}
-.front-bl{bottom:10px;left:10px;border-bottom:2px solid rgba(212,175,55,.5);border-left:2px solid rgba(212,175,55,.5);}
-.front-br{bottom:10px;right:10px;border-bottom:2px solid rgba(212,175,55,.5);border-right:2px solid rgba(212,175,55,.5);}
+    /* Cantos decorativos */
+    .card-corner{position:absolute;z-index:30;width:22px;height:22px;pointer-events:none}
+    .card-corner svg{width:100%;height:100%}
+    .card-corner.tl{top:7px;left:7px}
+    .card-corner.tr{top:7px;right:7px;transform:scaleX(-1)}
+    .card-corner.bl{bottom:7px;left:7px;transform:scaleY(-1)}
+    .card-corner.br{bottom:7px;right:7px;transform:scale(-1)}
 
-/* Naipe no canto (topo e fundo invertido) */
-.suit{
-  position:absolute;top:14px;left:14px;
-  display:flex;flex-direction:column;align-items:center;
-  z-index:8;line-height:1;gap:1px;
-}
-.suit-b{bottom:14px;right:14px;top:auto;left:auto;transform:rotate(180deg);}
-.suit-symbol{font-size:clamp(.85rem,3vw,1rem);filter:drop-shadow(0 0 4px rgba(212,175,55,.4));}
-.suit-rank{font-family:'Cinzel Decorative',serif;font-size:clamp(.58rem,2vw,.7rem);color:var(--gold);letter-spacing:0;}
+    /* Badge */
+    .card-badge{position:absolute;top:8px;right:8px;z-index:25;font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px}
+    .badge-live{background:rgba(220,50,50,.85);color:#fff;border:1px solid rgba(255,100,100,.5)}
+    .badge-new{background:rgba(212,175,55,.8);color:#000}
+    .badge-hiatus{background:rgba(80,80,80,.8);color:var(--silver)}
 
-/* Arte central */
-.card-art{
-  flex:1;position:relative;overflow:hidden;
-  display:flex;align-items:flex-end;justify-content:center;
-  min-height:0;
-}
-.card-art-bg{position:absolute;inset:0;z-index:0;transition:transform .5s;}
-.card-art-emoji{
-  font-size:clamp(4.5rem,22vw,6.8rem);
-  position:relative;z-index:2;
-  margin-bottom:clamp(1.5rem,5vw,2rem);
-  filter:drop-shadow(0 0 20px rgba(155,27,110,.7));
-  transition:transform .45s,filter .45s;
-  line-height:1;
-}
-/* gradiente sobre arte */
-.card-art::after{
-  content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(8,0,18,.05) 0%,transparent 25%,rgba(8,0,18,.55) 68%,rgba(8,0,18,.98) 100%);
-}
+    /* --- ESTILOS ÚNICOS POR PERSONAGEM --- */
+    /* MORA */
+    .card-mora .card-face{background:linear-gradient(170deg,#1a0005 0%,#3d0010 35%,#1a0005 70%,#0d0008 100%);box-shadow:0 0 0 1px rgba(180,0,0,.4),0 20px 60px rgba(139,0,0,.5)}
+    .card-mora .card-face::after{border-color:rgba(180,0,0,.7)}
+    .card-mora .card-face::before{border-color:rgba(212,150,150,.4)}
+    .card-mora .card-numeral,.card-mora .card-name{color:#e87878}
+    .card-mora .card-art-emoji{filter:drop-shadow(0 0 20px rgba(220,0,0,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+    .card-mora .card-title-band{background:linear-gradient(to top,rgba(10,0,5,.95) 0%,rgba(10,0,5,.85) 60%,transparent 100%)}
+    /* HEX */
+    .card-hex .card-face{background:linear-gradient(170deg,#0d0020 0%,#25004a 35%,#0d0020 70%,#06000f 100%);box-shadow:0 0 0 1px rgba(100,0,180,.4),0 20px 60px rgba(74,14,120,.5)}
+    .card-hex .card-face::after{border-color:rgba(120,0,200,.7)}
+    .card-hex .card-face::before{border-color:rgba(180,100,255,.35)}
+    .card-hex .card-numeral,.card-hex .card-name{color:#bf7fff}
+    .card-hex .card-art-emoji{filter:drop-shadow(0 0 20px rgba(120,0,200,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+    .card-hex .card-title-band{background:linear-gradient(to top,rgba(6,0,15,.97) 0%,rgba(6,0,15,.85) 60%,transparent 100%)}
+    /* CARVER */
+    .card-carver .card-face{background:linear-gradient(170deg,#060012 0%,#1a0035 35%,#060012 70%,#030009 100%);box-shadow:0 0 0 1px rgba(80,0,80,.5),0 20px 60px rgba(100,0,80,.5)}
+    .card-carver .card-face::after{border-color:rgba(150,0,120,.7)}
+    .card-carver .card-face::before{border-color:rgba(200,80,180,.35)}
+    .card-carver .card-numeral,.card-carver .card-name{color:#e06ad0}
+    .card-carver .card-art-emoji{filter:drop-shadow(0 0 20px rgba(150,0,120,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+    .card-carver .card-title-band{background:linear-gradient(to top,rgba(3,0,9,.97) 0%,rgba(3,0,9,.85) 60%,transparent 100%)}
+    /* SABLE */
+    .card-sable .card-face{background:linear-gradient(170deg,#000815 0%,#001535 35%,#000815 70%,#000410 100%);box-shadow:0 0 0 1px rgba(0,50,150,.4),0 20px 60px rgba(0,30,100,.5)}
+    .card-sable .card-face::after{border-color:rgba(30,80,200,.6)}
+    .card-sable .card-face::before{border-color:rgba(100,160,255,.35)}
+    .card-sable .card-numeral,.card-sable .card-name{color:#80b0ff}
+    .card-sable .card-art-emoji{filter:drop-shadow(0 0 20px rgba(30,80,200,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+    .card-sable .card-title-band{background:linear-gradient(to top,rgba(0,4,16,.97) 0%,rgba(0,4,16,.85) 60%,transparent 100%)}
+    /* THORN */
+    .card-thorn .card-face{background:linear-gradient(170deg,#010a00 0%,#0a2000 35%,#010a00 70%,#000500 100%);box-shadow:0 0 0 1px rgba(20,80,0,.5),0 20px 60px rgba(20,60,0,.5)}
+    .card-thorn .card-face::after{border-color:rgba(40,120,0,.6)}
+    .card-thorn .card-face::before{border-color:rgba(80,180,0,.3)}
+    .card-thorn .card-numeral,.card-thorn .card-name{color:#70c040}
+    .card-thorn .card-art-emoji{filter:drop-shadow(0 0 20px rgba(40,120,0,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+    .card-thorn .card-title-band{background:linear-gradient(to top,rgba(0,5,0,.97) 0%,rgba(0,5,0,.85) 60%,transparent 100%)}
+    /* VEX */
+    .card-vex .card-face{background:linear-gradient(170deg,#08000f 0%,#180030 35%,#08000f 70%,#040007 100%);box-shadow:0 0 0 1px rgba(80,0,130,.4),0 20px 60px rgba(50,0,80,.5)}
+    .card-vex .card-face::after{border-color:rgba(100,0,170,.6)}
+    .card-vex .card-face::before{border-color:rgba(160,80,255,.3)}
+    .card-vex .card-numeral,.card-vex .card-name{color:#c090ff}
+    .card-vex .card-art-emoji{filter:drop-shadow(0 0 20px rgba(100,0,170,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+    .card-vex .card-title-band{background:linear-gradient(to top,rgba(4,0,7,.97) 0%,rgba(4,0,7,.85) 60%,transparent 100%)}
+    /* DUO */
+    .card-duo .card-face{background:linear-gradient(90deg,#0d0020 50%,#3d0010 50%);box-shadow:0 0 0 1px rgba(140,60,180,.5),0 20px 60px rgba(100,0,100,.5)}
+    .card-duo .card-face::after{border-color:rgba(180,80,180,.6)}
+    .card-duo .card-face::before{border-color:rgba(212,175,55,.5)}
+    .card-duo .card-numeral,.card-duo .card-name{color:var(--gold)}
+    .card-duo .card-title-band{background:linear-gradient(to top,rgba(5,0,10,.97) 0%,rgba(5,0,10,.85) 60%,transparent 100%)}
 
-/* Badge status */
-.card-badge{
-  position:absolute;top:12px;right:12px;z-index:9;
-  font-family:'Josefin Sans',sans-serif;font-size:.44rem;letter-spacing:.18em;
-  text-transform:uppercase;padding:.18rem .46rem;
-  border:1px solid;backdrop-filter:blur(5px);
-}
-.bl{color:#ff4848;border-color:#ff4848;background:rgba(255,72,72,.1);animation:lp 1.5s ease-in-out infinite;}
-.bn{color:var(--gold);border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.08);}
-.bh{color:var(--silver);border-color:rgba(168,169,173,.4);background:rgba(168,169,173,.07);}
-.bd{color:#c070e0;border-color:rgba(192,112,224,.5);background:rgba(192,112,224,.1);}
-@keyframes lp{0%,100%{box-shadow:0 0 0 0 rgba(255,72,72,0);}50%{box-shadow:0 0 0 4px rgba(255,72,72,.22);}}
+    /* VERSO */
+    .card-back-face{width:100%;height:100%;border-radius:8px;overflow:hidden;position:relative}
+    .back-outer-border{position:absolute;inset:0;border:3px solid rgba(212,175,55,.45);border-radius:8px;z-index:10;pointer-events:none}
+    .back-inner-border{position:absolute;inset:7px;border:1px solid rgba(212,175,55,.3);border-radius:4px;z-index:10;pointer-events:none}
+    .back-content{position:absolute;inset:14px;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.4rem;padding:.5rem;overflow:hidden}
+    .back-talent-emoji{width:90px;height:90px;border-radius:50%;border:2px solid rgba(212,175,55,.5);display:flex;align-items:center;justify-content:center;font-size:3rem;flex-shrink:0}
+    .back-name{font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-align:center;color:var(--gold)}
+    .back-alias{font-family:'Crimson Text',serif;font-style:italic;font-size:.65rem;color:rgba(245,230,200,.7);text-align:center;line-height:1.3;padding:0 .3rem}
+    .back-divider{width:60%;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.5),transparent);flex-shrink:0}
+    .back-desc{font-family:'Crimson Text',serif;font-size:.6rem;line-height:1.5;color:rgba(245,230,200,.65);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+    .back-tags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:.2rem}
+    .back-tag{font-family:'Cinzel',serif;font-size:.42rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;border:1px solid rgba(212,175,55,.3);color:rgba(212,175,55,.7)}
+    .back-socials{display:flex;gap:.6rem;margin-top:.3rem}
+    .back-social-btn{font-size:.8rem;color:rgba(212,175,55,.6);text-decoration:none;transition:color .2s}
+    .back-social-btn:hover{color:var(--gold)}
+    .back-subs{font-family:'Cinzel',serif;font-size:.55rem;color:rgba(212,175,55,.5);letter-spacing:.1em;margin-top:auto}
 
-/* Info na base */
-.card-info{
-  padding:.6rem .75rem .65rem;
-  background:rgba(8,0,18,.97);
-  position:relative;z-index:5;
-  border-top:1px solid rgba(212,175,55,.12);
-}
-.card-name{
-  font-family:'Cinzel Decorative',serif;
-  font-size:clamp(.6rem,1.8vw,.75rem);
-  color:var(--cream);line-height:1.2;margin-bottom:.08rem;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.card-alias{
-  font-family:'Crimson Text',serif;font-style:italic;
-  color:var(--gold);font-size:clamp(.6rem,1.7vw,.7rem);opacity:.8;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-/* subs */
-.card-subs{
-  font-family:'Josefin Sans',sans-serif;font-size:.48rem;
-  color:rgba(245,240,232,.22);margin-top:.32rem;letter-spacing:.1em;
-}
-.card-subs span{color:var(--gold);font-weight:600;}
+    /* Foil holográfico */
+    .card-foil{position:absolute;inset:0;z-index:15;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12) 0%,rgba(212,175,55,.06) 25%,rgba(139,0,139,.05) 50%,transparent 70%)}
+    .tarot-wrap:hover .card-foil{opacity:1}
 
-/* Ícones sociais na base */
-.card-socials{
-  display:flex;gap:.3rem;margin-top:.4rem;
-  flex-wrap:wrap;
-}
-.cs{
-  width:22px;height:22px;
-  border:1px solid rgba(212,175,55,.2);
-  display:flex;align-items:center;justify-content:center;
-  color:rgba(245,240,232,.45);text-decoration:none;
-  font-size:.6rem;background:rgba(8,0,18,.7);
-  transition:all .22s;
-}
-.cs:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.12);transform:scale(1.14);}
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(30px) rotateX(8deg);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0) rotateX(0)}
 
-/* foil holográfico */
-.card-foil{
-  position:absolute;inset:0;z-index:5;border-radius:12px;
-  opacity:0;pointer-events:none;transition:opacity .2s;
-  background:
-    radial-gradient(ellipse 70% 70% at var(--mx,50%) var(--my,50%),
-      rgba(255,255,255,.1) 0%,rgba(212,175,55,.16) 16%,
-      rgba(200,50,180,.13) 36%,rgba(74,14,120,.08) 58%,transparent 78%),
-    linear-gradient(135deg,rgba(212,175,55,.03) 0%,rgba(155,27,110,.05) 50%,rgba(212,175,55,.03) 100%);
-  mix-blend-mode:screen;
-}
+    /* DUO específico */
+    .duo-back-content{position:absolute;inset:14px 14px 50px;z-index:5;display:flex;align-items:center;justify-content:center}
+    .duo-side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.5rem}
+    .duo-divider-v{width:1px;height:70%;align-self:center;background:linear-gradient(to bottom,transparent,var(--gold),transparent);flex-shrink:0}
+    .duo-side-emoji{font-size:2.2rem;display:block}
+    .duo-side-name{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.1em;color:var(--gold);text-align:center}
+    .duo-front-art{position:absolute;inset:32px 6px 82px;z-index:5;display:flex;align-items:center;justify-content:center;gap:.5rem}
+    .duo-front-art span{font-size:2.8rem}
 
-/* ── CARTA DUO ── */
-.duo-wrap{grid-column:span 2;}
-@media(max-width:480px){.duo-wrap{grid-column:span 2;}}
-.duo-scene{
-  width:100%;height:calc(var(--card-h) * .72);
-  position:relative;transform-style:preserve-3d;
-  transition:transform .55s ease,box-shadow .55s ease;
-}
-.duo-wrap:hover .duo-scene{transform:scale(1.04);}
-.duo-face{
-  position:absolute;inset:0;border-radius:12px;overflow:hidden;
-  border:2px solid rgba(212,175,55,.28);
-  background:var(--midnight);
-  display:grid;grid-template-columns:1fr 1fr;
-}
-.duo-half{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
-.duo-half:first-child{background:linear-gradient(135deg,rgba(155,27,110,.3),rgba(50,0,80,.5));}
-.duo-half:last-child{background:linear-gradient(135deg,rgba(74,14,120,.4),rgba(26,0,48,.6));}
-.duo-half img{width:100%;height:calc(var(--card-h)*.64);object-fit:contain;object-position:bottom center;
-  filter:drop-shadow(0 0 18px rgba(155,27,110,.5));transition:transform .45s,filter .45s;}
-.duo-wrap:hover .duo-half img{transform:scale(1.05) translateY(-5px);filter:drop-shadow(0 0 28px rgba(155,27,110,.8)) brightness(1.05);}
-.duo-half::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,transparent 50%,rgba(8,0,18,.7) 100%);z-index:2;}
-/* linha central */
-.duo-divider{
-  position:absolute;top:0;bottom:0;left:50%;width:1px;z-index:5;
-  background:linear-gradient(to bottom,transparent 5%,rgba(212,175,55,.65) 30%,rgba(155,27,110,.8) 70%,transparent 95%);
-}
-.duo-center-badge{
-  position:absolute;top:.7rem;left:50%;transform:translateX(-50%);z-index:6;
-  background:rgba(13,0,26,.92);border:1px solid rgba(212,175,55,.45);
-  padding:.18rem .75rem;font-family:'Josefin Sans',sans-serif;
-  font-size:.48rem;letter-spacing:.25em;color:var(--gold);
-  white-space:nowrap;backdrop-filter:blur(4px);
-}
-.duo-name-overlay{
-  position:absolute;bottom:0;left:0;right:0;z-index:4;
-  display:flex;justify-content:space-between;align-items:flex-end;
-  padding:.4rem .8rem .5rem;
-  background:linear-gradient(to top,rgba(8,0,18,.92) 0%,transparent 100%);
-}
-.duo-char-name{font-family:'Josefin Sans',sans-serif;font-size:.52rem;
-  letter-spacing:.18em;text-transform:uppercase;color:rgba(245,240,232,.65);}
-/* duo info bar */
-.duo-info{
-  padding:.55rem .85rem .6rem;
-  background:rgba(8,0,18,.97);border-top:1px solid rgba(212,175,55,.12);
-  border-radius:0 0 12px 12px;
-}
-.duo-info .d-name{font-family:'Cinzel Decorative',serif;font-size:clamp(.7rem,2vw,.85rem);
-  color:var(--cream);margin-bottom:.08rem;}
-.duo-info .d-name span{color:var(--gold);}
-.duo-info .d-alias{font-family:'Crimson Text',serif;font-style:italic;
-  color:var(--gold);font-size:.7rem;opacity:.8;}
-.duo-info .d-soc{display:flex;gap:.28rem;margin-top:.4rem;}
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .4s}
+    .modal-overlay.active{opacity:1;pointer-events:all}
+    .modal-box{background:linear-gradient(145deg,#0d0020,#0a000a 60%,#150020);border:1px solid rgba(212,175,55,.3);border-radius:8px;width:100%;max-width:700px;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 0 80px rgba(212,175,55,.1),0 40px 80px rgba(0,0,0,.8);transform:scale(.9) translateY(20px);transition:transform .4s}
+    .modal-overlay.active .modal-box{transform:scale(1) translateY(0)}
+    .modal-box::-webkit-scrollbar{width:4px}
+    .modal-box::-webkit-scrollbar-thumb{background:rgba(212,175,55,.3);border-radius:2px}
+    .modal-close{position:absolute;top:1rem;right:1rem;z-index:10;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.1em;color:rgba(212,175,55,.6);background:transparent;border:1px solid rgba(212,175,55,.3);padding:.4rem .8rem;cursor:pointer;transition:all .2s}
+    .modal-close:hover{color:var(--gold);border-color:var(--gold)}
+    .modal-hero{height:200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0}
+    .modal-hero-emoji{font-size:5rem;position:relative;z-index:2}
+    .modal-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center top;filter:blur(3px) brightness(.4)}
+    .modal-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(10,0,20,.95) 100%);z-index:1}
+    .modal-body{padding:1.5rem 2rem 2rem}
+    .modal-numeral{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:rgba(212,175,55,.5);text-transform:uppercase;margin-bottom:.3rem}
+    .modal-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--gold);text-shadow:0 0 20px rgba(212,175,55,.3);line-height:1.1;margin-bottom:.3rem}
+    .modal-alias{font-family:'Crimson Text',serif;font-style:italic;font-size:1rem;color:rgba(245,230,200,.7);margin-bottom:1rem}
+    .modal-divider{height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.4),transparent);margin-bottom:1rem}
+    .modal-desc{font-family:'Crimson Text',serif;font-size:.95rem;line-height:1.75;color:rgba(245,230,200,.85);margin-bottom:1.2rem}
+    .modal-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+    .modal-stat-val{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);font-weight:700;display:block}
+    .modal-stat-label{font-family:'Crimson Text',serif;font-size:.7rem;color:rgba(245,230,200,.5);text-transform:uppercase;letter-spacing:.1em}
+    .modal-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+    .modal-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid rgba(212,175,55,.3);color:rgba(212,175,55,.7);transition:all .2s}
+    .modal-tag:hover{background:rgba(212,175,55,.1);color:var(--gold)}
+    .modal-socials{display:flex;gap:.75rem;flex-wrap:wrap}
+    .modal-social{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.5rem 1.2rem;border:1px solid rgba(212,175,55,.35);color:rgba(212,175,55,.7);text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:all .25s;clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px)}
+    .modal-social:hover{background:rgba(212,175,55,.12);color:var(--gold);border-color:var(--gold)}
 
-/* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .55s ease,transform .55s ease;}
-.reveal.visible{opacity:1;transform:none;}
-
-/* ── MODAL ── */
-.modal-ov{
-  position:fixed;inset:0;z-index:10000;
-  background:rgba(4,0,10,.9);backdrop-filter:blur(14px) saturate(1.4);
-  display:flex;align-items:center;justify-content:center;padding:1rem;
-  opacity:0;pointer-events:none;transition:opacity .35s;
-}
-.modal-ov.open{opacity:1;pointer-events:all;}
-.modal-box{
-  position:relative;width:100%;max-width:820px;
-  background:linear-gradient(160deg,rgba(16,0,32,.99),rgba(7,0,16,.99));
-  border:1px solid rgba(212,175,55,.22);border-radius:8px;
-  max-height:90vh;overflow-y:auto;
-  transform:translateY(28px) scale(.96);
-  transition:transform .38s cubic-bezier(.22,1,.36,1);
-  scrollbar-width:thin;scrollbar-color:var(--magenta) transparent;
-}
-.modal-ov.open .modal-box{transform:none;}
-.modal-box::-webkit-scrollbar{width:4px;}
-.modal-box::-webkit-scrollbar-thumb{background:var(--magenta);}
-.modal-close{
-  position:absolute;top:1rem;right:1rem;z-index:20;
-  width:32px;height:32px;border:1px solid rgba(212,175,55,.28);
-  background:rgba(8,0,18,.8);color:rgba(245,240,232,.65);
-  display:flex;align-items:center;justify-content:center;
-  font-size:.8rem;transition:all .25s;backdrop-filter:blur(4px);
-}
-.modal-close:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.1);}
-
-/* hero do modal */
-.m-hero{
-  position:relative;width:100%;min-height:280px;
-  display:flex;align-items:flex-end;overflow:hidden;
-}
-.m-hero-bg{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;}
-.m-hero-emoji{font-size:clamp(6rem,18vw,10rem);filter:drop-shadow(0 0 40px rgba(155,27,110,.75));opacity:.8;line-height:1;}
-.m-hero-duo{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:1fr 1fr;}
-.m-hero-duo > div{display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative;}
-.m-hero-duo > div:first-child{background:linear-gradient(135deg,rgba(155,27,110,.35),rgba(50,0,80,.55));}
-.m-hero-duo > div:last-child{background:linear-gradient(135deg,rgba(74,14,120,.45),rgba(26,0,48,.65));}
-.m-hero-duo > div img{width:100%;height:290px;object-fit:contain;object-position:bottom center;}
-.m-hero::after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;
-  background:linear-gradient(to top,rgba(8,0,18,.98) 0%,rgba(8,0,18,.35) 50%,transparent 100%);}
-.m-hero-ov{position:relative;z-index:6;padding:1.8rem 2rem 1.4rem;width:100%;}
-.m-gen{font-family:'Josefin Sans',sans-serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--gold);display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem;}
-.m-gen::before{content:'✦';color:rgba(212,175,55,.4);}
-.m-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.3rem,4vw,2.1rem);
-  font-weight:900;color:var(--cream);line-height:1.1;margin-bottom:.35rem;}
-.m-alias{font-family:'Crimson Text',serif;font-style:italic;
-  color:var(--gold);font-size:clamp(.95rem,2.5vw,1.15rem);opacity:.88;}
-
-/* corpo do modal */
-.m-body{padding:1.4rem 2rem 2rem;}
-.m-row{display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:start;margin-bottom:1.4rem;}
-@media(max-width:520px){.m-row{grid-template-columns:1fr;}}
-.m-desc{font-family:'Crimson Text',serif;font-size:1rem;line-height:1.75;color:rgba(245,240,232,.78);}
-.m-stats{display:flex;flex-direction:column;gap:.65rem;min-width:120px;}
-.m-stat{text-align:center;padding:.65rem .85rem;border:1px solid rgba(212,175,55,.14);background:rgba(212,175,55,.04);}
-.m-stat-n{font-family:'Cinzel Decorative',serif;font-size:1rem;color:var(--gold);display:block;}
-.m-stat-l{font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.3);margin-top:.18rem;}
-.m-sep{height:1px;margin:1.1rem 0;background:linear-gradient(90deg,transparent,rgba(212,175,55,.22),transparent);}
-.m-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.4rem;}
-.m-tag{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;
-  border:1px solid rgba(155,27,110,.35);color:rgba(245,240,232,.5);background:rgba(155,27,110,.07);transition:all .2s;}
-.m-tag:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.07);}
-.m-socials{display:flex;gap:.7rem;flex-wrap:wrap;padding-top:1.1rem;border-top:1px solid rgba(212,175,55,.1);}
-.m-s{display:flex;align-items:center;gap:.45rem;padding:.55rem 1.1rem;
-  border:1px solid rgba(212,175,55,.22);color:rgba(245,240,232,.65);text-decoration:none;
-  font-family:'Josefin Sans',sans-serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
-  background:rgba(8,0,18,.7);transition:all .25s;}
-.m-s:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.08);}
-.m-s i{font-size:.82rem;}
-
-/* ── FOOTER ── */
-.foot{text-align:center;padding:1.8rem;border-top:1px solid rgba(212,175,55,.1);
-  font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,.22);}
-.foot a{color:rgba(212,175,55,.35);text-decoration:none;}
-.foot a:hover{color:var(--gold);}
-
-/* particles canvas */
-#ptcv{position:fixed;inset:0;pointer-events:none;z-index:0;}
-</style>
+    @media(max-width:900px){.tarot-grid{grid-template-columns:repeat(3,200px);gap:2rem 1.5rem;padding:1rem 1.5rem 5rem}}
+    @media(max-width:650px){.tarot-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem 1rem;padding:1rem 1rem 5rem}.tarot-wrap{width:100%;max-width:200px;height:340px}}
+    @media(max-width:420px){.tarot-wrap{max-width:175px;height:300px}.card-art-emoji{font-size:3.8rem}}
+  </style>
 </head>
 <body>
-<canvas id="ptcv"></canvas>
-<div id="cur"></div>
 
-<!-- NAV -->
 <nav class="nav">
-  <a href="/" class="nav-logo">
-    <img src="/static/tcb-logo.png" alt="TCB"/>
-    The Cursed Bunnies
-  </a>
+  <a href="/" class="nav-logo">✦ TCB</a>
   <ul class="nav-links">
     <li><a href="/">Início</a></li>
-    <li><a href="/#roster">Roster</a></li>
+    <li><a href="/#about">Sobre</a></li>
     <li><a href="/talents" class="active">Talents</a></li>
     <li><a href="/#auditions">Audições</a></li>
   </ul>
-  <a href="/" class="nav-back"><i class="fas fa-arrow-left"></i><span>&nbsp;Voltar</span></a>
 </nav>
 
-<!-- HERO -->
-<header class="hero">
-  <p class="hero-sup">✦ The Cursed Bunnies ✦</p>
-  <h1 class="hero-title"><span class="g">Cartas do Destino</span></h1>
-  <p class="hero-sub">Cada talento é uma carta única no baralho do Wonderland.<br/>Passe o mouse para revelar o segredo de cada uma.</p>
-  <div class="divider">
-    <div class="divider-line"></div>
-    <i class="fas fa-skull"></i>
-    <i class="fas fa-spade" style="color:rgba(212,175,55,.3);font-size:.5rem;"></i>
-    <i class="fas fa-skull"></i>
-    <div class="divider-line"></div>
+<section class="page-hero">
+  <span class="hero-ornament">✦ ✦ ✦</span>
+  <h1 class="hero-title">The Cursed Bunnies</h1>
+  <p class="hero-sub">Arcana dos Talentos · Geração I</p>
+  <div class="hero-divider"><span>⚜</span></div>
+</section>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards('all',this)">Todos</button>
+  <button class="filter-btn" onclick="filterCards('live',this)">● Live</button>
+  <button class="filter-btn" onclick="filterCards('new',this)">✦ Novos</button>
+  <button class="filter-btn" onclick="filterCards('hiatus',this)">◌ Hiato</button>
+  <button class="filter-btn" onclick="filterCards('duo',this)">⚭ Duo</button>
+</div>
+
+<div class="tarot-grid" id="tarotGrid">
+
+  <!-- MORA NIGHTSHADE — I -->
+  <div class="tarot-wrap reveal card-mora" id="card-mora" data-filter="live">
+    <div class="tarot-inner">
+      <div class="tarot-front">
+        <div class="card-face card-mora">
+          <div class="card-numeral">✦ I ✦</div>
+          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
+          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
+          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
+          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
+          <span class="card-badge badge-live">● LIVE</span>
+          <div class="card-art"><span class="card-art-emoji">🐰</span></div>
+          <div class="card-divider-line"></div>
+          <div class="card-title-band card-mora"><span class="card-name">Mora Nightshade</span><span class="card-alias">A Rainha Sem Coração</span></div>
+          <div class="card-foil"></div>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="card-back-face" style="background:linear-gradient(170deg,#1a0005 0%,#3d0010 35%,#1a0005 70%,#0d0008 100%)">
+          <div class="back-outer-border" style="border-color:rgba(180,0,0,.6)"></div>
+          <div class="back-inner-border" style="border-color:rgba(220,100,100,.3)"></div>
+          <div class="back-content">
+            <div class="back-talent-emoji" style="background:rgba(139,0,0,.3);border-color:rgba(180,0,0,.5)">🐰</div>
+            <div class="back-name">Mora Nightshade</div>
+            <div class="back-alias">A Rainha Sem Coração</div>
+            <div class="back-divider"></div>
+            <div class="back-desc">Emerge do Jardim da Rosa Negra com uma maldição de flores murchas. Mescla terror genuíno, humor autodepreciativo e ASMR sussurrado.</div>
+            <div class="back-tags"><span class="back-tag">RPG</span><span class="back-tag">Horror</span><span class="back-tag">ASMR</span><span class="back-tag">Dark Fantasy</span></div>
+            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitter"></i></a></div>
+            <div class="back-subs">487K · Jan 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="tabs">
-    <button class="tab active" data-f="all">Todas</button>
-    <button class="tab" data-f="gen1">1ª Geração</button>
-    <button class="tab" data-f="gen2">2ª Geração</button>
-    <button class="tab" data-f="live">● Live</button>
-    <button class="tab" data-f="duo">Duo</button>
+
+  <!-- HEX DOLLMAKER — II -->
+  <div class="tarot-wrap reveal card-hex" id="card-hex" data-filter="new">
+    <div class="tarot-inner">
+      <div class="tarot-front">
+        <div class="card-face card-hex">
+          <div class="card-numeral">✦ II ✦</div>
+          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
+          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
+          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
+          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
+          <span class="card-badge badge-new">✦ NEW</span>
+          <div class="card-art"><span class="card-art-emoji">🦇</span></div>
+          <div class="card-divider-line"></div>
+          <div class="card-title-band card-hex"><span class="card-name">Hex Dollmaker</span><span class="card-alias">A Costureira dos Sonhos</span></div>
+          <div class="card-foil"></div>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="card-back-face" style="background:linear-gradient(170deg,#0d0020 0%,#25004a 35%,#0d0020 70%,#06000f 100%)">
+          <div class="back-outer-border" style="border-color:rgba(120,0,200,.6)"></div>
+          <div class="back-inner-border" style="border-color:rgba(180,100,255,.3)"></div>
+          <div class="back-content">
+            <div class="back-talent-emoji" style="background:rgba(74,14,120,.3);border-color:rgba(120,0,200,.5)">🦇</div>
+            <div class="back-name" style="color:#bf7fff">Hex Dollmaker</div>
+            <div class="back-alias">A Costureira dos Sonhos</div>
+            <div class="back-divider"></div>
+            <div class="back-desc">Costura fragmentos de sonhos roubados em bonecas de pano, transformando streams de Minecraft em teatro gótico.</div>
+            <div class="back-tags"><span class="back-tag">Creative</span><span class="back-tag">Minecraft</span><span class="back-tag">Lore</span><span class="back-tag">Cozy Horror</span></div>
+            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a></div>
+            <div class="back-subs">203K · Ago 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</header>
 
-<!-- DECK -->
-<main class="stage">
-  <div class="deck" id="deck">
-
-    <!-- ── GEN 1 ── -->
-    <div class="gen-sep reveal" data-g="gen1">✦ Primeira Geração</div>
-
-    <!-- JURAKOTO & JUJU — Duo -->
-    <div class="duo-wrap reveal" data-g="gen1" data-f="gen1 duo" id="cjurajuju">
-      <div class="duo-scene" id="ds-jurajuju">
-        <div class="duo-face">
-          <div class="duo-half">
-            <img src="/static/juju.png" alt="Juju"/>
-          </div>
-          <div class="duo-half">
-            <img src="/static/jurakoto.png" alt="Jurakoto"/>
-          </div>
-          <div class="duo-divider"></div>
-          <div class="duo-center-badge">✦ Duo • Gen 1</div>
-          <div class="duo-name-overlay">
-            <span class="duo-char-name">Juju</span>
-            <span class="duo-char-name">Jurakoto</span>
-          </div>
-        </div>
-      </div>
-      <div class="duo-info">
-        <div class="d-name">Jurakoto <span>&amp;</span> Juju</div>
-        <div class="d-alias">"Os Experimentos do Além-Espelho"</div>
-        <div class="d-soc">
-          <a href="https://www.tiktok.com/@jurakoto" target="_blank" class="cs" title="TikTok" onclick="event.stopPropagation()"><i class="fab fa-tiktok"></i></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- MORA NIGHTSHADE -->
-    <div class="card-wrap reveal" data-g="gen1" data-f="gen1 live" id="cmora">
-      <div class="card-scene" id="cs-mora">
-        <div class="card-face card-front">
-          <div class="front-tl"></div><div class="front-tr"></div>
-          <div class="front-bl"></div><div class="front-br"></div>
+  <!-- CARVER GRIMWICK — III -->
+  <div class="tarot-wrap reveal card-carver" id="card-carver" data-filter="live">
+    <div class="tarot-inner">
+      <div class="tarot-front">
+        <div class="card-face card-carver">
+          <div class="card-numeral">✦ III ✦</div>
+          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
+          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
+          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
+          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
+          <span class="card-badge badge-live">● LIVE</span>
+          <div class="card-art"><span class="card-art-emoji">🕷️</span></div>
+          <div class="card-divider-line"></div>
+          <div class="card-title-band card-carver"><span class="card-name">Carver Grimwick</span><span class="card-alias">O Escultor de Pesadelos</span></div>
           <div class="card-foil"></div>
-          <div class="suit"><span class="suit-symbol" style="color:#c0392b;">♥</span><span class="suit-rank">Q</span></div>
-          <div class="suit suit-b"><span class="suit-symbol" style="color:#c0392b;">♥</span><span class="suit-rank">Q</span></div>
-          <span class="card-badge bl">● Live</span>
-          <div class="card-art">
-            <div class="card-art-bg" style="background:radial-gradient(circle at 50% 30%,rgba(139,0,0,.38),rgba(74,14,120,.55));"></div>
-            <span class="card-art-emoji">🐰</span>
-          </div>
-          <div class="card-info">
-            <div class="card-name">Mora Nightshade</div>
-            <div class="card-alias">"A Rainha Sem Coração"</div>
-            <div class="card-subs"><span>487K</span> seguidores</div>
-            <div class="card-socials">
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="YouTube"><i class="fab fa-youtube"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitch"><i class="fab fa-twitch"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="TikTok"><i class="fab fa-tiktok"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitter"><i class="fab fa-twitter"></i></a>
-            </div>
-          </div>
         </div>
-        <div class="card-face card-back">
-          <div class="back-corner tl"></div><div class="back-corner tr"></div>
-          <div class="back-corner bl"></div><div class="back-corner br"></div>
-          <img src="/static/tcb-logo.png" class="back-logo" alt="TCB"/>
-          <div class="back-title">The Cursed<br/>Bunnies</div>
-          <div class="back-sub">Wonderland Agency</div>
+      </div>
+      <div class="tarot-back">
+        <div class="card-back-face" style="background:linear-gradient(170deg,#060012 0%,#1a0035 35%,#060012 70%,#030009 100%)">
+          <div class="back-outer-border" style="border-color:rgba(150,0,120,.6)"></div>
+          <div class="back-inner-border" style="border-color:rgba(200,80,180,.3)"></div>
+          <div class="back-content">
+            <div class="back-talent-emoji" style="background:rgba(100,0,80,.3);border-color:rgba(150,0,120,.5)">🕷️</div>
+            <div class="back-name" style="color:#e06ad0">Carver Grimwick</div>
+            <div class="back-alias">O Escultor de Pesadelos</div>
+            <div class="back-divider"></div>
+            <div class="back-desc">Sessões caóticas de FPS com humor absurdo profundo e trabalho paralelo como produtor musical.</div>
+            <div class="back-tags"><span class="back-tag">FPS</span><span class="back-tag">Chaotic</span><span class="back-tag">Musician</span><span class="back-tag">Comedy</span></div>
+            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a></div>
+            <div class="back-subs">321K · Mar 2024</div>
+          </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- CARVER GRIMWICK -->
-    <div class="card-wrap reveal" data-g="gen1" data-f="gen1 live" id="ccarver">
-      <div class="card-scene" id="cs-carver">
-        <div class="card-face card-front">
-          <div class="front-tl"></div><div class="front-tr"></div>
-          <div class="front-bl"></div><div class="front-br"></div>
+  <!-- SABLE LUNARIS — IV -->
+  <div class="tarot-wrap reveal card-sable" id="card-sable" data-filter="new">
+    <div class="tarot-inner">
+      <div class="tarot-front">
+        <div class="card-face card-sable">
+          <div class="card-numeral">✦ IV ✦</div>
+          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
+          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
+          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
+          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
+          <span class="card-badge badge-new">✦ NEW</span>
+          <div class="card-art"><span class="card-art-emoji">🌙</span></div>
+          <div class="card-divider-line"></div>
+          <div class="card-title-band card-sable"><span class="card-name">Sable Lunaris</span><span class="card-alias">A Cantora da Lua Negra</span></div>
           <div class="card-foil"></div>
-          <div class="suit"><span class="suit-symbol" style="color:#a8a9ad;">♠</span><span class="suit-rank">K</span></div>
-          <div class="suit suit-b"><span class="suit-symbol" style="color:#a8a9ad;">♠</span><span class="suit-rank">K</span></div>
-          <span class="card-badge bl">● Live</span>
-          <div class="card-art">
-            <div class="card-art-bg" style="background:radial-gradient(circle at 50% 30%,rgba(100,0,80,.4),rgba(26,0,48,.65));"></div>
-            <span class="card-art-emoji">🕷️</span>
-          </div>
-          <div class="card-info">
-            <div class="card-name">Carver Grimwick</div>
-            <div class="card-alias">"O Escultor de Pesadelos"</div>
-            <div class="card-subs"><span>321K</span> seguidores</div>
-            <div class="card-socials">
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="YouTube"><i class="fab fa-youtube"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitch"><i class="fab fa-twitch"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="TikTok"><i class="fab fa-tiktok"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitter"><i class="fab fa-twitter"></i></a>
-            </div>
-          </div>
         </div>
-        <div class="card-face card-back">
-          <div class="back-corner tl"></div><div class="back-corner tr"></div>
-          <div class="back-corner bl"></div><div class="back-corner br"></div>
-          <img src="/static/tcb-logo.png" class="back-logo" alt="TCB"/>
-          <div class="back-title">The Cursed<br/>Bunnies</div>
-          <div class="back-sub">Wonderland Agency</div>
+      </div>
+      <div class="tarot-back">
+        <div class="card-back-face" style="background:linear-gradient(170deg,#000815 0%,#001535 35%,#000815 70%,#000410 100%)">
+          <div class="back-outer-border" style="border-color:rgba(30,80,200,.6)"></div>
+          <div class="back-inner-border" style="border-color:rgba(100,160,255,.3)"></div>
+          <div class="back-content">
+            <div class="back-talent-emoji" style="background:rgba(0,30,80,.4);border-color:rgba(30,80,200,.5)">🌙</div>
+            <div class="back-name" style="color:#80b0ff">Sable Lunaris</div>
+            <div class="back-alias">A Cantora da Lua Negra</div>
+            <div class="back-divider"></div>
+            <div class="back-desc">Streams de visual novel comoventes que fazem o público chorar e aplaudir. Voz que ecoa entre os mundos.</div>
+            <div class="back-tags"><span class="back-tag">Karaoke</span><span class="back-tag">Visual Novel</span><span class="back-tag">Cute</span><span class="back-tag">Story</span></div>
+            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitter"></i></a></div>
+            <div class="back-subs">156K · Out 2024</div>
+          </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- THORN EVERBLOOM -->
-    <div class="card-wrap reveal" data-g="gen1" data-f="gen1" id="cthorn">
-      <div class="card-scene" id="cs-thorn">
-        <div class="card-face card-front">
-          <div class="front-tl"></div><div class="front-tr"></div>
-          <div class="front-bl"></div><div class="front-br"></div>
+  <!-- THORN EVERBLOOM — V -->
+  <div class="tarot-wrap reveal card-thorn" id="card-thorn" data-filter="hiatus">
+    <div class="tarot-inner">
+      <div class="tarot-front">
+        <div class="card-face card-thorn">
+          <div class="card-numeral">✦ V ✦</div>
+          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
+          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
+          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
+          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
+          <span class="card-badge badge-hiatus">◌ HIATO</span>
+          <div class="card-art"><span class="card-art-emoji">🌹</span></div>
+          <div class="card-divider-line"></div>
+          <div class="card-title-band card-thorn"><span class="card-name">Thorn Everbloom</span><span class="card-alias">A Jardineira do Caos</span></div>
           <div class="card-foil"></div>
-          <div class="suit"><span class="suit-symbol" style="color:#c0392b;">♦</span><span class="suit-rank">J</span></div>
-          <div class="suit suit-b"><span class="suit-symbol" style="color:#c0392b;">♦</span><span class="suit-rank">J</span></div>
-          <span class="card-badge bh">Hiatus</span>
-          <div class="card-art">
-            <div class="card-art-bg" style="background:radial-gradient(circle at 50% 30%,rgba(20,60,0,.45),rgba(26,0,48,.6));"></div>
-            <span class="card-art-emoji">🌹</span>
-          </div>
-          <div class="card-info">
-            <div class="card-name">Thorn Everbloom</div>
-            <div class="card-alias">"A Jardineira do Caos"</div>
-            <div class="card-subs"><span>89K</span> seguidores</div>
-            <div class="card-socials">
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="YouTube"><i class="fab fa-youtube"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="TikTok"><i class="fab fa-tiktok"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitter"><i class="fab fa-twitter"></i></a>
-            </div>
-          </div>
         </div>
-        <div class="card-face card-back">
-          <div class="back-corner tl"></div><div class="back-corner tr"></div>
-          <div class="back-corner bl"></div><div class="back-corner br"></div>
-          <img src="/static/tcb-logo.png" class="back-logo" alt="TCB"/>
-          <div class="back-title">The Cursed<br/>Bunnies</div>
-          <div class="back-sub">Wonderland Agency</div>
+      </div>
+      <div class="tarot-back">
+        <div class="card-back-face" style="background:linear-gradient(170deg,#010a00 0%,#0a2000 35%,#010a00 70%,#000500 100%)">
+          <div class="back-outer-border" style="border-color:rgba(40,120,0,.6)"></div>
+          <div class="back-inner-border" style="border-color:rgba(80,180,0,.3)"></div>
+          <div class="back-content">
+            <div class="back-talent-emoji" style="background:rgba(10,30,0,.4);border-color:rgba(40,120,0,.5)">🌹</div>
+            <div class="back-name" style="color:#70c040">Thorn Everbloom</div>
+            <div class="back-alias">A Jardineira do Caos</div>
+            <div class="back-divider"></div>
+            <div class="back-desc">Cultiva rosas negras e ervas impossíveis. Atualmente em hiato por uma "maldição sazonal" misteriosa.</div>
+            <div class="back-tags"><span class="back-tag">Cozy</span><span class="back-tag">Nature</span><span class="back-tag">Art</span><span class="back-tag">ASMR</span></div>
+            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitter"></i></a></div>
+            <div class="back-subs">89K · Mai 2024</div>
+          </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ── GEN 2 ── -->
-    <div class="gen-sep reveal" data-g="gen2">✦ Segunda Geração</div>
-
-    <!-- HEX DOLLMAKER -->
-    <div class="card-wrap reveal" data-g="gen2" data-f="gen2 live" id="chex">
-      <div class="card-scene" id="cs-hex">
-        <div class="card-face card-front">
-          <div class="front-tl"></div><div class="front-tr"></div>
-          <div class="front-bl"></div><div class="front-br"></div>
+  <!-- VEX MIRRORBORN — VI -->
+  <div class="tarot-wrap reveal card-vex" id="card-vex" data-filter="new">
+    <div class="tarot-inner">
+      <div class="tarot-front">
+        <div class="card-face card-vex">
+          <div class="card-numeral">✦ VI ✦</div>
+          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
+          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
+          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
+          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
+          <span class="card-badge badge-new">✦ NEW</span>
+          <div class="card-art"><span class="card-art-emoji">🎭</span></div>
+          <div class="card-divider-line"></div>
+          <div class="card-title-band card-vex"><span class="card-name">Vex Mirrorborn</span><span class="card-alias">O Ator do Lado Sombrio</span></div>
           <div class="card-foil"></div>
-          <div class="suit"><span class="suit-symbol" style="color:#a8a9ad;">♣</span><span class="suit-rank">A</span></div>
-          <div class="suit suit-b"><span class="suit-symbol" style="color:#a8a9ad;">♣</span><span class="suit-rank">A</span></div>
-          <span class="card-badge bn">New</span>
-          <div class="card-art">
-            <div class="card-art-bg" style="background:radial-gradient(circle at 50% 30%,rgba(74,14,120,.45),rgba(13,0,24,.7));"></div>
-            <span class="card-art-emoji">🦇</span>
-          </div>
-          <div class="card-info">
-            <div class="card-name">Hex Dollmaker</div>
-            <div class="card-alias">"A Costureira dos Sonhos"</div>
-            <div class="card-subs"><span>203K</span> seguidores</div>
-            <div class="card-socials">
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="YouTube"><i class="fab fa-youtube"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitch"><i class="fab fa-twitch"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="TikTok"><i class="fab fa-tiktok"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitter"><i class="fab fa-twitter"></i></a>
-            </div>
-          </div>
         </div>
-        <div class="card-face card-back">
-          <div class="back-corner tl"></div><div class="back-corner tr"></div>
-          <div class="back-corner bl"></div><div class="back-corner br"></div>
-          <img src="/static/tcb-logo.png" class="back-logo" alt="TCB"/>
-          <div class="back-title">The Cursed<br/>Bunnies</div>
-          <div class="back-sub">Wonderland Agency</div>
+      </div>
+      <div class="tarot-back">
+        <div class="card-back-face" style="background:linear-gradient(170deg,#08000f 0%,#180030 35%,#08000f 70%,#040007 100%)">
+          <div class="back-outer-border" style="border-color:rgba(100,0,170,.6)"></div>
+          <div class="back-inner-border" style="border-color:rgba(160,80,255,.3)"></div>
+          <div class="back-content">
+            <div class="back-talent-emoji" style="background:rgba(30,0,50,.4);border-color:rgba(100,0,170,.5)">🎭</div>
+            <div class="back-name" style="color:#c090ff">Vex Mirrorborn</div>
+            <div class="back-alias">O Ator do Lado Sombrio</div>
+            <div class="back-divider"></div>
+            <div class="back-desc">Um reflexo distorcido que mistura horror psicológico com humor negro. Cada stream é uma peça de teatro sombria.</div>
+            <div class="back-tags"><span class="back-tag">Roleplay</span><span class="back-tag">Debate</span><span class="back-tag">Psychology</span><span class="back-tag">Dark Comedy</span></div>
+            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a></div>
+            <div class="back-subs">71K · Nov 2024</div>
+          </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- SABLE LUNARIS -->
-    <div class="card-wrap reveal" data-g="gen2" data-f="gen2 live" id="csable">
-      <div class="card-scene" id="cs-sable">
-        <div class="card-face card-front">
-          <div class="front-tl"></div><div class="front-tr"></div>
-          <div class="front-bl"></div><div class="front-br"></div>
+  <!-- JURAKOTO & JUJU — VII -->
+  <div class="tarot-wrap reveal card-duo" id="card-jurajuju" data-filter="duo">
+    <div class="tarot-inner">
+      <div class="tarot-front">
+        <div class="card-face card-duo">
+          <div class="card-numeral">✦ VII ✦</div>
+          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
+          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
+          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
+          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
+          <span class="card-badge" style="background:rgba(212,175,55,.8);color:#000;font-size:.45rem">⚭ DUO</span>
+          <div class="duo-front-art"><span>🧬</span><div style="width:1px;height:60px;background:linear-gradient(to bottom,transparent,rgba(212,175,55,.6),transparent)"></div><span>🧬</span></div>
+          <div class="card-divider-line"></div>
+          <div class="card-title-band card-duo"><span class="card-name">Jurakoto &amp; Juju</span><span class="card-alias">Os Experimentos do Além-Espelho</span></div>
           <div class="card-foil"></div>
-          <div class="suit"><span class="suit-symbol" style="color:#9b1b6e;">♥</span><span class="suit-rank">Q</span></div>
-          <div class="suit suit-b"><span class="suit-symbol" style="color:#9b1b6e;">♥</span><span class="suit-rank">Q</span></div>
-          <span class="card-badge bn">New</span>
-          <div class="card-art">
-            <div class="card-art-bg" style="background:radial-gradient(circle at 50% 30%,rgba(0,30,60,.45),rgba(26,0,48,.6));"></div>
-            <span class="card-art-emoji">🌙</span>
-          </div>
-          <div class="card-info">
-            <div class="card-name">Sable Lunaris</div>
-            <div class="card-alias">"A Cantora da Lua Negra"</div>
-            <div class="card-subs"><span>156K</span> seguidores</div>
-            <div class="card-socials">
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="YouTube"><i class="fab fa-youtube"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="TikTok"><i class="fab fa-tiktok"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitter"><i class="fab fa-twitter"></i></a>
-            </div>
-          </div>
         </div>
-        <div class="card-face card-back">
-          <div class="back-corner tl"></div><div class="back-corner tr"></div>
-          <div class="back-corner bl"></div><div class="back-corner br"></div>
-          <img src="/static/tcb-logo.png" class="back-logo" alt="TCB"/>
-          <div class="back-title">The Cursed<br/>Bunnies</div>
-          <div class="back-sub">Wonderland Agency</div>
+      </div>
+      <div class="tarot-back">
+        <div class="card-back-face" style="background:linear-gradient(90deg,#0d0020 50%,#3d0010 50%)">
+          <div class="back-outer-border" style="border-color:rgba(180,80,180,.6)"></div>
+          <div class="back-inner-border" style="border-color:rgba(212,175,55,.4)"></div>
+          <div class="duo-back-content">
+            <div class="duo-side"><span class="duo-side-emoji">🧬</span><span class="duo-side-name" style="color:#bf7fff">Jurakoto</span><div style="font-size:.5rem;color:rgba(245,230,200,.5);font-style:italic;text-align:center;font-family:'Crimson Text',serif">Freq. Alpha</div></div>
+            <div class="duo-divider-v"></div>
+            <div class="duo-side"><span class="duo-side-emoji">🧬</span><span class="duo-side-name" style="color:#e87878">Juju</span><div style="font-size:.5rem;color:rgba(245,230,200,.5);font-style:italic;text-align:center;font-family:'Crimson Text',serif">Freq. Beta</div></div>
+          </div>
+          <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:10;padding:0 10px">
+            <div style="font-family:'Cinzel',serif;font-size:.55rem;color:var(--gold);letter-spacing:.1em">IRMÃS DO ALÉM-ESPELHO</div>
+            <div style="font-family:'Crimson Text',serif;font-style:italic;font-size:.55rem;color:rgba(245,230,200,.5);margin-top:2px">Duo · Dark Sci-Fi · Gen 1</div>
+          </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- VEX MIRRORBORN -->
-    <div class="card-wrap reveal" data-g="gen2" data-f="gen2 live" id="cvex">
-      <div class="card-scene" id="cs-vex">
-        <div class="card-face card-front">
-          <div class="front-tl"></div><div class="front-tr"></div>
-          <div class="front-bl"></div><div class="front-br"></div>
-          <div class="card-foil"></div>
-          <div class="suit"><span class="suit-symbol" style="color:#4a0e78;">♠</span><span class="suit-rank">K</span></div>
-          <div class="suit suit-b"><span class="suit-symbol" style="color:#4a0e78;">♠</span><span class="suit-rank">K</span></div>
-          <span class="card-badge bn">New</span>
-          <div class="card-art">
-            <div class="card-art-bg" style="background:radial-gradient(circle at 50% 30%,rgba(50,0,80,.5),rgba(13,0,24,.75));"></div>
-            <span class="card-art-emoji">🎭</span>
-          </div>
-          <div class="card-info">
-            <div class="card-name">Vex Mirrorborn</div>
-            <div class="card-alias">"O Ator do Lado Sombrio"</div>
-            <div class="card-subs"><span>71K</span> seguidores</div>
-            <div class="card-socials">
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="YouTube"><i class="fab fa-youtube"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="TikTok"><i class="fab fa-tiktok"></i></a>
-              <a href="#" class="cs" onclick="event.stopPropagation()" title="Twitter"><i class="fab fa-twitter"></i></a>
-            </div>
-          </div>
-        </div>
-        <div class="card-face card-back">
-          <div class="back-corner tl"></div><div class="back-corner tr"></div>
-          <div class="back-corner bl"></div><div class="back-corner br"></div>
-          <img src="/static/tcb-logo.png" class="back-logo" alt="TCB"/>
-          <div class="back-title">The Cursed<br/>Bunnies</div>
-          <div class="back-sub">Wonderland Agency</div>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- /deck -->
-</main>
+</div>
 
 <!-- MODAL -->
-<div class="modal-ov" id="mdOv" onclick="closeMd(event)">
-  <div class="modal-box" id="mdBox">
-    <button class="modal-close" onclick="closeMdDirect()"><i class="fas fa-times"></i></button>
-    <div id="mdContent"></div>
+<div class="modal-overlay" id="vtuberModal" onclick="handleModalClick(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModalDirect()">✕ FECHAR</button>
+    <div class="modal-hero">
+      <div class="modal-hero-bg" id="modalHeroBg"></div>
+      <div class="modal-hero-emoji" id="modalHeroEmoji"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-numeral" id="modalNumeral"></div>
+      <h2 class="modal-name" id="modalName"></h2>
+      <div class="modal-alias" id="modalAlias"></div>
+      <div class="modal-divider"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-socials" id="modalSocials"></div>
+    </div>
   </div>
 </div>
 
-<!-- FOOTER -->
-<footer class="foot">
-  <p>© 2024 The Cursed Bunnies Agency &nbsp;·&nbsp; <a href="/">Início</a> &nbsp;·&nbsp; <a href="/#auditions">Audições</a></p>
-  <p style="margin-top:.35rem;font-family:'UnifrakturMaguntia',cursive;font-size:.8rem;opacity:.2;">We're All Mad Here</p>
-</footer>
-
 <script>
-/* CURSOR */
-const cur = document.getElementById('cur');
-let mx=0,my=0,cx=0,cy=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-(function ac(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.left=(cx-4)+'px';cur.style.top=(cy-4)+'px';requestAnimationFrame(ac);})();
-document.querySelectorAll('a,button,.card-wrap,.duo-wrap').forEach(el=>{
-  el.addEventListener('mouseenter',()=>cur.classList.add('h'));
-  el.addEventListener('mouseleave',()=>cur.classList.remove('h'));
-});
+const vtubers={mora:{numeral:'ARCANA I',name:'Mora Nightshade',alias:'A Rainha Sem Cora\u00e7\u00e3o',emoji:'\ud83d\udc30',color:'#8b0000',ac:'#e87878',desc:'Emerge do Jardim da Rosa Negra com uma maldi\u00e7\u00e3o de flores murchas. Mescla terror genu\u00edno com humor autodepreciativo e ASMR sussurrado que faz o sangue gelar.',tags:['RPG','Horror','ASMR','Dark Fantasy','Survival Horror'],subs:'487K',debut:'Jan 2024',status:'Live',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-twitter',l:'Twitter',u:'#'}]},hex:{numeral:'ARCANA II',name:'Hex Dollmaker',alias:'A Costureira dos Sonhos',emoji:'\ud83e\udd87',color:'#4a0e78',ac:'#bf7fff',desc:'Costura fragmentos de sonhos roubados em bonecas de pano, transformando suas streams de Minecraft em teatro g\u00f3tico que hipnotiza.',tags:['Creative','Minecraft','Lore','Art Streams','Cozy Horror'],subs:'203K',debut:'Ago 2024',status:'New',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'}]},carver:{numeral:'ARCANA III',name:'Carver Grimwick',alias:'O Escultor de Pesadelos',emoji:'\ud83d\udd77\ufe0f',color:'#640050',ac:'#e06ad0',desc:'Sess\u00f5es ca\u00f3ticas de FPS com humor absurdo profundo e trabalho paralelo como produtor musical. O caos tem m\u00e9todo.',tags:['FPS','Chaotic','Musician','Competitive','Comedy'],subs:'321K',debut:'Mar 2024',status:'Live',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'}]},sable:{numeral:'ARCANA IV',name:'Sable Lunaris',alias:'A Cantora da Lua Negra',emoji:'\ud83c\udf19',color:'#001e3c',ac:'#80b0ff',desc:'Streams de visual novel que fazem o p\u00fablico chorar e aplaudir simultaneamente. Uma voz que ecoa entre mundos.',tags:['Karaoke','Visual Novel','Cute','Cottagecore Dark','Story'],subs:'156K',debut:'Out 2024',status:'New',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-twitter',l:'Twitter',u:'#'}]},thorn:{numeral:'ARCANA V',name:'Thorn Everbloom',alias:'A Jardineira do Caos',emoji:'\ud83c\udf39',color:'#143c00',ac:'#70c040',desc:'Cultiva rosas negras e ervas imposs\u00edveis. Atualmente em hiato devido a uma misteriosa "maldi\u00e7\u00e3o sazonal" que ningu\u00e9m consegue explicar.',tags:['Cozy','Nature','Art','Botanical ASMR','Calm'],subs:'89K',debut:'Mai 2024',status:'Hiato',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'},{i:'fa-twitter',l:'Twitter',u:'#'}]},vex:{numeral:'ARCANA VI',name:'Vex Mirrorborn',alias:'O Ator do Lado Sombrio',emoji:'\ud83c\udfad',color:'#320050',ac:'#c090ff',desc:'Um reflexo distorcido que mistura horror psicol\u00f3gico com humor negro. Cada stream \u00e9 uma pe\u00e7a de teatro sombria \u00fanica.',tags:['Roleplay','Debate','IRL','Psychology','Dark Comedy'],subs:'71K',debut:'Nov 2024',status:'New',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'}]},jurajuju:{numeral:'ARCANA VII \u00b7 DUO',name:'Jurakoto & Juju',alias:'Os Experimentos do Al\u00e9m-Espelho',emoji:'\ud83e\uddec',color:'#4a0e78',ac:'#d4af37',desc:'Duas irm\u00e3s trazidas do mundo real por um laborat\u00f3rio rogue, ligadas por uma frequ\u00eancia misteriosa. Juntas navegam entre dimens\u00f5es, ci\u00eancia sombria e la\u00e7os que resistem a qualquer experimento.',tags:['Duo','Dark Sci-Fi','Sisters','Deep Lore','Gameplay','Collabs'],subs:'\u2014',debut:'Gen 1 \u00b7 TCB',status:'Duo',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'https://www.tiktok.com/@jurakoto'}]}};
 
-/* PARTICLES */
-(function(){
-  const cv=document.getElementById('ptcv'),c=cv.getContext('2d');
-  function r(){cv.width=innerWidth;cv.height=innerHeight;}r();addEventListener('resize',r);
-  const ps=Array.from({length:80},()=>({
-    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-    sz:Math.random()*1.6+.3,sx:(Math.random()-.5)*.28,sy:-(Math.random()*.4+.08),
-    op:Math.random()*.5+.05,
-    col:Math.random()>.55?'#d4af37':Math.random()>.5?'#9b1b6e':'#8b0000'
-  }));
-  function draw(){
-    c.clearRect(0,0,cv.width,cv.height);
-    ps.forEach(p=>{
-      p.x+=p.sx;p.y+=p.sy;
-      if(p.y<-5){p.y=cv.height+5;p.x=Math.random()*cv.width;}
-      c.save();c.globalAlpha=p.op;c.fillStyle=p.col;
-      c.beginPath();c.arc(p.x,p.y,p.sz,0,Math.PI*2);c.fill();c.restore();
-    });
-    requestAnimationFrame(draw);
-  }draw();
-})();
-
-/* REVEAL */
-const rObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
-},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
-
-/* FILTER TABS */
-const tabs=document.querySelectorAll('.tab');
-const allItems=document.querySelectorAll('.card-wrap,.duo-wrap,.gen-sep');
-tabs.forEach(tab=>{
-  tab.addEventListener('click',function(){
-    tabs.forEach(t=>t.classList.remove('active'));
-    this.classList.add('active');
-    const f=this.dataset.f;
-    allItems.forEach(item=>{
-      if(item.classList.contains('gen-sep')){
-        const g=item.dataset.g;
-        const hasVis=f==='all'||document.querySelector(\`.card-wrap[data-f*="\${f}"][data-g="\${g}"],.duo-wrap[data-f*="\${f}"][data-g="\${g}"]\`);
-        item.style.display=(f==='all'||f===g||hasVis)?'':'none';
-        return;
-      }
-      const fi=item.dataset.f||'';
-      const show=f==='all'||fi.includes(f);
-      item.style.display=show?'':'none';
-      if(show){item.classList.remove('visible');setTimeout(()=>item.classList.add('visible'),80);}
-    });
-  });
-});
-
-/* 3D TILT (frente da carta) */
-(function(){
-  const MAX=14,SC=1.06;
-  function tilt(wrap,e){
-    const scene=wrap.querySelector('.card-scene,.duo-scene');
-    if(!scene)return;
-    const r=wrap.getBoundingClientRect();
-    const dx=(e.clientX-r.left-r.width/2)/(r.width/2);
-    const dy=(e.clientY-r.top-r.height/2)/(r.height/2);
-    // apenas tilt leve sem flip no tilt
-    const foil=wrap.querySelector('.card-foil');
-    if(foil){
-      const px=((dx+1)/2*100).toFixed(1);
-      const py=((dy+1)/2*100).toFixed(1);
-      foil.style.setProperty('--mx',px+'%');
-      foil.style.setProperty('--my',py+'%');
-      foil.style.opacity='1';
-    }
-    wrap.style.boxShadow=\`\${-dx*16}px \${-dy*16}px 40px rgba(155,27,110,.45),\${-dx*16}px \${-dy*16}px 70px rgba(0,0,0,.5),0 0 22px rgba(212,175,55,.15)\`;
-  }
-  function reset(wrap){
-    wrap.style.boxShadow='';
-    const foil=wrap.querySelector('.card-foil');
-    if(foil)foil.style.opacity='0';
-  }
-  document.querySelectorAll('.card-wrap,.duo-wrap').forEach(wrap=>{
-    wrap.addEventListener('mousemove',e=>tilt(wrap,e));
-    wrap.addEventListener('mouseleave',()=>reset(wrap));
-  });
-})();
-
-/* TALENT DATA */
-const td={
-  jurajuju:{
-    name:'Jurakoto & Juju',alias:'"Os Experimentos do Além-Espelho"',
-    emoji:'🧬',gen:'Gen 1 • TCB',subs:'–',isDuo:true,
-    tags:['Duo','Dark Sci-Fi','Irmãs','Lore Profundo','Gameplay','Colabs'],
-    desc:'Dois corpos. Uma maldição compartilhada. Jurakoto e Juju não chegaram ao Wonderland — elas foram <em>trazidas</em>. Duas irmãs arrancadas do mundo real por experimentos científicos que cruzaram os limites do que jamais deveria existir. O laboratório as modificou, tentou separá-las, tentou apagar o que as tornava humanas — falhou em tudo. O vínculo entre elas não é de sangue apenas: é de frequência, de sobrevivência, de algo que os cientistas não tinham nome pra classificar. No Wonderland, finalmente encontraram um lugar onde ser um experimento é ser uma lenda.',
-    social:[{icon:'fab fa-tiktok',label:'TikTok',url:'https://www.tiktok.com/@jurakoto'}],
-    color:'#4a0e78',suit:'⚗',rank:'∞'
-  },
-  mora:{
-    name:'Mora Nightshade',alias:'"A Rainha Sem Coração"',
-    emoji:'🐰',gen:'Gen 1 • TCB',subs:'487K',status:'live',
-    tags:['RPG','Horror','ASMR','Dark Fantasy','Survival Horror'],
-    desc:'Mora surgiu das profundezas do Jardim das Rosas Negras, carregando consigo uma maldição que faz flores murcharem ao seu toque — e ela acha isso absolutamente hilário. Como líder de fato das TCBs, sua presença nos streams é magnética: uma mistura única de terror genuíno, humor autodepreciativo e ASMR que literalmente faz a audiência tremer de formas diferentes.',
-    social:[
-      {icon:'fab fa-youtube',label:'YouTube',url:'#'},
-      {icon:'fab fa-twitch',label:'Twitch',url:'#'},
-      {icon:'fab fa-tiktok',label:'TikTok',url:'#'},
-      {icon:'fab fa-twitter',label:'Twitter',url:'#'}
-    ],
-    color:'#8b0000',suit:'♥',rank:'Q'
-  },
-  carver:{
-    name:'Carver Grimwick',alias:'"O Escultor de Pesadelos"',
-    emoji:'🕷️',gen:'Gen 1 • TCB',subs:'321K',status:'live',
-    tags:['FPS','Caótico','Músico','Competitive','Comedy'],
-    desc:'Ninguém sabe ao certo como Carver chegou ao Wonderland — ele certamente não lembra. O que se sabe é que suas sessões de FPS são o caos mais entretido da internet, e que sua voz grave e seu humor absurdo conquistaram uma base de fãs devotamente caótica. Produtor musical nas horas vagas.',
-    social:[
-      {icon:'fab fa-youtube',label:'YouTube',url:'#'},
-      {icon:'fab fa-twitch',label:'Twitch',url:'#'},
-      {icon:'fab fa-tiktok',label:'TikTok',url:'#'},
-      {icon:'fab fa-twitter',label:'Twitter',url:'#'}
-    ],
-    color:'#640050',suit:'♠',rank:'K'
-  },
-  thorn:{
-    name:'Thorn Everbloom',alias:'"A Jardineira do Caos"',
-    emoji:'🌹',gen:'Gen 1 • TCB',subs:'89K',status:'hiatus',
-    tags:['Cozy','Nature','Art','ASMR Botânico','Tranquilo'],
-    desc:'Thorn cultiva rosas negras e ervas que não deveriam existir em seu jardim além do espelho. Atualmente em hiatus para curar uma "maldição sazonal" (ela diz que está bem, prometeu voltar na primavera do Wonderland). Suas streams cozy são um oásis de calma dentro do caos usual das TCBs.',
-    social:[
-      {icon:'fab fa-youtube',label:'YouTube',url:'#'},
-      {icon:'fab fa-tiktok',label:'TikTok',url:'#'},
-      {icon:'fab fa-twitter',label:'Twitter',url:'#'}
-    ],
-    color:'#143c00',suit:'♦',rank:'J'
-  },
-  hex:{
-    name:'Hex Dollmaker',alias:'"A Costureira dos Sonhos"',
-    emoji:'🦇',gen:'Gen 2 • TCB',subs:'203K',status:'new',
-    tags:['Criativo','Minecraft','Lore','Art Streams','Cozy Horror'],
-    desc:'Hex chegou ao Wonderland costurando pedaços de sonhos roubados em bonecas de pano. Sua habilidade de transformar qualquer jogo em uma narrativa elaborada de lore é lendária entre os fãs. Seus Minecraft streams são mais próximos de peças de teatro gótico do que de sessões de sobrevivência.',
-    social:[
-      {icon:'fab fa-youtube',label:'YouTube',url:'#'},
-      {icon:'fab fa-twitch',label:'Twitch',url:'#'},
-      {icon:'fab fa-tiktok',label:'TikTok',url:'#'},
-      {icon:'fab fa-twitter',label:'Twitter',url:'#'}
-    ],
-    color:'#4a0e78',suit:'♣',rank:'A'
-  },
-  sable:{
-    name:'Sable Lunaris',alias:'"A Cantora da Lua Negra"',
-    emoji:'🌙',gen:'Gen 2 • TCB',subs:'156K',status:'new',
-    tags:['Karaokê','Visual Novel','Cute','Cottagecore Dark','Story'],
-    desc:'Sable desceu ao Wonderland seguindo uma melodia que só ela pode ouvir. A mais recente adição às TCBs rapidamente se tornou o coração emocional da agência: suas streams de visual novel fazem a audiência chorar, e seus karaokês fazem a mesma audiência bater palmas. Uma dualidade encantadora.',
-    social:[
-      {icon:'fab fa-youtube',label:'YouTube',url:'#'},
-      {icon:'fab fa-tiktok',label:'TikTok',url:'#'},
-      {icon:'fab fa-twitter',label:'Twitter',url:'#'}
-    ],
-    color:'#001e3c',suit:'♥',rank:'Q'
-  },
-  vex:{
-    name:'Vex Mirrorborn',alias:'"O Ator do Lado Sombrio"',
-    emoji:'🎭',gen:'Gen 2 • TCB',subs:'71K',status:'new',
-    tags:['Roleplay','Debate','IRL','Psicologia','Dark Comedy'],
-    desc:'Vex emergiu do espelho como um reflexo distorcido — igual ao original, mas com todos os defeitos exagerados e uma risada que faz a audiência pensar se está rindo com ele ou sendo caçoada. Seus streams de roleplay e debates filosóficos constroem uma atmosfera única onde horror psicológico encontra humor negro.',
-    social:[
-      {icon:'fab fa-youtube',label:'YouTube',url:'#'},
-      {icon:'fab fa-tiktok',label:'TikTok',url:'#'},
-      {icon:'fab fa-twitter',label:'Twitter',url:'#'}
-    ],
-    color:'#320050',suit:'♠',rank:'K'
-  }
-};
-
-/* CLICK → MODAL */
-document.querySelectorAll('.card-wrap,.duo-wrap').forEach(wrap=>{
-  wrap.addEventListener('click',()=>{
-    const id=wrap.id.replace('c','');
-    openMd(id);
-  });
-});
-
-function openMd(id){
-  const t=td[id]; if(!t)return;
-  const sm={live:'● Live',new:'New',hiatus:'Hiatus'};
-  const sc={live:'#ff4848',new:'#d4af37',hiatus:'#a8a9ad'};
-  const s=t.status||'';
-  const heroH=t.isDuo
-    ?\`<div class="m-hero-duo">
-        <div><img src="/static/juju.png" alt="Juju"/>
-          <div style="position:absolute;bottom:.5rem;left:.5rem;font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.2em;color:rgba(245,240,232,.75);text-transform:uppercase;">Juju</div>
-        </div>
-        <div><img src="/static/jurakoto.png" alt="Jurakoto"/>
-          <div style="position:absolute;bottom:.5rem;right:.5rem;font-family:'Josefin Sans',sans-serif;font-size:.5rem;letter-spacing:.2em;color:rgba(245,240,232,.75);text-transform:uppercase;">Jurakoto</div>
-        </div>
-       </div>\`
-    :\`<div class="m-hero-bg" style="background:radial-gradient(ellipse 90% 90% at 50% 30%,\${t.color}55,transparent);">
-        <span class="m-hero-emoji">\${t.emoji}</span>
-       </div>\`;
-  const socials=t.social.map(s=>\`<a href="\${s.url}" target="_blank" class="m-s"><i class="\${s.icon}"></i> \${s.label}</a>\`).join('');
-  const tags=t.tags.map(tg=>\`<span class="m-tag">\${tg}</span>\`).join('');
-  document.getElementById('mdContent').innerHTML=\`
-    <div class="m-hero" style="min-height:250px;">
-      \${heroH}
-      <div class="m-hero-ov">
-        <div class="m-gen">\${t.gen}\${s?\` <span style="color:\${sc[s]||'var(--gold)'};border:1px solid;padding:.1rem .45rem;font-size:.5rem;">\${sm[s]||s}</span>\`:''}
-          \${t.suit?\` <span style="font-size:1.1rem;opacity:.7;">\${t.suit}</span>\`:''} \${t.rank?\`<span style="font-family:'Cinzel Decorative',serif;font-size:.75rem;opacity:.6;">\${t.rank}</span>\`:''}
-        </div>
-        <div class="m-name">\${t.name}</div>
-        <div class="m-alias">\${t.alias}</div>
-      </div>
-    </div>
-    <div class="m-body">
-      <div class="m-row">
-        <p class="m-desc">\${t.desc}</p>
-        \${!t.isDuo?\`<div class="m-stats">
-          <div class="m-stat"><span class="m-stat-n">\${t.subs}</span><div class="m-stat-l">Seguidores</div></div>
-          <div class="m-stat"><span class="m-stat-n">\${t.gen.split('•')[0].trim()}</span><div class="m-stat-l">Geração</div></div>
-          <div class="m-stat"><span class="m-stat-n" style="font-size:1.4rem;">\${t.suit}</span><div class="m-stat-l">Naipe</div></div>
-        </div>\`:''}
-      </div>
-      <div class="m-sep"></div>
-      <div class="m-tags">\${tags}</div>
-      <div class="m-socials">\${socials}</div>
-    </div>
-  \`;
-  document.getElementById('mdOv').classList.add('open');
+function openModal(id){
+  const v=vtubers[id];if(!v)return;
+  document.getElementById('modalNumeral').textContent=v.numeral;
+  document.getElementById('modalName').textContent=v.name;
+  document.getElementById('modalAlias').textContent=v.alias;
+  document.getElementById('modalHeroEmoji').textContent=v.emoji;
+  document.getElementById('modalDesc').textContent=v.desc;
+  document.getElementById('modalHeroBg').style.background='linear-gradient(135deg,'+v.color+' 0%,rgba(10,0,20,.8) 100%)';
+  document.getElementById('modalStats').innerHTML='<div class="modal-stat"><span class="modal-stat-val">'+v.subs+'</span><span class="modal-stat-label">Inscritos</span></div><div class="modal-stat"><span class="modal-stat-val">'+v.debut+'</span><span class="modal-stat-label">Estreia</span></div><div class="modal-stat"><span class="modal-stat-val">'+v.status+'</span><span class="modal-stat-label">Status</span></div>';
+  document.getElementById('modalTags').innerHTML=v.tags.map(t=>'<span class="modal-tag" style="border-color:'+v.ac+'40;color:'+v.ac+'aa">'+t+'</span>').join('');
+  document.getElementById('modalSocials').innerHTML=v.socials.map(s=>'<a href="'+s.u+'" target="_blank" class="modal-social" style="border-color:'+v.ac+'40;color:'+v.ac+'aa"><i class="fab '+s.i+'"></i> '+s.l+'</a>').join('');
+  document.getElementById('vtuberModal').classList.add('active');
   document.body.style.overflow='hidden';
 }
-function closeMd(e){if(e.target===document.getElementById('mdOv'))closeMdDirect();}
-function closeMdDirect(){document.getElementById('mdOv').classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMdDirect();});
+function closeModalDirect(){document.getElementById('vtuberModal').classList.remove('active');document.body.style.overflow='';}
+function handleModalClick(e){if(e.target===document.getElementById('vtuberModal'))closeModalDirect();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalDirect();});
 
-/* NAV SCROLL */
-window.addEventListener('scroll',()=>{
-  document.querySelector('.nav').style.background=window.scrollY>40?'rgba(13,0,24,.99)':'rgba(13,0,24,.96)';
+function filterCards(tag,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tarot-wrap').forEach(card=>{
+    card.style.display=(tag==='all'||card.dataset.filter===tag)?'':'none';
+  });
+}
+
+// Flip ao clicar
+document.querySelectorAll('.tarot-wrap').forEach(card=>{
+  card.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    this.classList.toggle('flipped');
+  });
 });
+
+// Foil holografico
+document.querySelectorAll('.tarot-wrap').forEach(wrap=>{
+  const foil=wrap.querySelector('.card-foil');
+  if(!foil)return;
+  wrap.addEventListener('mousemove',e=>{
+    const r=wrap.getBoundingClientRect();
+    foil.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+    foil.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  });
+});
+
+// Click no card para abrir modal (duplo clique ou botao especial)
+document.querySelectorAll('.tarot-wrap').forEach(wrap=>{
+  wrap.addEventListener('dblclick',function(){
+    const id=this.id.replace('card-','');
+    closeModalDirect();
+    setTimeout(()=>openModal(id),50);
+  });
+});
+
+// Reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*.08)+'s';obs.observe(el);});
+
+window.addEventListener('scroll',()=>{document.querySelector('.nav').style.background=window.scrollY>40?'rgba(10,0,16,.99)':'rgba(10,0,16,.96)';});
 </script>
 </body>
 </html>`)
