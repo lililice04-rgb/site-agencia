@@ -467,16 +467,8 @@ app.get('/', (c) => {
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 2rem;
-    }
-    @media (max-width: 900px) {
-      .roster-grid { grid-template-columns: repeat(2, 1fr); }
-      .duo-card { grid-column: span 2; }
-    }
-    @media (max-width: 580px) {
-      .roster-grid { grid-template-columns: 1fr; }
-      .duo-card { grid-column: span 1; }
     }
     .vtuber-card {
       position: relative;
@@ -863,7 +855,6 @@ app.get('/', (c) => {
       border: 1px solid rgba(155,27,110,0.35);
       transition: all 0.4s ease;
       cursor: pointer;
-      grid-column: span 2;
     }
     .duo-card:hover {
       border-color: rgba(155,27,110,0.7);
