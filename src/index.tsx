@@ -1212,10 +1212,10 @@ app.get('/', (c) => {
       position: relative;
       background: linear-gradient(135deg, rgba(139,0,0,0.12), rgba(74,14,120,0.18), rgba(13,0,24,0.9));
       border: 1px solid rgba(212,175,55,0.2);
-      padding: 2.5rem;
+      padding: 2rem 2.5rem;
       display: flex;
       gap: 1.8rem;
-      align-items: flex-start;
+      align-items: center;
       transition: all 0.4s;
       overflow: hidden;
     }
@@ -1238,14 +1238,38 @@ app.get('/', (c) => {
       box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.07);
     }
     .owner-avatar {
-      width: 90px; height: 90px;
+      width: 110px; height: 165px;
       flex-shrink: 0;
-      border: 2px solid rgba(212,175,55,0.3);
+      border: 2px solid rgba(212,175,55,0.5);
       display: flex; align-items: center; justify-content: center;
       font-size: 3.2rem;
-      background: linear-gradient(135deg, rgba(74,14,120,0.5), rgba(139,0,0,0.3));
+      background: #08000e;
       position: relative;
-      filter: drop-shadow(0 0 15px rgba(212,175,55,0.2));
+      border-radius: 8px;
+      overflow: hidden;
+      filter: drop-shadow(0 0 18px rgba(212,175,55,0.3));
+    }
+    .owner-avatar-img {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center top;
+    }
+    .owner-avatar-grad {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(to top, rgba(0,0,0,.92) 0%, transparent 100%);
+    }
+    .owner-avatar-card-num {
+      position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      font-family: 'Cinzel', serif; font-size: .5rem; letter-spacing: 3px;
+      color: #d4af37; background: rgba(0,0,0,.6); padding: .1rem .4rem;
+      white-space: nowrap; z-index: 3;
+    }
+    .owner-avatar-label {
+      position: absolute; bottom: 5px; left: 0; right: 0;
+      text-align: center; z-index: 3;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: .48rem; color: #f0d060; letter-spacing: .5px;
     }
     .owner-crown {
       position: absolute;
@@ -2875,9 +2899,11 @@ app.get('/', (c) => {
 
       <!-- VIRØ-KXY -->
       <div class="owner-card reveal">
-        <div class="owner-avatar" style="background:linear-gradient(135deg,rgba(139,0,0,0.5),rgba(20,20,20,0.8));font-size:2.8rem;letter-spacing:-4px;">
-          🤖🩸
-          <span class="owner-crown">♛</span>
+        <div class="owner-avatar" style="border-color:rgba(212,175,55,0.7);box-shadow:0 0 24px rgba(212,175,55,0.25),inset 0 0 20px rgba(212,175,55,0.05);">
+          <div class="owner-avatar-img" style="background-image:url('/static/talents/virokxy-joker.jpg')"></div>
+          <div class="owner-avatar-grad"></div>
+          <div class="owner-avatar-card-num">✦ THE JOKER ✦</div>
+          <div class="owner-avatar-label">VIRØ-KXY</div>
         </div>
         <div class="owner-body">
           <div class="owner-role"><span class="owner-role-dot"></span>Fundadora &amp; CEO</div>
@@ -2903,9 +2929,11 @@ app.get('/', (c) => {
 
       <!-- DUQUESA -->
       <div class="owner-card reveal reveal-delay-2">
-        <div class="owner-avatar" style="background:linear-gradient(135deg,rgba(74,14,120,0.5),rgba(20,20,20,0.8));">
-          🐱
-          <span class="owner-crown">♛</span>
+        <div class="owner-avatar" style="border-color:rgba(180,100,255,0.7);box-shadow:0 0 24px rgba(155,27,110,0.3),inset 0 0 20px rgba(180,100,255,0.05);">
+          <div class="owner-avatar-img" style="background-image:url('/static/talents/duquesa-lovers.jpg')"></div>
+          <div class="owner-avatar-grad"></div>
+          <div class="owner-avatar-card-num" style="color:#c084fc;">✦ THE LOVERS ✦</div>
+          <div class="owner-avatar-label" style="color:#e9d5ff;">DUQUESA</div>
         </div>
         <div class="owner-body">
           <div class="owner-role"><span class="owner-role-dot"></span>Co-Fundadora &amp; Duquesa</div>
