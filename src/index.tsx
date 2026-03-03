@@ -1,0 +1,2316 @@
+import { Hono } from 'hono'
+import { serveStatic } from 'hono/cloudflare-workers'
+
+const app = new Hono()
+
+// Serve static files
+app.use('/static/*', serveStatic({ root: './' }))
+
+app.get('/', (c) => {
+  return c.html(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cursed Bunnies – Agência VTuber</title>
+  <meta name="description" content="A agência VTuber mais amaldiçoada do Wonderland. Onde a loucura encontra o talento." />
+  <meta property="og:title" content="The Cursed Bunnies – Agência VTuber" />
+  <meta property="og:description" content="A agência VTuber mais amaldiçoada do Wonderland." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --blood: #8b0000;
+      --rose: #c0392b;
+      --magenta: #9b1b6e;
+      --violet: #4a0e78;
+      --deep-purple: #1a0030;
+      --midnight: #0d0018;
+      --gold: #d4af37;
+      --silver: #a8a9ad;
+      --cream: #f5f0e8;
+      --glitch-green: #00ff9f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background-color: var(--midnight);
+      color: var(--cream);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ===== CUSTOM CURSOR ===== */
+    .cursor {
+      width: 20px; height: 20px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: difference;
+    }
+    .cursor-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+    }
+    .cursor.hovered {
+      width: 50px; height: 50px;
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    /* ===== NOISE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ===== PARTICLES ===== */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--midnight); }
+    ::-webkit-scrollbar-thumb { background: var(--magenta); border-radius: 3px; }
+
+    /* ===== FONTS ===== */
+    .font-gothic { font-family: 'Cinzel Decorative', serif; }
+    .font-crimson { font-family: 'Crimson Text', serif; }
+    .font-fraktur { font-family: 'UnifrakturMaguntia', cursive; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(13,0,24,0.95), transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+      transition: all 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(13,0,24,0.98);
+      border-bottom-color: rgba(212,175,55,0.3);
+    }
+    .nav-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--rose), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(245,240,232,0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--blood), var(--magenta));
+      color: var(--cream) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.1em !important;
+      border: 1px solid rgba(212,175,55,0.3);
+      transition: all 0.3s !important;
+    }
+    .nav-cta:hover {
+      background: linear-gradient(135deg, var(--magenta), var(--blood)) !important;
+      box-shadow: 0 0 20px rgba(155,27,110,0.5);
+    }
+    .nav-cta::after { display: none !important; }
+    .menu-toggle { display: none; cursor: pointer; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(74,14,120,0.4) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(139,0,0,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 50%, rgba(155,27,110,0.2) 0%, transparent 60%),
+        var(--midnight);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      text-align: center;
+      padding: 0 1.5rem;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+    }
+    .hero-title .the { color: rgba(245,240,232,0.5); font-size: 0.6em; display: block; }
+    .hero-title .cursed {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 40%, var(--magenta) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      filter: drop-shadow(0 0 30px rgba(155,27,110,0.5));
+    }
+    .hero-title .bunnies { color: var(--cream); display: block; }
+    .hero-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin: 1.5rem 0;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+    .hero-divider span { height: 1px; width: 80px; background: linear-gradient(to right, transparent, var(--gold)); }
+    .hero-divider span:last-child { transform: scaleX(-1); }
+    .hero-divider i { color: var(--gold); font-size: 0.8rem; }
+    .hero-subtitle {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-style: italic;
+      color: rgba(245,240,232,0.75);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.3s forwards;
+    }
+    .btn-primary {
+      padding: 0.85rem 2.5rem;
+      background: linear-gradient(135deg, var(--blood), var(--magenta));
+      color: var(--cream);
+      border: 1px solid rgba(212,175,55,0.4);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--magenta), var(--violet));
+      box-shadow: 0 0 30px rgba(155,27,110,0.6), 0 0 60px rgba(155,27,110,0.2);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      padding: 0.85rem 2.5rem;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(212,175,55,0.5);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .btn-secondary:hover {
+      background: rgba(212,175,55,0.1);
+      box-shadow: 0 0 20px rgba(212,175,55,0.3);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.8s forwards;
+      color: rgba(212,175,55,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ===== FLOATING CARDS - Rotating symbols ===== */
+    .floating-symbol {
+      position: absolute;
+      font-family: 'Cinzel Decorative', serif;
+      color: rgba(212,175,55,0.07);
+      pointer-events: none;
+      user-select: none;
+      animation: floatSym linear infinite;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { position: relative; z-index: 1; }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--gold) 50%, var(--cream) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-line {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin-top: 1rem;
+    }
+    .section-line::before, .section-line::after {
+      content: '';
+      height: 1px; width: 60px;
+      background: linear-gradient(to right, transparent, rgba(212,175,55,0.5));
+    }
+    .section-line::after { transform: scaleX(-1); }
+    .section-line i { color: rgba(212,175,55,0.5); font-size: 0.6rem; }
+
+    /* ===== ABOUT / LORE ===== */
+    #lore {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, var(--midnight) 0%, var(--deep-purple) 50%, var(--midnight) 100%);
+    }
+    .lore-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .lore-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .lore-card {
+      width: 320px; height: 420px;
+      background: linear-gradient(135deg, rgba(74,14,120,0.3), rgba(139,0,0,0.2));
+      border: 1px solid rgba(212,175,55,0.2);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .lore-card::before, .lore-card::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(212,175,55,0.1);
+      pointer-events: none;
+    }
+    .lore-card-inner {
+      text-align: center;
+      padding: 2rem;
+    }
+    .lore-rabbit {
+      font-size: 6rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 20px rgba(155,27,110,0.8));
+      animation: rabbitFloat 4s ease-in-out infinite;
+    }
+    .lore-card-title {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 1rem;
+    }
+    .lore-card-sub {
+      font-family: 'Crimson Text', serif;
+      font-style: italic;
+      color: rgba(245,240,232,0.5);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .lore-corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.5;
+    }
+    .lore-corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+    .lore-corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+    .lore-corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+    .lore-corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+    .lore-text h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lore-text p {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.75);
+      margin-bottom: 1.2rem;
+    }
+    .lore-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .stat-card {
+      text-align: center;
+      padding: 1.2rem;
+      border: 1px solid rgba(212,175,55,0.15);
+      background: rgba(74,14,120,0.1);
+    }
+    .stat-number {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-top: 0.3rem;
+    }
+
+    /* ===== VTUBERS ROSTER ===== */
+    #roster {
+      padding: 8rem 2rem;
+      background: var(--midnight);
+    }
+    .roster-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .vtuber-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(26,0,48,0.8), rgba(13,0,24,0.9));
+      border: 1px solid rgba(212,175,55,0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .vtuber-card:hover {
+      border-color: rgba(212,175,55,0.4);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(155,27,110,0.2);
+    }
+    .vtuber-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(212,175,55,0.03), rgba(155,27,110,0.05));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .vtuber-card:hover::before { opacity: 1; }
+    .vtuber-art {
+      width: 100%;
+      aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .vtuber-emoji {
+      font-size: 7rem;
+      filter: drop-shadow(0 0 20px rgba(155,27,110,0.5));
+      transition: transform 0.4s, filter 0.4s;
+      position: relative; z-index: 2;
+    }
+    .vtuber-card:hover .vtuber-emoji {
+      transform: scale(1.1) translateY(-5px);
+      filter: drop-shadow(0 0 35px rgba(155,27,110,0.8));
+    }
+    .vtuber-art-bg {
+      position: absolute; inset: 0;
+      transition: opacity 0.4s;
+    }
+    .vtuber-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid;
+      z-index: 3;
+    }
+    .badge-live {
+      color: #ff4444;
+      border-color: #ff4444;
+      background: rgba(255,68,68,0.1);
+      animation: livePulse 1.5s ease-in-out infinite;
+    }
+    .badge-new {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.1);
+    }
+    .badge-hiatus {
+      color: var(--silver);
+      border-color: var(--silver);
+      background: rgba(168,169,173,0.1);
+    }
+    .vtuber-info {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .vtuber-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .vtuber-alias {
+      font-family: 'Crimson Text', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .vtuber-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid rgba(155,27,110,0.4);
+      color: rgba(245,240,232,0.6);
+      background: rgba(155,27,110,0.08);
+    }
+    .vtuber-social {
+      display: flex; gap: 0.8rem;
+    }
+    .social-btn {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(212,175,55,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,240,232,0.5);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 0.8rem;
+    }
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212,175,55,0.1);
+    }
+    .vtuber-sub {
+      font-size: 0.7rem;
+      color: rgba(245,240,232,0.3);
+      margin-top: 0.8rem;
+      letter-spacing: 0.1em;
+    }
+    .sub-count { color: var(--gold); font-weight: 600; }
+
+    /* ===== MARQUEE ===== */
+    .marquee-section {
+      padding: 1.5rem 0;
+      background: linear-gradient(90deg, var(--blood), var(--magenta), var(--violet), var(--magenta), var(--blood));
+      overflow: hidden;
+      border-top: 1px solid rgba(212,175,55,0.2);
+      border-bottom: 1px solid rgba(212,175,55,0.2);
+    }
+    .marquee-track {
+      display: flex;
+      animation: marqueeScroll 20s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 2rem;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.9);
+    }
+    .marquee-item i { color: var(--gold); font-size: 0.6rem; }
+
+    /* ===== WONDERLAND ===== */
+    #wonderland {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, var(--midnight), rgba(74,14,120,0.15), var(--midnight));
+      overflow: hidden;
+    }
+    .wonderland-content {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .wonderland-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .wonder-card {
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(135deg, rgba(26,0,48,0.6), rgba(13,0,24,0.8));
+      border: 1px solid rgba(212,175,55,0.1);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+    .wonder-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .wonder-card:hover::before { transform: scaleX(1); }
+    .wonder-card:hover {
+      border-color: rgba(212,175,55,0.25);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+    .wonder-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+      display: block;
+      filter: drop-shadow(0 0 15px rgba(155,27,110,0.5));
+    }
+    .wonder-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .wonder-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.6);
+    }
+
+    /* ===== AUDITIONS ===== */
+    #auditions {
+      padding: 8rem 2rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(139,0,0,0.12), transparent),
+                  var(--midnight);
+      position: relative;
+    }
+    .auditions-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .auditions-content .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+    .audition-subtitle {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.65);
+      margin: 1.5rem 0 3rem;
+    }
+    .requirements {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      text-align: left;
+      margin-bottom: 3rem;
+    }
+    .req-item {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      padding: 1rem;
+      background: rgba(74,14,120,0.1);
+      border-left: 2px solid rgba(212,175,55,0.3);
+    }
+    .req-item i {
+      color: var(--gold);
+      margin-top: 0.2rem;
+      font-size: 0.8rem;
+    }
+    .req-text {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      color: rgba(245,240,232,0.75);
+      line-height: 1.5;
+    }
+    .req-text strong { color: var(--cream); }
+    .auditions-cta {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .countdown-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(212,175,55,0.6);
+      margin-bottom: 0.5rem;
+    }
+    .countdown {
+      display: flex; gap: 1.5rem; justify-content: center;
+      margin: 1rem 0;
+    }
+    .countdown-unit {
+      text-align: center;
+    }
+    .countdown-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .countdown-unit-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-top: 0.3rem;
+    }
+
+    /* ===== MERCH ===== */
+    #merch {
+      padding: 8rem 2rem;
+      background: linear-gradient(180deg, var(--midnight) 0%, var(--deep-purple) 50%, var(--midnight) 100%);
+    }
+    .merch-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .merch-card {
+      background: rgba(26,0,48,0.5);
+      border: 1px solid rgba(212,175,55,0.1);
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .merch-card:hover {
+      border-color: rgba(212,175,55,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    .merch-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, rgba(74,14,120,0.4), rgba(139,0,0,0.2));
+      position: relative;
+      overflow: hidden;
+    }
+    .merch-sold-out {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      color: var(--rose);
+      letter-spacing: 0.1em;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .merch-card.sold-out .merch-sold-out { opacity: 1; }
+    .merch-details {
+      padding: 1.2rem;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .merch-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.85rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .merch-type {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+      margin-bottom: 0.8rem;
+    }
+    .merch-price-row {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .merch-price {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+    .merch-btn {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid rgba(212,175,55,0.3);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .merch-btn:hover {
+      background: rgba(212,175,55,0.1);
+      border-color: var(--gold);
+    }
+    .merch-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* ===== STREAM SCHEDULE ===== */
+    #schedule {
+      padding: 8rem 2rem;
+      background: var(--midnight);
+    }
+    .schedule-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .schedule-row {
+      border-bottom: 1px solid rgba(212,175,55,0.08);
+      transition: background 0.3s;
+    }
+    .schedule-row:hover {
+      background: rgba(74,14,120,0.1);
+    }
+    .schedule-row td {
+      padding: 1.2rem 1rem;
+      font-size: 0.9rem;
+    }
+    .sch-day {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      width: 100px;
+      letter-spacing: 0.1em;
+    }
+    .sch-time {
+      color: rgba(245,240,232,0.5);
+      font-size: 0.8rem;
+      width: 80px;
+    }
+    .sch-streamer {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .sch-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,175,55,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      background: rgba(74,14,120,0.3);
+    }
+    .sch-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.8rem;
+      color: var(--cream);
+    }
+    .sch-content {
+      font-family: 'Crimson Text', serif;
+      color: rgba(245,240,232,0.6);
+      font-size: 0.95rem;
+    }
+    .sch-platform {
+      text-align: right;
+    }
+    .platform-badge {
+      display: inline-flex;
+      align-items: center; gap: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.6rem;
+      border: 1px solid;
+    }
+    .platform-yt { color: #ff0000; border-color: rgba(255,0,0,0.3); background: rgba(255,0,0,0.05); }
+    .platform-tw { color: #9146ff; border-color: rgba(145,70,255,0.3); background: rgba(145,70,255,0.05); }
+    .platform-kick { color: #53fc18; border-color: rgba(83,252,24,0.3); background: rgba(83,252,24,0.05); }
+
+    /* ===== NEWSLETTER ===== */
+    #newsletter {
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, rgba(139,0,0,0.15), rgba(74,14,120,0.2));
+      border-top: 1px solid rgba(212,175,55,0.1);
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    .newsletter-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .newsletter-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 0.8rem;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .newsletter-sub {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 2rem;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .newsletter-input {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      background: rgba(13,0,24,0.8);
+      border: 1px solid rgba(212,175,55,0.2);
+      border-right: none;
+      color: var(--cream);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(245,240,232,0.3); }
+    .newsletter-input:focus { border-color: rgba(212,175,55,0.5); }
+    .newsletter-submit {
+      padding: 0.85rem 1.5rem;
+      background: linear-gradient(135deg, var(--blood), var(--magenta));
+      border: 1px solid rgba(212,175,55,0.2);
+      color: var(--cream);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .newsletter-submit:hover {
+      background: linear-gradient(135deg, var(--magenta), var(--blood));
+      box-shadow: 0 0 20px rgba(155,27,110,0.4);
+    }
+    .newsletter-note {
+      font-size: 0.7rem;
+      color: rgba(245,240,232,0.3);
+      margin-top: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 5rem 2rem 2rem;
+      background: rgba(5,0,10,0.98);
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    .footer-brand .footer-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .footer-brand p {
+      font-family: 'Crimson Text', serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.45);
+      margin-bottom: 1.5rem;
+    }
+    .footer-socials {
+      display: flex; gap: 0.8rem;
+    }
+    .footer-social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(212,175,55,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(245,240,232,0.4);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 0.85rem;
+    }
+    .footer-social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212,175,55,0.08);
+    }
+    .footer-col h4 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      color: rgba(245,240,232,0.45);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--cream); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212,175,55,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.25);
+      letter-spacing: 0.1em;
+    }
+    .footer-bottom span { color: var(--rose); }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      z-index: 9000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: linear-gradient(135deg, rgba(26,0,48,0.98), rgba(13,0,24,0.98));
+      border: 1px solid rgba(212,175,55,0.25);
+      max-width: 600px;
+      width: 90%;
+      padding: 3rem;
+      position: relative;
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.active .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 32px; height: 32px;
+      border: 1px solid rgba(212,175,55,0.2);
+      background: transparent;
+      color: rgba(245,240,232,0.5);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .modal-close:hover { color: var(--gold); border-color: var(--gold); }
+    .modal-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .modal-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--cream), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .modal-subtitle {
+      font-family: 'Crimson Text', serif;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .modal-desc {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.7);
+      margin-bottom: 1.5rem;
+    }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .modal-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .modal-subs {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .modal-debut {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: rgba(26,0,48,0.95);
+      border: 1px solid rgba(212,175,55,0.3);
+      padding: 1rem 1.5rem;
+      z-index: 99998;
+      display: flex; align-items: center; gap: 0.8rem;
+      transform: translateX(110%);
+      transition: transform 0.4s ease;
+      max-width: 300px;
+    }
+    .toast.show { transform: translateX(0); }
+    .toast i { color: var(--gold); }
+    .toast-msg { font-size: 0.85rem; color: rgba(245,240,232,0.85); }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-nav {
+      position: fixed; inset: 0;
+      background: rgba(13,0,24,0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 2rem;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav a {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.5rem;
+      color: rgba(245,240,232,0.8);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes rabbitFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.3; transform: scaleY(0.5); }
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes floatSym {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    @keyframes glitch {
+      0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translate(0); }
+      20% { clip-path: polygon(0 10%, 100% 10%, 100% 60%, 0 60%); transform: translate(-3px, 3px); }
+      40% { clip-path: polygon(0 40%, 100% 40%, 100% 80%, 0 80%); transform: translate(3px, -3px); }
+      60% { clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%); transform: translate(3px, 3px); }
+      80% { clip-path: polygon(0 70%, 100% 70%, 100% 100%, 0 100%); transform: translate(-3px, -3px); }
+    }
+    .glitch-text {
+      position: relative;
+    }
+    .glitch-text::before, .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 900;
+      width: 100%;
+    }
+    .glitch-text::before {
+      color: var(--rose);
+      animation: glitch 3s infinite;
+      opacity: 0.5;
+    }
+    .glitch-text::after {
+      color: var(--glitch-green);
+      animation: glitch 3s infinite 0.1s;
+      opacity: 0.3;
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; color: var(--gold); font-size: 1.2rem; cursor: pointer; border: none; background: none; }
+      .lore-container { grid-template-columns: 1fr; }
+      .lore-card { width: 260px; height: 340px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .requirements { grid-template-columns: 1fr; }
+      .hero-title { font-size: clamp(2rem, 10vw, 4rem); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Particles Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#lore" onclick="closeMobile()">Lore</a>
+  <a href="#roster" onclick="closeMobile()">Roster</a>
+  <a href="#wonderland" onclick="closeMobile()">Wonderland</a>
+  <a href="#schedule" onclick="closeMobile()">Schedule</a>
+  <a href="#auditions" onclick="closeMobile()">Audições</a>
+  <a href="#merch" onclick="closeMobile()">Merch</a>
+</div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">✦ The Cursed Bunnies</a>
+  <ul class="nav-links">
+    <li><a href="#lore">Lore</a></li>
+    <li><a href="#roster">Roster</a></li>
+    <li><a href="#wonderland">Wonderland</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#auditions">Audições</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="#auditions" class="nav-cta">Junte-se a nós</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Floating symbols -->
+  <div class="floating-symbol" style="font-size:8rem;left:5%;animation-duration:12s;animation-delay:0s;">♠</div>
+  <div class="floating-symbol" style="font-size:5rem;left:88%;animation-duration:15s;animation-delay:2s;">♣</div>
+  <div class="floating-symbol" style="font-size:6rem;left:15%;animation-duration:18s;animation-delay:5s;">🃏</div>
+  <div class="floating-symbol" style="font-size:4rem;left:75%;animation-duration:10s;animation-delay:8s;">♦</div>
+  <div class="floating-symbol" style="font-size:9rem;left:50%;animation-duration:20s;animation-delay:3s;">🐰</div>
+  <div class="floating-symbol" style="font-size:3rem;left:35%;animation-duration:14s;animation-delay:6s;">✦</div>
+  <div class="floating-symbol" style="font-size:7rem;left:65%;animation-duration:16s;animation-delay:1s;">♥</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Agência VTuber • Est. 2024 ✦</p>
+
+    <h1 class="hero-title glitch-text" data-text="CURSED BUNNIES">
+      <span class="the">THE</span>
+      <span class="cursed">CURSED</span>
+      <span class="bunnies">BUNNIES</span>
+    </h1>
+
+    <div class="hero-divider">
+      <span></span>
+      <i class="fas fa-skull"></i>
+      <span></span>
+    </div>
+
+    <p class="hero-subtitle">
+      "Não siga o coelho branco — siga os amaldiçoados."<br/>
+      Onde a loucura do Wonderland encontra o caos das telas.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#roster" class="btn-primary">
+        <i class="fas fa-crown mr-2"></i> Conhecer o Elenco
+      </a>
+      <a href="#auditions" class="btn-secondary">
+        <i class="fas fa-feather-alt mr-2"></i> Audições Abertas
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><i class="fas fa-skull"></i> The Cursed Bunnies</span>
+    <span class="marquee-item"><i class="fas fa-heart"></i> VTuber Agency</span>
+    <span class="marquee-item"><i class="fas fa-star"></i> Gothic Wonderland</span>
+    <span class="marquee-item"><i class="fas fa-moon"></i> Streaming Since 2024</span>
+    <span class="marquee-item"><i class="fas fa-crow"></i> Curiouser & Curiouser</span>
+    <span class="marquee-item"><i class="fas fa-gem"></i> We're All Mad Here</span>
+    <span class="marquee-item"><i class="fas fa-skull"></i> The Cursed Bunnies</span>
+    <span class="marquee-item"><i class="fas fa-heart"></i> VTuber Agency</span>
+    <span class="marquee-item"><i class="fas fa-star"></i> Gothic Wonderland</span>
+    <span class="marquee-item"><i class="fas fa-moon"></i> Streaming Since 2024</span>
+    <span class="marquee-item"><i class="fas fa-crow"></i> Curiouser & Curiouser</span>
+    <span class="marquee-item"><i class="fas fa-gem"></i> We're All Mad Here</span>
+  </div>
+</div>
+
+<!-- ===== LORE ===== -->
+<section id="lore">
+  <div class="lore-container">
+    <div class="lore-visual reveal">
+      <div class="lore-card">
+        <div class="lore-corner tl"></div>
+        <div class="lore-corner tr"></div>
+        <div class="lore-corner bl"></div>
+        <div class="lore-corner br"></div>
+        <div class="lore-card-inner">
+          <div class="lore-rabbit">🐰</div>
+          <div class="lore-card-title">TCB</div>
+          <div class="lore-card-sub">Est. 2024 • Wonderland Division</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lore-text reveal reveal-delay-2">
+      <div class="section-tag">✦ Nossa História</div>
+      <h2>Bem-vindo ao<br/>Lado Amaldiçoado</h2>
+      <p>
+        Em algum lugar entre o fundo do buraco do coelho e o lado de lá do espelho, 
+        nasceu The Cursed Bunnies — uma agência onde modelos virtuais não apenas 
+        transmitem, mas <em>assombram</em> as telas.
+      </p>
+      <p>
+        Fundada por aqueles que se perderam no Wonderland e decidiram ficar, nossa 
+        agência abraça a escuridão, o teatral e o absolutamente peculiar. Aqui, a 
+        loucura não é um bug — é o <strong>recurso principal</strong>.
+      </p>
+      <p>
+        Cada membro carrega uma maldição única, uma estética inconfundível e o talento 
+        de transformar qualquer stream em um espetáculo do outro mundo.
+      </p>
+
+      <div class="lore-stats">
+        <div class="stat-card">
+          <div class="stat-number">8</div>
+          <div class="stat-label">Talents</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1.2M</div>
+          <div class="stat-label">Seguidores</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Streams</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROSTER ===== -->
+<section id="roster">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Nosso Elenco</span>
+    <h2 class="section-title">Os Amaldiçoados</h2>
+    <div class="section-line"><i class="fas fa-skull"></i></div>
+  </div>
+
+  <div class="roster-grid">
+    <!-- Card 1 -->
+    <div class="vtuber-card reveal" onclick="openModal('mora')">
+      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(139,0,0,0.3), rgba(74,14,120,0.4));">
+        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(139,0,0,0.2), transparent);"></div>
+        <span class="vtuber-emoji">🐰</span>
+        <span class="vtuber-badge badge-live">● Live</span>
+      </div>
+      <div class="vtuber-info">
+        <div class="vtuber-name">Mora Nightshade</div>
+        <div class="vtuber-alias">"A Rainha Sem Coração"</div>
+        <div class="vtuber-tags">
+          <span class="tag">RPG</span>
+          <span class="tag">Horror</span>
+          <span class="tag">ASMR</span>
+        </div>
+        <div class="vtuber-social">
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="vtuber-sub"><span class="sub-count">487K</span> assinantes</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('hex')">
+      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(74,14,120,0.4), rgba(30,0,60,0.5));">
+        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(74,14,120,0.3), transparent);"></div>
+        <span class="vtuber-emoji">🦇</span>
+        <span class="vtuber-badge badge-new">★ New</span>
+      </div>
+      <div class="vtuber-info">
+        <div class="vtuber-name">Hex Dollmaker</div>
+        <div class="vtuber-alias">"A Costureira dos Sonhos"</div>
+        <div class="vtuber-tags">
+          <span class="tag">Criativo</span>
+          <span class="tag">Minecraft</span>
+          <span class="tag">Lore</span>
+        </div>
+        <div class="vtuber-social">
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="vtuber-sub"><span class="sub-count">203K</span> assinantes</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="vtuber-card reveal reveal-delay-2" onclick="openModal('carver')">
+      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(100,0,80,0.4), rgba(50,0,90,0.5));">
+        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(100,0,80,0.3), transparent);"></div>
+        <span class="vtuber-emoji">🕷️</span>
+        <span class="vtuber-badge badge-live">● Live</span>
+      </div>
+      <div class="vtuber-info">
+        <div class="vtuber-name">Carver Grimwick</div>
+        <div class="vtuber-alias">"O Escultor de Pesadelos"</div>
+        <div class="vtuber-tags">
+          <span class="tag">FPS</span>
+          <span class="tag">Chaotic</span>
+          <span class="tag">Músico</span>
+        </div>
+        <div class="vtuber-social">
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="vtuber-sub"><span class="sub-count">321K</span> assinantes</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="vtuber-card reveal reveal-delay-3" onclick="openModal('sable')">
+      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(0,30,60,0.5), rgba(74,14,120,0.3));">
+        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(0,50,100,0.2), transparent);"></div>
+        <span class="vtuber-emoji">🌙</span>
+        <span class="vtuber-badge badge-new">★ New</span>
+      </div>
+      <div class="vtuber-info">
+        <div class="vtuber-name">Sable Lunaris</div>
+        <div class="vtuber-alias">"A Cantora da Lua Negra"</div>
+        <div class="vtuber-tags">
+          <span class="tag">Karaokê</span>
+          <span class="tag">VN</span>
+          <span class="tag">Cute</span>
+        </div>
+        <div class="vtuber-social">
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="vtuber-sub"><span class="sub-count">156K</span> assinantes</div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="vtuber-card reveal reveal-delay-1" onclick="openModal('thorn')">
+      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(20,60,0,0.3), rgba(50,20,80,0.4));">
+        <div class="vtuber-art-bg" style="background: radial-gradient(circle, rgba(20,80,0,0.2), transparent);"></div>
+        <span class="vtuber-emoji">🌹</span>
+        <span class="vtuber-badge badge-hiatus">◌ Hiatus</span>
+      </div>
+      <div class="vtuber-info">
+        <div class="vtuber-name">Thorn Everbloom</div>
+        <div class="vtuber-alias">"A Jardineira do Caos"</div>
+        <div class="vtuber-tags">
+          <span class="tag">Cozy</span>
+          <span class="tag">Nature</span>
+          <span class="tag">Art</span>
+        </div>
+        <div class="vtuber-social">
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="vtuber-sub"><span class="sub-count">89K</span> assinantes</div>
+      </div>
+    </div>
+
+    <!-- Card 6 - TEASER -->
+    <div class="vtuber-card reveal reveal-delay-2" style="cursor: default;">
+      <div class="vtuber-art" style="background: linear-gradient(135deg, rgba(13,0,24,0.9), rgba(26,0,48,0.8));">
+        <span style="font-size:5rem; opacity:0.15;">?</span>
+        <span class="vtuber-badge badge-new" style="top:50%;right:50%;transform:translate(50%,-50%);">Em Breve</span>
+      </div>
+      <div class="vtuber-info">
+        <div class="vtuber-name" style="color:rgba(245,240,232,0.2);">???</div>
+        <div class="vtuber-alias" style="color:rgba(212,175,55,0.2);">"Identidade Redacted"</div>
+        <div class="vtuber-tags">
+          <span class="tag" style="opacity:0.2;">???</span>
+        </div>
+        <div class="vtuber-sub" style="color:var(--gold);font-style:italic;">Debut em breve...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WONDERLAND PILLS ===== -->
+<div class="marquee-section" style="background: linear-gradient(90deg, rgba(74,14,120,0.8), rgba(139,0,0,0.8), rgba(74,14,120,0.8));">
+  <div class="marquee-track" style="animation-direction: reverse;">
+    <span class="marquee-item"><i class="fas fa-magic"></i> Somos todos loucos aqui</span>
+    <span class="marquee-item"><i class="fas fa-rabbit"></i> Siga o coelho</span>
+    <span class="marquee-item"><i class="fas fa-clock"></i> Estamos sempre atrasados</span>
+    <span class="marquee-item"><i class="fas fa-chess-queen"></i> Off with their heads</span>
+    <span class="marquee-item"><i class="fas fa-hat-wizard"></i> Chá das 5 no abismo</span>
+    <span class="marquee-item"><i class="fas fa-eye"></i> Curiouser and curiouser</span>
+    <span class="marquee-item"><i class="fas fa-magic"></i> Somos todos loucos aqui</span>
+    <span class="marquee-item"><i class="fas fa-rabbit"></i> Siga o coelho</span>
+    <span class="marquee-item"><i class="fas fa-clock"></i> Estamos sempre atrasados</span>
+    <span class="marquee-item"><i class="fas fa-chess-queen"></i> Off with their heads</span>
+    <span class="marquee-item"><i class="fas fa-hat-wizard"></i> Chá das 5 no abismo</span>
+    <span class="marquee-item"><i class="fas fa-eye"></i> Curiouser and curiouser</span>
+  </div>
+</div>
+
+<!-- ===== WONDERLAND ===== -->
+<section id="wonderland">
+  <div class="wonderland-content">
+    <div class="section-header reveal">
+      <span class="section-tag">✦ O Que Fazemos</span>
+      <h2 class="section-title">O Wonderland das TCBs</h2>
+      <div class="section-line"><i class="fas fa-heart"></i></div>
+    </div>
+
+    <div class="wonderland-cards">
+      <div class="wonder-card reveal reveal-delay-1">
+        <span class="wonder-icon">🎭</span>
+        <h3 class="wonder-title">Lore Profundo</h3>
+        <p class="wonder-desc">Cada membro tem sua própria história dentro do universo maldito das TCBs. Um Wonderland cheio de segredos esperando para ser descoberto.</p>
+      </div>
+      <div class="wonder-card reveal reveal-delay-2">
+        <span class="wonder-icon">🎸</span>
+        <h3 class="wonder-title">Conteúdo Original</h3>
+        <p class="wonder-desc">Músicas autorais, covers góticos e produções exclusivas que combinam horror estético com entretenimento de alto nível.</p>
+      </div>
+      <div class="wonder-card reveal reveal-delay-3">
+        <span class="wonder-icon">🌹</span>
+        <h3 class="wonder-title">Eventos Especiais</h3>
+        <p class="wonder-desc">Colabs temáticas, eventos de halloween, aniversários de debut e streamathons que sacudem as telas do Wonderland.</p>
+      </div>
+      <div class="wonder-card reveal reveal-delay-4">
+        <span class="wonder-icon">🎪</span>
+        <h3 class="wonder-title">Comunidade Maldita</h3>
+        <p class="wonder-desc">O Coelho Bura — nossa comunidade Discord onde os fãs mais dedicados mergulham ainda mais fundo na loucura das TCBs.</p>
+      </div>
+      <div class="wonder-card reveal reveal-delay-1">
+        <span class="wonder-icon">💀</span>
+        <h3 class="wonder-title">Merch Exclusiva</h3>
+        <p class="wonder-desc">Coleções limitadas de roupas, acessórios e itens de colecionador desenhados com a estética única de cada talent.</p>
+      </div>
+      <div class="wonder-card reveal reveal-delay-2">
+        <span class="wonder-icon">🃏</span>
+        <h3 class="wonder-title">Fan Interaction</h3>
+        <p class="wonder-desc">Votos de lore, cartas de fan, membership exclusivo e acesso a conteúdos secretos para os Cursed Bunnies mais fiéis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section id="schedule">
+  <div class="schedule-content">
+    <div class="section-header reveal">
+      <span class="section-tag">✦ Esta Semana</span>
+      <h2 class="section-title">Schedule do Caos</h2>
+      <div class="section-line"><i class="fas fa-clock"></i></div>
+    </div>
+
+    <div class="reveal">
+      <table class="schedule-table">
+        <tbody>
+          <tr class="schedule-row">
+            <td class="sch-day">Segunda</td>
+            <td class="sch-time">20:00</td>
+            <td>
+              <div class="sch-streamer">
+                <div class="sch-avatar">🐰</div>
+                <span class="sch-name">Mora Nightshade</span>
+              </div>
+            </td>
+            <td class="sch-content">Resident Evil 4 – "Cara, os aldeões são eu no Monday"</td>
+            <td class="sch-platform"><span class="platform-badge platform-yt"><i class="fab fa-youtube"></i> YouTube</span></td>
+          </tr>
+          <tr class="schedule-row">
+            <td class="sch-day">Terça</td>
+            <td class="sch-time">21:00</td>
+            <td>
+              <div class="sch-streamer">
+                <div class="sch-avatar">🦇</div>
+                <span class="sch-name">Hex Dollmaker</span>
+              </div>
+            </td>
+            <td class="sch-content">Minecraft Cursed Build – Construindo a mansão das bonecas</td>
+            <td class="sch-platform"><span class="platform-badge platform-tw"><i class="fab fa-twitch"></i> Twitch</span></td>
+          </tr>
+          <tr class="schedule-row">
+            <td class="sch-day">Quarta</td>
+            <td class="sch-time">19:00</td>
+            <td>
+              <div class="sch-streamer">
+                <div class="sch-avatar">🌙</div>
+                <span class="sch-name">Sable Lunaris</span>
+              </div>
+            </td>
+            <td class="sch-content">Karaokê Dark Pop – "Cantando músicas que minha mãe reprovaria"</td>
+            <td class="sch-platform"><span class="platform-badge platform-yt"><i class="fab fa-youtube"></i> YouTube</span></td>
+          </tr>
+          <tr class="schedule-row">
+            <td class="sch-day">Quinta</td>
+            <td class="sch-time">22:00</td>
+            <td>
+              <div class="sch-streamer">
+                <div class="sch-avatar">🕷️</div>
+                <span class="sch-name">Carver Grimwick</span>
+              </div>
+            </td>
+            <td class="sch-content">VALORANT Ranked – Caos total, vitória improvável</td>
+            <td class="sch-platform"><span class="platform-badge platform-kick"><i class="fas fa-gamepad"></i> Kick</span></td>
+          </tr>
+          <tr class="schedule-row">
+            <td class="sch-day">Sexta</td>
+            <td class="sch-time">20:00</td>
+            <td>
+              <div class="sch-streamer">
+                <div class="sch-avatar">🐰</div>
+                <span class="sch-name">Mora Nightshade</span>
+              </div>
+            </td>
+            <td class="sch-content">COLAB – Sable & Mora: Noite de Horror Assistido</td>
+            <td class="sch-platform"><span class="platform-badge platform-yt"><i class="fab fa-youtube"></i> YouTube</span></td>
+          </tr>
+          <tr class="schedule-row">
+            <td class="sch-day">Sábado</td>
+            <td class="sch-time">18:00</td>
+            <td>
+              <div class="sch-streamer">
+                <div class="sch-avatar">🦇</div>
+                <span class="sch-name">Hex Dollmaker</span>
+              </div>
+            </td>
+            <td class="sch-content">Art Stream – Redesenhando modelos dos seguidores</td>
+            <td class="sch-platform"><span class="platform-badge platform-tw"><i class="fab fa-twitch"></i> Twitch</span></td>
+          </tr>
+          <tr class="schedule-row">
+            <td class="sch-day">Domingo</td>
+            <td class="sch-time">15:00</td>
+            <td>
+              <div class="sch-streamer" style="gap:0.3rem;">
+                <div class="sch-avatar">🐰</div>
+                <div class="sch-avatar">🦇</div>
+                <div class="sch-avatar">🕷️</div>
+                <span class="sch-name">TCB All-Stars</span>
+              </div>
+            </td>
+            <td class="sch-content">Cursed Sunday – Evento semanal completo com toda a agência</td>
+            <td class="sch-platform"><span class="platform-badge platform-yt"><i class="fab fa-youtube"></i> YouTube</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUDITIONS ===== -->
+<section id="auditions">
+  <div class="auditions-content">
+    <div class="section-header reveal">
+      <span class="section-tag">✦ Oportunidade Única</span>
+      <h2 class="section-title">Audições Abertas</h2>
+      <div class="section-line"><i class="fas fa-feather-alt"></i></div>
+    </div>
+
+    <p class="audition-subtitle reveal">
+      "Sentiu a maldição te chamar? O Wonderland precisa de mais coelhos perdidos."<br/>
+      A próxima geração das Cursed Bunnies pode ser você.
+    </p>
+
+    <div class="requirements reveal">
+      <div class="req-item">
+        <i class="fas fa-check-circle"></i>
+        <div class="req-text"><strong>Modelo VTuber</strong> próprio ou capacidade de criar um dentro da estética TCB</div>
+      </div>
+      <div class="req-item">
+        <i class="fas fa-check-circle"></i>
+        <div class="req-text"><strong>Disponibilidade</strong> mínima de 3 streams por semana</div>
+      </div>
+      <div class="req-item">
+        <i class="fas fa-check-circle"></i>
+        <div class="req-text"><strong>Setup de streaming</strong> funcional (PC + Headset + conexão estável)</div>
+      </div>
+      <div class="req-item">
+        <i class="fas fa-check-circle"></i>
+        <div class="req-text"><strong>Afinidade</strong> com a estética gótica, dark fantasy ou Wonderland</div>
+      </div>
+      <div class="req-item">
+        <i class="fas fa-check-circle"></i>
+        <div class="req-text"><strong>18+ anos</strong> de idade obrigatório</div>
+      </div>
+      <div class="req-item">
+        <i class="fas fa-check-circle"></i>
+        <div class="req-text"><strong>Idiomas:</strong> Português nativo, inglês é um diferencial</div>
+      </div>
+    </div>
+
+    <div class="auditions-cta reveal">
+      <div>
+        <p class="countdown-label">Inscrições encerram em</p>
+        <div class="countdown">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-days">12</span>
+            <div class="countdown-unit-label">Dias</div>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">07</span>
+            <div class="countdown-unit-label">Horas</div>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-mins">43</span>
+            <div class="countdown-unit-label">Min</div>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-secs">22</span>
+            <div class="countdown-unit-label">Seg</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openAuditionModal()" style="font-size:0.9rem;padding:1rem 3rem;">
+        <i class="fas fa-scroll"></i> &nbsp;Enviar Candidatura
+      </button>
+      <p style="font-size:0.75rem;color:rgba(245,240,232,0.35);letter-spacing:0.1em;">
+        * Apenas candidaturas sérias serão consideradas. O Wonderland não tem espaço para coelhos tímidos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MERCH ===== -->
+<section id="merch">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-header reveal">
+      <span class="section-tag">✦ Loja Maldita</span>
+      <h2 class="section-title">TCB Merch</h2>
+      <div class="section-line"><i class="fas fa-gem"></i></div>
+      <p style="font-family:'Crimson Text',serif;font-style:italic;color:rgba(245,240,232,0.5);margin-top:1rem;font-size:1rem;">
+        Carregue um pedaço do Wonderland com você. Frete para todo Brasil.
+      </p>
+    </div>
+
+    <div class="merch-grid">
+      <div class="merch-card reveal" onclick="addToCart('Hoodie Mora Nightshade')">
+        <div class="merch-img">
+          🐰
+          <div class="merch-sold-out">Sold Out</div>
+        </div>
+        <div class="merch-details">
+          <div class="merch-name">Hoodie Mora Nightshade</div>
+          <div class="merch-type">Vestuário • Edição Limitada</div>
+          <div class="merch-price-row">
+            <span class="merch-price">R$ 189,90</span>
+            <button class="merch-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="merch-card reveal reveal-delay-1 sold-out">
+        <div class="merch-img">
+          🦇
+          <div class="merch-sold-out">Sold Out</div>
+        </div>
+        <div class="merch-details">
+          <div class="merch-name">Plushie Hex Dollmaker</div>
+          <div class="merch-type">Colecionável • Serie 1</div>
+          <div class="merch-price-row">
+            <span class="merch-price">R$ 249,00</span>
+            <button class="merch-btn" disabled>Esgotado</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="merch-card reveal reveal-delay-2" onclick="addToCart('Poster Set TCB')">
+        <div class="merch-img">
+          🃏
+          <div class="merch-sold-out">Sold Out</div>
+        </div>
+        <div class="merch-details">
+          <div class="merch-name">Poster Set TCB</div>
+          <div class="merch-type">Arte • Pack com 5</div>
+          <div class="merch-price-row">
+            <span class="merch-price">R$ 79,90</span>
+            <button class="merch-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="merch-card reveal reveal-delay-3" onclick="addToCart('Keychain Set Bunnies')">
+        <div class="merch-img">
+          🌙
+          <div class="merch-sold-out">Sold Out</div>
+        </div>
+        <div class="merch-details">
+          <div class="merch-name">Keychain Set Bunnies</div>
+          <div class="merch-type">Acessório • Pack com 6</div>
+          <div class="merch-price-row">
+            <span class="merch-price">R$ 59,90</span>
+            <button class="merch-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="merch-card reveal reveal-delay-1" onclick="addToCart('Camiseta Carver Grimwick')">
+        <div class="merch-img">
+          🕷️
+          <div class="merch-sold-out">Sold Out</div>
+        </div>
+        <div class="merch-details">
+          <div class="merch-name">Camiseta Carver Grimwick</div>
+          <div class="merch-type">Vestuário • Impressão Gótica</div>
+          <div class="merch-price-row">
+            <span class="merch-price">R$ 139,90</span>
+            <button class="merch-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="merch-card reveal reveal-delay-2" onclick="addToCart('TCB Official Tarot Deck')">
+        <div class="merch-img">
+          🌹
+          <div class="merch-sold-out">Sold Out</div>
+        </div>
+        <div class="merch-details">
+          <div class="merch-name">TCB Official Tarot Deck</div>
+          <div class="merch-type">Colecionável • 78 cartas</div>
+          <div class="merch-price-row">
+            <span class="merch-price">R$ 299,00</span>
+            <button class="merch-btn">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section id="newsletter">
+  <div class="newsletter-content reveal">
+    <h2 class="newsletter-title">📬 Assine o Correio do Abismo</h2>
+    <p class="newsletter-sub">
+      Receba novidades malditas, anúncios de debut e drops exclusivos diretamente no seu email — 
+      prometemos não enviar cartas da Rainha de Copas.
+    </p>
+    <form class="newsletter-form" onsubmit="submitNewsletter(event)">
+      <input type="email" class="newsletter-input" placeholder="seu@email.com" required />
+      <button type="submit" class="newsletter-submit">Assinar ✦</button>
+    </form>
+    <p class="newsletter-note">✦ Sem spam. Apenas magia negra e anúncios importantes. ✦</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">✦ The Cursed Bunnies</span>
+      <p>
+        A agência VTuber mais amaldiçoada do Wonderland. Onde a loucura é uma 
+        virtude e o caos é nossa especialidade. Fundada pelos perdidos do outro lado do espelho.
+      </p>
+      <div class="footer-socials">
+        <a href="#" class="footer-social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="footer-social-btn" title="Twitch"><i class="fab fa-twitch"></i></a>
+        <a href="#" class="footer-social-btn" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="footer-social-btn" title="Discord"><i class="fab fa-discord"></i></a>
+        <a href="#" class="footer-social-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" class="footer-social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Agência</h4>
+      <ul>
+        <li><a href="#lore">Sobre nós</a></li>
+        <li><a href="#roster">Nosso Elenco</a></li>
+        <li><a href="#auditions">Audições</a></li>
+        <li><a href="#merch">Merch Store</a></li>
+        <li><a href="#">Parcerias</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Comunidade</h4>
+      <ul>
+        <li><a href="#">Discord – O Coelho Bura</a></li>
+        <li><a href="#">Fan Art Gallery</a></li>
+        <li><a href="#">TCB Wiki</a></li>
+        <li><a href="#">Fanfic Archive</a></li>
+        <li><a href="#">Membership</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Suporte</h4>
+      <ul>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Business Contact</a></li>
+        <li><a href="#">Termos de Uso</a></li>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 The Cursed Bunnies Agency. Feito com <span>♥</span> e maldições.</p>
+    <p style="font-family:'UnifrakturMaguntia',cursive;font-size:1rem;opacity:0.3;">We're All Mad Here</p>
+  </div>
+</footer>
+
+<!-- ===== VTUBER MODAL ===== -->
+<div class="modal-overlay" id="vtuberModal" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModalDirect()"><i class="fas fa-times"></i></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== AUDITION MODAL ===== -->
+<div class="modal-overlay" id="auditionModal" onclick="closeAuditionModal(event)">
+  <div class="modal" style="max-width:500px;">
+    <button class="modal-close" onclick="document.getElementById('auditionModal').classList.remove('active')">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="modal-tag">✦ Candidatura</div>
+    <h2 class="modal-title">Entre no Wonderland</h2>
+    <p class="modal-desc" style="font-size:0.95rem;margin-bottom:1.5rem;">
+      Preencha o formulário abaixo. Nossa equipe entrará em contato em até 7 dias úteis com a decisão do Chapeleiro Louco... digo, do nosso comitê de seleção.
+    </p>
+    <form onsubmit="submitAudition(event)" style="display:flex;flex-direction:column;gap:1rem;">
+      <input type="text" placeholder="Nome / Nome de VTuber" required
+        style="padding:0.8rem 1rem;background:rgba(13,0,24,0.8);border:1px solid rgba(212,175,55,0.2);color:var(--cream);font-family:'Josefin Sans',sans-serif;font-size:0.85rem;outline:none;">
+      <input type="email" placeholder="Email de contato" required
+        style="padding:0.8rem 1rem;background:rgba(13,0,24,0.8);border:1px solid rgba(212,175,55,0.2);color:var(--cream);font-family:'Josefin Sans',sans-serif;font-size:0.85rem;outline:none;">
+      <input type="url" placeholder="Link do portfólio / canal (opcional)"
+        style="padding:0.8rem 1rem;background:rgba(13,0,24,0.8);border:1px solid rgba(212,175,55,0.2);color:var(--cream);font-family:'Josefin Sans',sans-serif;font-size:0.85rem;outline:none;">
+      <textarea placeholder="Fale sobre você, sua personagem e por que quer ser uma Cursed Bunny..." rows="4" required
+        style="padding:0.8rem 1rem;background:rgba(13,0,24,0.8);border:1px solid rgba(212,175,55,0.2);color:var(--cream);font-family:'Josefin Sans',sans-serif;font-size:0.85rem;outline:none;resize:vertical;"></textarea>
+      <button type="submit" class="btn-primary" style="margin-top:0.5rem;">
+        <i class="fas fa-paper-plane"></i> &nbsp;Enviar ao Wonderland
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+  <i class="fas fa-skull"></i>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+
+function animateCursor() {
+  curX += (mouseX - curX) * 0.12;
+  curY += (mouseY - curY) * 0.12;
+  cursor.style.left = curX + 'px';
+  cursor.style.top = curY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, button, .vtuber-card, .merch-card, .wonder-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+});
+
+// ===== NAV SCROLL =====
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== MOBILE NAV =====
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+let mobileOpen = false;
+
+menuToggle.addEventListener('click', () => {
+  mobileOpen = !mobileOpen;
+  mobileNav.classList.toggle('open', mobileOpen);
+  menuToggle.innerHTML = mobileOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+});
+
+function closeMobile() {
+  mobileOpen = false;
+  mobileNav.classList.remove('open');
+  menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+}
+
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = -Math.random() * 0.5 - 0.1;
+    this.opacity = Math.random() * 0.6 + 0.1;
+    this.color = Math.random() > 0.6 ? '#d4af37' : Math.random() > 0.5 ? '#9b1b6e' : '#8b0000';
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.y < -10) this.reset();
+    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.opacity;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ===== SCROLL REVEAL =====
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ===== VTUBER DATA =====
+const vtubers = {
+  mora: {
+    emoji: '🐰', name: 'Mora Nightshade', alias: '"A Rainha Sem Coração"',
+    tags: ['RPG', 'Horror', 'ASMR', 'Dark Fantasy', 'Survival Horror'],
+    desc: 'Mora surgiu das profundezas do Jardim das Rosas Negras, carregando consigo uma maldição que faz flores murcharem ao seu toque — e ela acha isso absolutamente hilário. Como líder de fato das TCBs, sua presença nos streams é magnética: uma mistura única de terror genuíno, humor autodepreciativo e ASMR que literalmente faz a audiência tremer de formas diferentes.',
+    subs: '487K', debut: 'Janeiro 2024', color: '#8b0000'
+  },
+  hex: {
+    emoji: '🦇', name: 'Hex Dollmaker', alias: '"A Costureira dos Sonhos"',
+    tags: ['Criativo', 'Minecraft', 'Lore', 'Art Streams', 'Cozy Horror'],
+    desc: 'Hex chegou ao Wonderland costurando pedaços de sonhos roubados em bonecas de pano. Sua habilidade de transformar qualquer jogo em uma narrativa elaborada de lore é lendária entre os fãs. Seus Minecraft streams são mais próximos de peças de teatro gótico do que de sessões de sobrevivência.',
+    subs: '203K', debut: 'Agosto 2024', color: '#4a0e78'
+  },
+  carver: {
+    emoji: '🕷️', name: 'Carver Grimwick', alias: '"O Escultor de Pesadelos"',
+    tags: ['FPS', 'Caótico', 'Músico', 'Competitive', 'Comedy'],
+    desc: 'Ninguém sabe ao certo como Carver chegou ao Wonderland — ele certamente não lembra. O que se sabe é que suas sessões de FPS são o caos mais entretido da internet, e que sua voz grave e seu humor absurdo conquistaram uma base de fãs devotamente caótica. Produtor musical nas horas vagas.',
+    subs: '321K', debut: 'Março 2024', color: '#640050'
+  },
+  sable: {
+    emoji: '🌙', name: 'Sable Lunaris', alias: '"A Cantora da Lua Negra"',
+    tags: ['Karaokê', 'Visual Novel', 'Cute', 'Cottagecore Dark', 'Story'],
+    desc: 'Sable desceu ao Wonderland seguindo uma melodia que só ela pode ouvir. A mais recente adição às TCBs rapidamente se tornou o coração emocional da agência: suas streams de visual novel fazem a audiência chorar, e seus karaokês fazem a mesma audiência bater palmas. Uma dualidade encantadora.',
+    subs: '156K', debut: 'Outubro 2024', color: '#001e3c'
+  },
+  thorn: {
+    emoji: '🌹', name: 'Thorn Everbloom', alias: '"A Jardineira do Caos"',
+    tags: ['Cozy', 'Nature', 'Art', 'ASMR Botânico', 'Tranquilo'],
+    desc: 'Thorn cultiva rosas negras e ervas que não deveriam existir em seu jardim além do espelho. Atualmente em hiatus para curar uma "maldição sazonal" (ela diz que está bem, prometeu voltar na primavera do Wonderland). Suas streams cozy são um oásis de calma dentro do caos usual das TCBs.',
+    subs: '89K', debut: 'Maio 2024', color: '#143c00'
+  }
+};
+
+// ===== MODAL =====
+function openModal(id) {
+  const v = vtubers[id];
+  if (!v) return;
+  document.getElementById('modalBody').innerHTML = \`
+    <div class="modal-tag">✦ The Cursed Bunnies</div>
+    <div style="font-size:3.5rem;margin:0.5rem 0;filter:drop-shadow(0 0 20px rgba(155,27,110,0.6));">\${v.emoji}</div>
+    <h2 class="modal-title">\${v.name}</h2>
+    <p class="modal-subtitle">\${v.alias}</p>
+    <p class="modal-desc">\${v.desc}</p>
+    <div class="modal-tags">\${v.tags.map(t => \`<span class="tag">\${t}</span>\`).join('')}</div>
+    <div style="display:flex;gap:0.8rem;margin-bottom:1.5rem;">
+      <a href="#" class="social-btn" style="width:auto;padding:0.4rem 1rem;gap:0.4rem;"><i class="fab fa-youtube"></i> YouTube</a>
+      <a href="#" class="social-btn" style="width:auto;padding:0.4rem 1rem;gap:0.4rem;"><i class="fab fa-twitch"></i> Twitch</a>
+      <a href="#" class="social-btn" style="width:auto;padding:0.4rem 1rem;gap:0.4rem;"><i class="fab fa-twitter"></i> Twitter</a>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-subs">\${v.subs} Inscritos</div>
+      <div class="modal-debut">Debut: \${v.debut}</div>
+    </div>
+  \`;
+  document.getElementById('vtuberModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('vtuberModal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('vtuberModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// ===== AUDITION MODAL =====
+function openAuditionModal() {
+  document.getElementById('auditionModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeAuditionModal(e) {
+  if (e.target === document.getElementById('auditionModal')) {
+    document.getElementById('auditionModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ===== NEWSLETTER =====
+function submitNewsletter(e) {
+  e.preventDefault();
+  e.target.reset();
+  showToast('Bem-vindo ao Correio do Abismo! 🐰');
+}
+
+// ===== AUDITION SUBMIT =====
+function submitAudition(e) {
+  e.preventDefault();
+  document.getElementById('auditionModal').classList.remove('active');
+  document.body.style.overflow = '';
+  setTimeout(() => showToast('Candidatura enviada ao Wonderland! ✦'), 400);
+}
+
+// ===== MERCH =====
+function addToCart(item) {
+  showToast(\`\${item} adicionado ao carrinho! 🛒\`);
+}
+
+// ===== COUNTDOWN =====
+const deadline = new Date();
+deadline.setDate(deadline.getDate() + 12);
+deadline.setHours(deadline.getHours() + 7);
+deadline.setMinutes(deadline.getMinutes() + 43);
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = deadline - now;
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-mins').textContent = '00';
+    document.getElementById('cd-secs').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== GLITCH EFFECT ON HOVER =====
+const heroTitle = document.querySelector('.hero-title');
+if (heroTitle) {
+  let glitchInterval;
+  heroTitle.addEventListener('mouseenter', () => {
+    glitchInterval = setInterval(() => {
+      heroTitle.style.transform = \`translateX(\${(Math.random()-0.5)*4}px)\`;
+      setTimeout(() => heroTitle.style.transform = '', 50);
+    }, 100);
+  });
+  heroTitle.addEventListener('mouseleave', () => {
+    clearInterval(glitchInterval);
+    heroTitle.style.transform = '';
+  });
+}
+
+// ===== ACTIVE NAV LINK =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 100) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === '#' + current 
+      ? 'var(--gold)' : '';
+  });
+});
+</script>
+
+</body>
+</html>`)
+})
+
+export default app
