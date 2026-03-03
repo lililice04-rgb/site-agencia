@@ -3392,7 +3392,7 @@ window.addEventListener('scroll', () => {
 })
 
 // =============================================
-// PÁGINA /TALENTS — Tarot Cards Premium v2
+// PÁGINA /TALENTS — Tarot Cards Reais v3
 // =============================================
 app.get('/talents', (c) => {
   return c.html(`<!DOCTYPE html>
@@ -3402,554 +3402,1116 @@ app.get('/talents', (c) => {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Talents — The Cursed Bunnies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
   <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{--gold:#d4af37;--gold-light:#f0d060;--blood:#8b0000;--midnight:#0a0010;--cream:#f5e6c8;--silver:#c0c0c0}
-    body{background:var(--midnight);background-image:radial-gradient(ellipse at 20% 50%,rgba(139,0,0,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(74,14,120,.1) 0%,transparent 60%);min-height:100vh;color:var(--cream);font-family:'Crimson Text',serif}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-    .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,0,16,.97);border-bottom:1px solid rgba(212,175,55,.25);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between}
-    .nav-logo{font-family:'Cinzel Decorative',serif;font-size:1rem;color:var(--gold);letter-spacing:.15em;text-decoration:none}
-    .nav-links{display:flex;gap:2rem;list-style:none}
-    .nav-links a{color:rgba(245,230,200,.7);text-decoration:none;font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;transition:color .3s}
-    .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f0d060;
+      --gold-dark: #8b6914;
+      --midnight: #0a0010;
+      --cream: #f5eed8;
+      --card-w: 280px;
+      --card-h: 420px;
+    }
 
-    .page-hero{padding:9rem 2rem 3rem;text-align:center;position:relative}
-    .hero-ornament{font-size:1.2rem;color:var(--gold);opacity:.6;letter-spacing:.5em;margin-bottom:1rem;display:block}
-    .hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--gold);letter-spacing:.1em;text-shadow:0 0 40px rgba(212,175,55,.3),0 2px 4px rgba(0,0,0,.8);margin-bottom:.5rem}
-    .hero-sub{font-family:'Cinzel',serif;font-size:.8rem;color:rgba(212,175,55,.6);letter-spacing:.3em;text-transform:uppercase;margin-bottom:2rem}
-    .hero-divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin:0 auto 3rem;max-width:400px}
-    .hero-divider::before,.hero-divider::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.5))}
-    .hero-divider::after{background:linear-gradient(to left,transparent,rgba(212,175,55,.5))}
-    .hero-divider span{color:var(--gold);font-size:1.2rem}
+    body {
+      background: #060008;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(80,0,100,0.3) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      color: var(--cream);
+      font-family: 'Crimson Text', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-    .filter-bar{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;padding:0 2rem 3rem}
-    .filter-btn{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:.5rem 1.4rem;border:1px solid rgba(212,175,55,.3);border-radius:0;background:transparent;color:rgba(212,175,55,.6);cursor:pointer;transition:all .3s;clip-path:polygon(8px 0%,calc(100% - 8px) 0%,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0% calc(100% - 8px),0% 8px)}
-    .filter-btn:hover,.filter-btn.active{background:rgba(212,175,55,.12);color:var(--gold);border-color:var(--gold);box-shadow:0 0 15px rgba(212,175,55,.2)}
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 64px;
+      background: rgba(6, 0, 8, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .nav-logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; }
+    .nav-logo img { height: 40px; filter: drop-shadow(0 0 8px rgba(212,175,55,.4)); }
+    .nav-logo span { font-family: 'Cinzel Decorative', serif; font-size: .9rem; color: var(--gold); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: rgba(245,238,216,.7); text-decoration: none; font-family: 'Cinzel', serif; font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; transition: color .3s; }
+    .nav-links a:hover { color: var(--gold); }
 
-    /* GRID */
-    .tarot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2.5rem 2rem;padding:1rem 3rem 6rem;max-width:1400px;margin:0 auto;justify-items:center}
+    /* ===== HERO ===== */
+    .hero {
+      padding: 140px 2rem 60px;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+    }
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: .75rem; letter-spacing: 6px;
+      color: var(--gold); opacity: .8;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: var(--cream);
+      line-height: 1.2;
+      text-shadow: 0 0 60px rgba(212,175,55,.3);
+      margin-bottom: 1.25rem;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-desc {
+      font-size: 1.15rem; color: rgba(245,238,216,.65);
+      max-width: 560px; margin: 0 auto 2.5rem;
+      line-height: 1.7; font-style: italic;
+    }
+    .hero-divider {
+      display: flex; align-items: center; gap: 1rem;
+      justify-content: center; margin-bottom: 2rem;
+    }
+    .hero-divider::before, .hero-divider::after {
+      content: ''; flex: 1; max-width: 200px;
+      height: 1px; background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+    }
+    .hero-divider-icon { color: var(--gold); font-size: 1.2rem; }
 
-    /* CARD WRAPPER */
-    .tarot-wrap{perspective:1200px;width:200px;height:340px;cursor:pointer;transition:transform .3s ease}
-    .tarot-wrap:hover{transform:translateY(-8px) scale(1.03)}
-    .tarot-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1)}
-    .tarot-wrap.flipped .tarot-inner{transform:rotateY(180deg)}
-    .tarot-front,.tarot-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden}
-    .tarot-back{transform:rotateY(180deg)}
+    /* ===== FILTERS ===== */
+    .filters-section {
+      padding: 0 2rem 3rem;
+      max-width: 1400px; margin: 0 auto;
+    }
+    .filters-bar {
+      display: flex; flex-wrap: wrap; gap: .75rem;
+      justify-content: center; margin-bottom: 1.5rem;
+    }
+    .filter-btn {
+      font-family: 'Cinzel', serif;
+      font-size: .7rem; letter-spacing: 2px;
+      padding: .5rem 1.25rem;
+      border: 1px solid rgba(212,175,55,.3);
+      background: rgba(212,175,55,.05);
+      color: rgba(245,238,216,.6);
+      cursor: pointer; border-radius: 2px;
+      text-transform: uppercase;
+      transition: all .25s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--gold);
+      background: rgba(212,175,55,.15);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(212,175,55,.15);
+    }
+    .filter-btn.active { color: var(--gold-light); }
+    .filter-count {
+      font-size: .6rem; opacity: .6;
+      background: rgba(212,175,55,.2);
+      padding: .1rem .4rem; border-radius: 10px;
+      margin-left: .4rem;
+    }
 
-    /* CARD FACE BASE */
-    .card-face{width:100%;height:100%;position:relative;border-radius:8px;overflow:hidden}
-    .card-face::before{content:'';position:absolute;inset:5px;border:1px solid rgba(212,175,55,.4);border-radius:5px;z-index:10;pointer-events:none}
-    .card-face::after{content:'';position:absolute;inset:0;border:3px solid rgba(212,175,55,.4);border-radius:8px;z-index:10;pointer-events:none}
+    /* ===== CARD GRID ===== */
+    .cards-grid {
+      max-width: 1500px; margin: 0 auto;
+      padding: 0 2rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(5, var(--card-w));
+      gap: 2.5rem;
+      justify-content: center;
+    }
 
-    /* Elementos internos */
-    .card-numeral{position:absolute;top:12px;left:0;right:0;text-align:center;z-index:20;font-family:'Cinzel',serif;font-size:.65rem;font-weight:600;letter-spacing:.3em;color:var(--gold);text-shadow:0 1px 3px rgba(0,0,0,.8)}
-    .card-art{position:absolute;inset:32px 6px 82px;z-index:5;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .card-art-emoji{font-size:5rem;filter:drop-shadow(0 4px 20px rgba(0,0,0,.6));line-height:1}
-    .card-divider-line{position:absolute;bottom:76px;left:12px;right:12px;z-index:20;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.5) 30%,rgba(212,175,55,.5) 70%,transparent)}
-    .card-title-band{position:absolute;bottom:0;left:0;right:0;z-index:20;padding:1rem .5rem .7rem}
-    .card-name{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-align:center;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 4px rgba(0,0,0,.9);line-height:1.2;display:block}
-    .card-alias{font-family:'Crimson Text',serif;font-size:.6rem;font-style:italic;color:rgba(245,230,200,.75);text-align:center;display:block;margin-top:2px}
+    @media (max-width: 1500px) {
+      .cards-grid { grid-template-columns: repeat(4, var(--card-w)); }
+    }
+    @media (max-width: 1200px) {
+      .cards-grid { grid-template-columns: repeat(3, var(--card-w)); }
+    }
+    @media (max-width: 900px) {
+      :root { --card-w: 220px; --card-h: 330px; }
+      .cards-grid { grid-template-columns: repeat(2, var(--card-w)); gap: 1.5rem; }
+    }
+    @media (max-width: 540px) {
+      :root { --card-w: 160px; --card-h: 240px; }
+      .cards-grid { gap: 1rem; }
+    }
 
-    /* Cantos decorativos */
-    .card-corner{position:absolute;z-index:30;width:22px;height:22px;pointer-events:none}
-    .card-corner svg{width:100%;height:100%}
-    .card-corner.tl{top:7px;left:7px}
-    .card-corner.tr{top:7px;right:7px;transform:scaleX(-1)}
-    .card-corner.bl{bottom:7px;left:7px;transform:scaleY(-1)}
-    .card-corner.br{bottom:7px;right:7px;transform:scale(-1)}
+    /* ===== TAROT CARD ===== */
+    .tarot-scene {
+      width: var(--card-w); height: var(--card-h);
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform .3s;
+    }
+    .tarot-scene:hover { transform: translateY(-6px) scale(1.02); }
 
-    /* Badge */
-    .card-badge{position:absolute;top:8px;right:8px;z-index:25;font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px}
-    .badge-live{background:rgba(220,50,50,.85);color:#fff;border:1px solid rgba(255,100,100,.5)}
-    .badge-new{background:rgba(212,175,55,.8);color:#000}
-    .badge-hiatus{background:rgba(80,80,80,.8);color:var(--silver)}
+    .tarot-card {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .85s cubic-bezier(.4, .2, .2, 1);
+      border-radius: 12px;
+    }
+    .tarot-card.flipped { transform: rotateY(180deg); }
 
-    /* --- ESTILOS ÚNICOS POR PERSONAGEM --- */
-    /* MORA */
-    .card-mora .card-face{background:linear-gradient(170deg,#1a0005 0%,#3d0010 35%,#1a0005 70%,#0d0008 100%);box-shadow:0 0 0 1px rgba(180,0,0,.4),0 20px 60px rgba(139,0,0,.5)}
-    .card-mora .card-face::after{border-color:rgba(180,0,0,.7)}
-    .card-mora .card-face::before{border-color:rgba(212,150,150,.4)}
-    .card-mora .card-numeral,.card-mora .card-name{color:#e87878}
-    .card-mora .card-art-emoji{filter:drop-shadow(0 0 20px rgba(220,0,0,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
-    .card-mora .card-title-band{background:linear-gradient(to top,rgba(10,0,5,.95) 0%,rgba(10,0,5,.85) 60%,transparent 100%)}
-    /* HEX */
-    .card-hex .card-face{background:linear-gradient(170deg,#0d0020 0%,#25004a 35%,#0d0020 70%,#06000f 100%);box-shadow:0 0 0 1px rgba(100,0,180,.4),0 20px 60px rgba(74,14,120,.5)}
-    .card-hex .card-face::after{border-color:rgba(120,0,200,.7)}
-    .card-hex .card-face::before{border-color:rgba(180,100,255,.35)}
-    .card-hex .card-numeral,.card-hex .card-name{color:#bf7fff}
-    .card-hex .card-art-emoji{filter:drop-shadow(0 0 20px rgba(120,0,200,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
-    .card-hex .card-title-band{background:linear-gradient(to top,rgba(6,0,15,.97) 0%,rgba(6,0,15,.85) 60%,transparent 100%)}
-    /* CARVER */
-    .card-carver .card-face{background:linear-gradient(170deg,#060012 0%,#1a0035 35%,#060012 70%,#030009 100%);box-shadow:0 0 0 1px rgba(80,0,80,.5),0 20px 60px rgba(100,0,80,.5)}
-    .card-carver .card-face::after{border-color:rgba(150,0,120,.7)}
-    .card-carver .card-face::before{border-color:rgba(200,80,180,.35)}
-    .card-carver .card-numeral,.card-carver .card-name{color:#e06ad0}
-    .card-carver .card-art-emoji{filter:drop-shadow(0 0 20px rgba(150,0,120,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
-    .card-carver .card-title-band{background:linear-gradient(to top,rgba(3,0,9,.97) 0%,rgba(3,0,9,.85) 60%,transparent 100%)}
-    /* SABLE */
-    .card-sable .card-face{background:linear-gradient(170deg,#000815 0%,#001535 35%,#000815 70%,#000410 100%);box-shadow:0 0 0 1px rgba(0,50,150,.4),0 20px 60px rgba(0,30,100,.5)}
-    .card-sable .card-face::after{border-color:rgba(30,80,200,.6)}
-    .card-sable .card-face::before{border-color:rgba(100,160,255,.35)}
-    .card-sable .card-numeral,.card-sable .card-name{color:#80b0ff}
-    .card-sable .card-art-emoji{filter:drop-shadow(0 0 20px rgba(30,80,200,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
-    .card-sable .card-title-band{background:linear-gradient(to top,rgba(0,4,16,.97) 0%,rgba(0,4,16,.85) 60%,transparent 100%)}
-    /* THORN */
-    .card-thorn .card-face{background:linear-gradient(170deg,#010a00 0%,#0a2000 35%,#010a00 70%,#000500 100%);box-shadow:0 0 0 1px rgba(20,80,0,.5),0 20px 60px rgba(20,60,0,.5)}
-    .card-thorn .card-face::after{border-color:rgba(40,120,0,.6)}
-    .card-thorn .card-face::before{border-color:rgba(80,180,0,.3)}
-    .card-thorn .card-numeral,.card-thorn .card-name{color:#70c040}
-    .card-thorn .card-art-emoji{filter:drop-shadow(0 0 20px rgba(40,120,0,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
-    .card-thorn .card-title-band{background:linear-gradient(to top,rgba(0,5,0,.97) 0%,rgba(0,5,0,.85) 60%,transparent 100%)}
-    /* VEX */
-    .card-vex .card-face{background:linear-gradient(170deg,#08000f 0%,#180030 35%,#08000f 70%,#040007 100%);box-shadow:0 0 0 1px rgba(80,0,130,.4),0 20px 60px rgba(50,0,80,.5)}
-    .card-vex .card-face::after{border-color:rgba(100,0,170,.6)}
-    .card-vex .card-face::before{border-color:rgba(160,80,255,.3)}
-    .card-vex .card-numeral,.card-vex .card-name{color:#c090ff}
-    .card-vex .card-art-emoji{filter:drop-shadow(0 0 20px rgba(100,0,170,.6)) drop-shadow(0 4px 10px rgba(0,0,0,.8))}
-    .card-vex .card-title-band{background:linear-gradient(to top,rgba(4,0,7,.97) 0%,rgba(4,0,7,.85) 60%,transparent 100%)}
-    /* DUO */
-    .card-duo .card-face{background:linear-gradient(90deg,#0d0020 50%,#3d0010 50%);box-shadow:0 0 0 1px rgba(140,60,180,.5),0 20px 60px rgba(100,0,100,.5)}
-    .card-duo .card-face::after{border-color:rgba(180,80,180,.6)}
-    .card-duo .card-face::before{border-color:rgba(212,175,55,.5)}
-    .card-duo .card-numeral,.card-duo .card-name{color:var(--gold)}
-    .card-duo .card-title-band{background:linear-gradient(to top,rgba(5,0,10,.97) 0%,rgba(5,0,10,.85) 60%,transparent 100%)}
+    .tarot-face, .tarot-back {
+      position: absolute; inset: 0;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
 
-    /* VERSO */
-    .card-back-face{width:100%;height:100%;border-radius:8px;overflow:hidden;position:relative}
-    .back-outer-border{position:absolute;inset:0;border:3px solid rgba(212,175,55,.45);border-radius:8px;z-index:10;pointer-events:none}
-    .back-inner-border{position:absolute;inset:7px;border:1px solid rgba(212,175,55,.3);border-radius:4px;z-index:10;pointer-events:none}
-    .back-content{position:absolute;inset:14px;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.4rem;padding:.5rem;overflow:hidden}
-    .back-talent-emoji{width:90px;height:90px;border-radius:50%;border:2px solid rgba(212,175,55,.5);display:flex;align-items:center;justify-content:center;font-size:3rem;flex-shrink:0}
-    .back-name{font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-align:center;color:var(--gold)}
-    .back-alias{font-family:'Crimson Text',serif;font-style:italic;font-size:.65rem;color:rgba(245,230,200,.7);text-align:center;line-height:1.3;padding:0 .3rem}
-    .back-divider{width:60%;height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.5),transparent);flex-shrink:0}
-    .back-desc{font-family:'Crimson Text',serif;font-size:.6rem;line-height:1.5;color:rgba(245,230,200,.65);text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-    .back-tags{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:.2rem}
-    .back-tag{font-family:'Cinzel',serif;font-size:.42rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 5px;border:1px solid rgba(212,175,55,.3);color:rgba(212,175,55,.7)}
-    .back-socials{display:flex;gap:.6rem;margin-top:.3rem}
-    .back-social-btn{font-size:.8rem;color:rgba(212,175,55,.6);text-decoration:none;transition:color .2s}
-    .back-social-btn:hover{color:var(--gold)}
-    .back-subs{font-family:'Cinzel',serif;font-size:.55rem;color:rgba(212,175,55,.5);letter-spacing:.1em;margin-top:auto}
+    /* ===== FRONT FACE ===== */
+    .tarot-face {
+      /* Outer black border */
+      border: 3px solid #111;
+      background: #0a0008;
+    }
 
-    /* Foil holográfico */
-    .card-foil{position:absolute;inset:0;z-index:15;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12) 0%,rgba(212,175,55,.06) 25%,rgba(139,0,139,.05) 50%,transparent 70%)}
-    .tarot-wrap:hover .card-foil{opacity:1}
+    /* Ornate gold border SVG frame overlay */
+    .tarot-frame {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    }
 
-    /* Reveal */
-    .reveal{opacity:0;transform:translateY(30px) rotateX(8deg);transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1;transform:translateY(0) rotateX(0)}
+    /* Artwork fills the card */
+    .tarot-art {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
 
-    /* DUO específico */
-    .duo-back-content{position:absolute;inset:14px 14px 50px;z-index:5;display:flex;align-items:center;justify-content:center}
-    .duo-side{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:.5rem}
-    .duo-divider-v{width:1px;height:70%;align-self:center;background:linear-gradient(to bottom,transparent,var(--gold),transparent);flex-shrink:0}
-    .duo-side-emoji{font-size:2.2rem;display:block}
-    .duo-side-name{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.1em;color:var(--gold);text-align:center}
-    .duo-front-art{position:absolute;inset:32px 6px 82px;z-index:5;display:flex;align-items:center;justify-content:center;gap:.5rem}
-    .duo-front-art span{font-size:2.8rem}
+    /* Gradient overlay at bottom for text readability */
+    .tarot-gradient {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.7) 60%, transparent 100%);
+      z-index: 2;
+    }
 
-    /* MODAL */
-    .modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .4s}
-    .modal-overlay.active{opacity:1;pointer-events:all}
-    .modal-box{background:linear-gradient(145deg,#0d0020,#0a000a 60%,#150020);border:1px solid rgba(212,175,55,.3);border-radius:8px;width:100%;max-width:700px;max-height:92vh;overflow-y:auto;position:relative;box-shadow:0 0 80px rgba(212,175,55,.1),0 40px 80px rgba(0,0,0,.8);transform:scale(.9) translateY(20px);transition:transform .4s}
-    .modal-overlay.active .modal-box{transform:scale(1) translateY(0)}
-    .modal-box::-webkit-scrollbar{width:4px}
-    .modal-box::-webkit-scrollbar-thumb{background:rgba(212,175,55,.3);border-radius:2px}
-    .modal-close{position:absolute;top:1rem;right:1rem;z-index:10;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.1em;color:rgba(212,175,55,.6);background:transparent;border:1px solid rgba(212,175,55,.3);padding:.4rem .8rem;cursor:pointer;transition:all .2s}
-    .modal-close:hover{color:var(--gold);border-color:var(--gold)}
-    .modal-hero{height:200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0}
-    .modal-hero-emoji{font-size:5rem;position:relative;z-index:2}
-    .modal-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center top;filter:blur(3px) brightness(.4)}
-    .modal-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(10,0,20,.95) 100%);z-index:1}
-    .modal-body{padding:1.5rem 2rem 2rem}
-    .modal-numeral{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:rgba(212,175,55,.5);text-transform:uppercase;margin-bottom:.3rem}
-    .modal-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--gold);text-shadow:0 0 20px rgba(212,175,55,.3);line-height:1.1;margin-bottom:.3rem}
-    .modal-alias{font-family:'Crimson Text',serif;font-style:italic;font-size:1rem;color:rgba(245,230,200,.7);margin-bottom:1rem}
-    .modal-divider{height:1px;background:linear-gradient(to right,transparent,rgba(212,175,55,.4),transparent);margin-bottom:1rem}
-    .modal-desc{font-family:'Crimson Text',serif;font-size:.95rem;line-height:1.75;color:rgba(245,230,200,.85);margin-bottom:1.2rem}
-    .modal-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
-    .modal-stat-val{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);font-weight:700;display:block}
-    .modal-stat-label{font-family:'Crimson Text',serif;font-size:.7rem;color:rgba(245,230,200,.5);text-transform:uppercase;letter-spacing:.1em}
-    .modal-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
-    .modal-tag{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid rgba(212,175,55,.3);color:rgba(212,175,55,.7);transition:all .2s}
-    .modal-tag:hover{background:rgba(212,175,55,.1);color:var(--gold)}
-    .modal-socials{display:flex;gap:.75rem;flex-wrap:wrap}
-    .modal-social{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.5rem 1.2rem;border:1px solid rgba(212,175,55,.35);color:rgba(212,175,55,.7);text-decoration:none;display:flex;align-items:center;gap:.5rem;transition:all .25s;clip-path:polygon(6px 0%,calc(100% - 6px) 0%,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0% calc(100% - 6px),0% 6px)}
-    .modal-social:hover{background:rgba(212,175,55,.12);color:var(--gold);border-color:var(--gold)}
+    /* Numeral at top */
+    .tarot-numeral {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      z-index: 4;
+      font-family: 'Cinzel', serif;
+      font-size: .7rem; letter-spacing: 4px;
+      color: var(--gold);
+      text-shadow: 0 0 8px rgba(212,175,55,.6);
+      background: rgba(0,0,0,.5);
+      padding: .2rem .6rem;
+    }
 
-    @media(max-width:900px){.tarot-grid{grid-template-columns:repeat(3,200px);gap:2rem 1.5rem;padding:1rem 1.5rem 5rem}}
-    @media(max-width:650px){.tarot-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem 1rem;padding:1rem 1rem 5rem}.tarot-wrap{width:100%;max-width:200px;height:340px}}
-    @media(max-width:420px){.tarot-wrap{max-width:175px;height:300px}.card-art-emoji{font-size:3.8rem}}
+    /* Name at bottom */
+    .tarot-name-wrap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      z-index: 4; text-align: center;
+      padding: 0 .5rem 10px;
+    }
+    .tarot-char-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(.55rem, 1.8vw, .75rem);
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px rgba(212,175,55,.6);
+      line-height: 1.3;
+    }
+    .tarot-alias {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(.5rem, 1.4vw, .65rem);
+      color: rgba(245,238,216,.6);
+      font-style: italic;
+      letter-spacing: 1px;
+    }
+    .tarot-status {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: .5rem; letter-spacing: 2px;
+      padding: .15rem .5rem; margin-top: 4px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+    .status-live { background: #7f0000; color: #ff6060; border: 1px solid #ff4040; }
+    .status-new { background: #5a4000; color: var(--gold); border: 1px solid var(--gold-dark); }
+    .status-hiato { background: #2a2a2a; color: #888; border: 1px solid #555; }
+
+    /* Foil/shine hover */
+    .tarot-face::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+      background: radial-gradient(circle 120px at var(--mx,50%) var(--my,50%),
+        rgba(255,255,255,.08) 0%,
+        rgba(212,175,55,.05) 40%,
+        transparent 70%
+      );
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity .3s;
+      border-radius: 12px;
+    }
+    .tarot-scene:hover .tarot-face::after { opacity: 1; }
+
+    /* ===== BACK FACE ===== */
+    .tarot-back {
+      transform: rotateY(180deg);
+      background: #0d0015;
+      border: 3px solid var(--gold-dark);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 1.2rem .8rem 1rem;
+      gap: .6rem;
+    }
+
+    .back-top-ornament {
+      width: 100%; text-align: center;
+      color: var(--gold-dark);
+      font-size: .6rem; letter-spacing: 3px;
+      font-family: 'Cinzel', serif;
+      border-bottom: 1px solid rgba(212,175,55,.2);
+      padding-bottom: .5rem;
+    }
+
+    .back-photo {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-dark);
+      background-size: cover; background-position: center top;
+      background-color: #1a0028;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(212,175,55,.2), inset 0 0 20px rgba(0,0,0,.5);
+    }
+
+    .back-name {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(.55rem, 1.5vw, .7rem);
+      color: var(--gold-light);
+      text-align: center; letter-spacing: 1px;
+      line-height: 1.3;
+    }
+    .back-alias {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(.5rem, 1.3vw, .62rem);
+      color: rgba(245,238,216,.5);
+      font-style: italic; text-align: center;
+    }
+
+    .back-divider {
+      width: 80%; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,175,55,.4), transparent);
+      flex-shrink: 0;
+    }
+
+    .back-bio {
+      font-family: 'Crimson Text', serif;
+      font-size: clamp(.52rem, 1.4vw, .65rem);
+      color: rgba(245,238,216,.75);
+      text-align: center;
+      line-height: 1.5;
+      font-style: italic;
+      flex: 1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+    }
+
+    .back-tags {
+      display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center;
+    }
+    .back-tag {
+      font-family: 'Cinzel', serif;
+      font-size: .45rem; letter-spacing: 1.5px;
+      padding: .15rem .4rem;
+      border: 1px solid rgba(212,175,55,.25);
+      color: rgba(212,175,55,.7);
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .back-socials {
+      display: flex; gap: .8rem; justify-content: center;
+      align-items: center;
+    }
+    .back-social-link {
+      display: flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid rgba(212,175,55,.3);
+      color: rgba(245,238,216,.6);
+      text-decoration: none; font-size: .75rem;
+      transition: all .25s;
+      background: rgba(0,0,0,.3);
+    }
+    .back-social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,.1); box-shadow: 0 0 10px rgba(212,175,55,.3); }
+    .back-social-link.yt:hover { border-color: #ff0000; color: #ff0000; background: rgba(255,0,0,.1); box-shadow: 0 0 10px rgba(255,0,0,.3); }
+    .back-social-link.tw:hover { border-color: #9146ff; color: #9146ff; background: rgba(145,70,255,.1); box-shadow: 0 0 10px rgba(145,70,255,.3); }
+    .back-social-link.tt:hover { border-color: #fe2c55; color: #fe2c55; background: rgba(254,44,85,.1); box-shadow: 0 0 10px rgba(254,44,85,.3); }
+    .back-social-link.xw:hover { border-color: #1da1f2; color: #1da1f2; background: rgba(29,161,242,.1); }
+
+    .back-debut {
+      font-family: 'Cinzel', serif;
+      font-size: .5rem; letter-spacing: 2px;
+      color: rgba(212,175,55,.5);
+      text-align: center;
+    }
+
+    .back-bottom-ornament {
+      width: 100%; text-align: center;
+      color: var(--gold-dark);
+      font-size: .6rem; letter-spacing: 3px;
+      font-family: 'Cinzel', serif;
+      border-top: 1px solid rgba(212,175,55,.2);
+      padding-top: .5rem;
+    }
+
+    /* ===== SVG CARD FRAME ===== */
+    .frame-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 3;
+    }
+
+    /* ===== HIDDEN when filtered ===== */
+    .tarot-scene.hidden {
+      display: none;
+    }
+
+    /* ===== STAFF SPECIAL SECTION ===== */
+    .staff-section {
+      max-width: 1500px; margin: 0 auto 5rem;
+      padding: 0 2rem;
+    }
+    .section-header {
+      text-align: center; margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(212,175,55,.3);
+      margin-bottom: .75rem;
+    }
+    .section-header p {
+      font-family: 'Crimson Text', serif;
+      font-size: 1rem; font-style: italic;
+      color: rgba(245,238,216,.5);
+    }
+    .section-divider {
+      display: flex; align-items: center; gap: 1rem;
+      justify-content: center; margin: 1.5rem 0 2rem;
+    }
+    .section-divider::before, .section-divider::after {
+      content: ''; flex: 1; max-width: 300px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,175,55,.4), transparent);
+    }
+    .section-divider span { color: var(--gold); font-size: .9rem; letter-spacing: 4px; }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, var(--card-w));
+      gap: 2.5rem; justify-content: center;
+    }
+    @media (max-width: 700px) {
+      .staff-grid { grid-template-columns: repeat(1, var(--card-w)); }
+    }
+
+    /* Special card accent for staff */
+    .tarot-scene.staff-card .tarot-face {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(212,175,55,.15), 0 0 40px rgba(212,175,55,.08);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center; padding: 3rem 2rem;
+      border-top: 1px solid rgba(212,175,55,.1);
+    }
+    footer p {
+      font-family: 'Cinzel', serif; font-size: .65rem;
+      letter-spacing: 3px; color: rgba(245,238,216,.25);
+      text-transform: uppercase;
+    }
+
+    /* ===== REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0; transform: translateY(30px) scale(.97);
+      transition: opacity .6s, transform .6s;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #060008; }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
   </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav class="nav">
-  <a href="/" class="nav-logo">✦ TCB</a>
-  <ul class="nav-links">
-    <li><a href="/">Início</a></li>
-    <li><a href="/#about">Sobre</a></li>
-    <li><a href="/talents" class="active">Talents</a></li>
-    <li><a href="/#auditions">Audições</a></li>
-  </ul>
+  <a href="/" class="nav-logo">
+    <img src="/static/tcb-logo.png" alt="TCB" onerror="this.style.display='none'">
+    <span>The Cursed Bunnies</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Início</a>
+    <a href="/talents">Talentos</a>
+    <a href="/#about">Sobre</a>
+    <a href="/#contact">Contato</a>
+  </div>
 </nav>
 
-<section class="page-hero">
-  <span class="hero-ornament">✦ ✦ ✦</span>
-  <h1 class="hero-title">The Cursed Bunnies</h1>
-  <p class="hero-sub">Arcana dos Talentos · Geração I</p>
-  <div class="hero-divider"><span>⚜</span></div>
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-subtitle">✦ &nbsp; The Cursed Bunnies &nbsp; ✦</p>
+  <h1 class="hero-title">Nossos <span>Talentos</span></h1>
+  <p class="hero-desc">Cada carta revela uma alma amaldiçoada. Clique para desvelar os segredos que residem no verso.</p>
+  <div class="hero-divider">
+    <span class="hero-divider-icon">✦</span>
+  </div>
 </section>
 
-<div class="filter-bar">
-  <button class="filter-btn active" onclick="filterCards('all',this)">Todos</button>
-  <button class="filter-btn" onclick="filterCards('live',this)">● Live</button>
-  <button class="filter-btn" onclick="filterCards('new',this)">✦ Novos</button>
-  <button class="filter-btn" onclick="filterCards('hiatus',this)">◌ Hiato</button>
-  <button class="filter-btn" onclick="filterCards('duo',this)">⚭ Duo</button>
-</div>
-
-<div class="tarot-grid" id="tarotGrid">
-
-  <!-- MORA NIGHTSHADE — I -->
-  <div class="tarot-wrap reveal card-mora" id="card-mora" data-filter="live">
-    <div class="tarot-inner">
-      <div class="tarot-front">
-        <div class="card-face card-mora">
-          <div class="card-numeral">✦ I ✦</div>
-          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
-          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
-          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
-          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(232,120,120,0.7)" stroke-width="1.2" stroke-linecap="round"/><path d="M4 4 L8 4 Q9 4 9 5 L9 8" stroke="rgba(232,120,120,0.4)" stroke-width="0.8" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(232,120,120,0.8)"/></svg></div>
-          <span class="card-badge badge-live">● LIVE</span>
-          <div class="card-art"><span class="card-art-emoji">🐰</span></div>
-          <div class="card-divider-line"></div>
-          <div class="card-title-band card-mora"><span class="card-name">Mora Nightshade</span><span class="card-alias">A Rainha Sem Coração</span></div>
-          <div class="card-foil"></div>
-        </div>
-      </div>
-      <div class="tarot-back">
-        <div class="card-back-face" style="background:linear-gradient(170deg,#1a0005 0%,#3d0010 35%,#1a0005 70%,#0d0008 100%)">
-          <div class="back-outer-border" style="border-color:rgba(180,0,0,.6)"></div>
-          <div class="back-inner-border" style="border-color:rgba(220,100,100,.3)"></div>
-          <div class="back-content">
-            <div class="back-talent-emoji" style="background:rgba(139,0,0,.3);border-color:rgba(180,0,0,.5)">🐰</div>
-            <div class="back-name">Mora Nightshade</div>
-            <div class="back-alias">A Rainha Sem Coração</div>
-            <div class="back-divider"></div>
-            <div class="back-desc">Emerge do Jardim da Rosa Negra com uma maldição de flores murchas. Mescla terror genuíno, humor autodepreciativo e ASMR sussurrado.</div>
-            <div class="back-tags"><span class="back-tag">RPG</span><span class="back-tag">Horror</span><span class="back-tag">ASMR</span><span class="back-tag">Dark Fantasy</span></div>
-            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitter"></i></a></div>
-            <div class="back-subs">487K · Jan 2024</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HEX DOLLMAKER — II -->
-  <div class="tarot-wrap reveal card-hex" id="card-hex" data-filter="new">
-    <div class="tarot-inner">
-      <div class="tarot-front">
-        <div class="card-face card-hex">
-          <div class="card-numeral">✦ II ✦</div>
-          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
-          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
-          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
-          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(191,127,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(191,127,255,0.8)"/></svg></div>
-          <span class="card-badge badge-new">✦ NEW</span>
-          <div class="card-art"><span class="card-art-emoji">🦇</span></div>
-          <div class="card-divider-line"></div>
-          <div class="card-title-band card-hex"><span class="card-name">Hex Dollmaker</span><span class="card-alias">A Costureira dos Sonhos</span></div>
-          <div class="card-foil"></div>
-        </div>
-      </div>
-      <div class="tarot-back">
-        <div class="card-back-face" style="background:linear-gradient(170deg,#0d0020 0%,#25004a 35%,#0d0020 70%,#06000f 100%)">
-          <div class="back-outer-border" style="border-color:rgba(120,0,200,.6)"></div>
-          <div class="back-inner-border" style="border-color:rgba(180,100,255,.3)"></div>
-          <div class="back-content">
-            <div class="back-talent-emoji" style="background:rgba(74,14,120,.3);border-color:rgba(120,0,200,.5)">🦇</div>
-            <div class="back-name" style="color:#bf7fff">Hex Dollmaker</div>
-            <div class="back-alias">A Costureira dos Sonhos</div>
-            <div class="back-divider"></div>
-            <div class="back-desc">Costura fragmentos de sonhos roubados em bonecas de pano, transformando streams de Minecraft em teatro gótico.</div>
-            <div class="back-tags"><span class="back-tag">Creative</span><span class="back-tag">Minecraft</span><span class="back-tag">Lore</span><span class="back-tag">Cozy Horror</span></div>
-            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a></div>
-            <div class="back-subs">203K · Ago 2024</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CARVER GRIMWICK — III -->
-  <div class="tarot-wrap reveal card-carver" id="card-carver" data-filter="live">
-    <div class="tarot-inner">
-      <div class="tarot-front">
-        <div class="card-face card-carver">
-          <div class="card-numeral">✦ III ✦</div>
-          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
-          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
-          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
-          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(224,106,208,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(224,106,208,0.8)"/></svg></div>
-          <span class="card-badge badge-live">● LIVE</span>
-          <div class="card-art"><span class="card-art-emoji">🕷️</span></div>
-          <div class="card-divider-line"></div>
-          <div class="card-title-band card-carver"><span class="card-name">Carver Grimwick</span><span class="card-alias">O Escultor de Pesadelos</span></div>
-          <div class="card-foil"></div>
-        </div>
-      </div>
-      <div class="tarot-back">
-        <div class="card-back-face" style="background:linear-gradient(170deg,#060012 0%,#1a0035 35%,#060012 70%,#030009 100%)">
-          <div class="back-outer-border" style="border-color:rgba(150,0,120,.6)"></div>
-          <div class="back-inner-border" style="border-color:rgba(200,80,180,.3)"></div>
-          <div class="back-content">
-            <div class="back-talent-emoji" style="background:rgba(100,0,80,.3);border-color:rgba(150,0,120,.5)">🕷️</div>
-            <div class="back-name" style="color:#e06ad0">Carver Grimwick</div>
-            <div class="back-alias">O Escultor de Pesadelos</div>
-            <div class="back-divider"></div>
-            <div class="back-desc">Sessões caóticas de FPS com humor absurdo profundo e trabalho paralelo como produtor musical.</div>
-            <div class="back-tags"><span class="back-tag">FPS</span><span class="back-tag">Chaotic</span><span class="back-tag">Musician</span><span class="back-tag">Comedy</span></div>
-            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a></div>
-            <div class="back-subs">321K · Mar 2024</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SABLE LUNARIS — IV -->
-  <div class="tarot-wrap reveal card-sable" id="card-sable" data-filter="new">
-    <div class="tarot-inner">
-      <div class="tarot-front">
-        <div class="card-face card-sable">
-          <div class="card-numeral">✦ IV ✦</div>
-          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
-          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
-          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
-          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(128,176,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(128,176,255,0.8)"/></svg></div>
-          <span class="card-badge badge-new">✦ NEW</span>
-          <div class="card-art"><span class="card-art-emoji">🌙</span></div>
-          <div class="card-divider-line"></div>
-          <div class="card-title-band card-sable"><span class="card-name">Sable Lunaris</span><span class="card-alias">A Cantora da Lua Negra</span></div>
-          <div class="card-foil"></div>
-        </div>
-      </div>
-      <div class="tarot-back">
-        <div class="card-back-face" style="background:linear-gradient(170deg,#000815 0%,#001535 35%,#000815 70%,#000410 100%)">
-          <div class="back-outer-border" style="border-color:rgba(30,80,200,.6)"></div>
-          <div class="back-inner-border" style="border-color:rgba(100,160,255,.3)"></div>
-          <div class="back-content">
-            <div class="back-talent-emoji" style="background:rgba(0,30,80,.4);border-color:rgba(30,80,200,.5)">🌙</div>
-            <div class="back-name" style="color:#80b0ff">Sable Lunaris</div>
-            <div class="back-alias">A Cantora da Lua Negra</div>
-            <div class="back-divider"></div>
-            <div class="back-desc">Streams de visual novel comoventes que fazem o público chorar e aplaudir. Voz que ecoa entre os mundos.</div>
-            <div class="back-tags"><span class="back-tag">Karaoke</span><span class="back-tag">Visual Novel</span><span class="back-tag">Cute</span><span class="back-tag">Story</span></div>
-            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitter"></i></a></div>
-            <div class="back-subs">156K · Out 2024</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- THORN EVERBLOOM — V -->
-  <div class="tarot-wrap reveal card-thorn" id="card-thorn" data-filter="hiatus">
-    <div class="tarot-inner">
-      <div class="tarot-front">
-        <div class="card-face card-thorn">
-          <div class="card-numeral">✦ V ✦</div>
-          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
-          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
-          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
-          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(112,192,64,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(112,192,64,0.8)"/></svg></div>
-          <span class="card-badge badge-hiatus">◌ HIATO</span>
-          <div class="card-art"><span class="card-art-emoji">🌹</span></div>
-          <div class="card-divider-line"></div>
-          <div class="card-title-band card-thorn"><span class="card-name">Thorn Everbloom</span><span class="card-alias">A Jardineira do Caos</span></div>
-          <div class="card-foil"></div>
-        </div>
-      </div>
-      <div class="tarot-back">
-        <div class="card-back-face" style="background:linear-gradient(170deg,#010a00 0%,#0a2000 35%,#010a00 70%,#000500 100%)">
-          <div class="back-outer-border" style="border-color:rgba(40,120,0,.6)"></div>
-          <div class="back-inner-border" style="border-color:rgba(80,180,0,.3)"></div>
-          <div class="back-content">
-            <div class="back-talent-emoji" style="background:rgba(10,30,0,.4);border-color:rgba(40,120,0,.5)">🌹</div>
-            <div class="back-name" style="color:#70c040">Thorn Everbloom</div>
-            <div class="back-alias">A Jardineira do Caos</div>
-            <div class="back-divider"></div>
-            <div class="back-desc">Cultiva rosas negras e ervas impossíveis. Atualmente em hiato por uma "maldição sazonal" misteriosa.</div>
-            <div class="back-tags"><span class="back-tag">Cozy</span><span class="back-tag">Nature</span><span class="back-tag">Art</span><span class="back-tag">ASMR</span></div>
-            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitter"></i></a></div>
-            <div class="back-subs">89K · Mai 2024</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VEX MIRRORBORN — VI -->
-  <div class="tarot-wrap reveal card-vex" id="card-vex" data-filter="new">
-    <div class="tarot-inner">
-      <div class="tarot-front">
-        <div class="card-face card-vex">
-          <div class="card-numeral">✦ VI ✦</div>
-          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
-          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
-          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
-          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(192,144,255,0.7)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(192,144,255,0.8)"/></svg></div>
-          <span class="card-badge badge-new">✦ NEW</span>
-          <div class="card-art"><span class="card-art-emoji">🎭</span></div>
-          <div class="card-divider-line"></div>
-          <div class="card-title-band card-vex"><span class="card-name">Vex Mirrorborn</span><span class="card-alias">O Ator do Lado Sombrio</span></div>
-          <div class="card-foil"></div>
-        </div>
-      </div>
-      <div class="tarot-back">
-        <div class="card-back-face" style="background:linear-gradient(170deg,#08000f 0%,#180030 35%,#08000f 70%,#040007 100%)">
-          <div class="back-outer-border" style="border-color:rgba(100,0,170,.6)"></div>
-          <div class="back-inner-border" style="border-color:rgba(160,80,255,.3)"></div>
-          <div class="back-content">
-            <div class="back-talent-emoji" style="background:rgba(30,0,50,.4);border-color:rgba(100,0,170,.5)">🎭</div>
-            <div class="back-name" style="color:#c090ff">Vex Mirrorborn</div>
-            <div class="back-alias">O Ator do Lado Sombrio</div>
-            <div class="back-divider"></div>
-            <div class="back-desc">Um reflexo distorcido que mistura horror psicológico com humor negro. Cada stream é uma peça de teatro sombria.</div>
-            <div class="back-tags"><span class="back-tag">Roleplay</span><span class="back-tag">Debate</span><span class="back-tag">Psychology</span><span class="back-tag">Dark Comedy</span></div>
-            <div class="back-socials"><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-youtube"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-twitch"></i></a><a href="#" class="back-social-btn" onclick="return false"><i class="fab fa-tiktok"></i></a></div>
-            <div class="back-subs">71K · Nov 2024</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- JURAKOTO & JUJU — VII -->
-  <div class="tarot-wrap reveal card-duo" id="card-jurajuju" data-filter="duo">
-    <div class="tarot-inner">
-      <div class="tarot-front">
-        <div class="card-face card-duo">
-          <div class="card-numeral">✦ VII ✦</div>
-          <div class="card-corner tl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
-          <div class="card-corner tr"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
-          <div class="card-corner bl"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
-          <div class="card-corner br"><svg viewBox="0 0 24 24" fill="none"><path d="M2 2 L10 2 Q12 2 12 4 L12 6 M2 2 L2 10 Q2 12 4 12 L6 12" stroke="rgba(212,175,55,0.8)" stroke-width="1.2" stroke-linecap="round"/><circle cx="4" cy="4" r="1" fill="rgba(212,175,55,0.9)"/></svg></div>
-          <span class="card-badge" style="background:rgba(212,175,55,.8);color:#000;font-size:.45rem">⚭ DUO</span>
-          <div class="duo-front-art"><span>🧬</span><div style="width:1px;height:60px;background:linear-gradient(to bottom,transparent,rgba(212,175,55,.6),transparent)"></div><span>🧬</span></div>
-          <div class="card-divider-line"></div>
-          <div class="card-title-band card-duo"><span class="card-name">Jurakoto &amp; Juju</span><span class="card-alias">Os Experimentos do Além-Espelho</span></div>
-          <div class="card-foil"></div>
-        </div>
-      </div>
-      <div class="tarot-back">
-        <div class="card-back-face" style="background:linear-gradient(90deg,#0d0020 50%,#3d0010 50%)">
-          <div class="back-outer-border" style="border-color:rgba(180,80,180,.6)"></div>
-          <div class="back-inner-border" style="border-color:rgba(212,175,55,.4)"></div>
-          <div class="duo-back-content">
-            <div class="duo-side"><span class="duo-side-emoji">🧬</span><span class="duo-side-name" style="color:#bf7fff">Jurakoto</span><div style="font-size:.5rem;color:rgba(245,230,200,.5);font-style:italic;text-align:center;font-family:'Crimson Text',serif">Freq. Alpha</div></div>
-            <div class="duo-divider-v"></div>
-            <div class="duo-side"><span class="duo-side-emoji">🧬</span><span class="duo-side-name" style="color:#e87878">Juju</span><div style="font-size:.5rem;color:rgba(245,230,200,.5);font-style:italic;text-align:center;font-family:'Crimson Text',serif">Freq. Beta</div></div>
-          </div>
-          <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:10;padding:0 10px">
-            <div style="font-family:'Cinzel',serif;font-size:.55rem;color:var(--gold);letter-spacing:.1em">IRMÃS DO ALÉM-ESPELHO</div>
-            <div style="font-family:'Crimson Text',serif;font-style:italic;font-size:.55rem;color:rgba(245,230,200,.5);margin-top:2px">Duo · Dark Sci-Fi · Gen 1</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- MODAL -->
-<div class="modal-overlay" id="vtuberModal" onclick="handleModalClick(event)">
-  <div class="modal-box" id="modalBox">
-    <button class="modal-close" onclick="closeModalDirect()">✕ FECHAR</button>
-    <div class="modal-hero">
-      <div class="modal-hero-bg" id="modalHeroBg"></div>
-      <div class="modal-hero-emoji" id="modalHeroEmoji"></div>
-    </div>
-    <div class="modal-body">
-      <div class="modal-numeral" id="modalNumeral"></div>
-      <h2 class="modal-name" id="modalName"></h2>
-      <div class="modal-alias" id="modalAlias"></div>
-      <div class="modal-divider"></div>
-      <p class="modal-desc" id="modalDesc"></p>
-      <div class="modal-stats" id="modalStats"></div>
-      <div class="modal-tags" id="modalTags"></div>
-      <div class="modal-socials" id="modalSocials"></div>
-    </div>
+<!-- FILTERS -->
+<div class="filters-section">
+  <div class="filters-bar">
+    <button class="filter-btn active" data-filter="all">Todos <span class="filter-count">7</span></button>
+    <button class="filter-btn" data-filter="live">Live <span class="filter-count">3</span></button>
+    <button class="filter-btn" data-filter="new">Novos <span class="filter-count">2</span></button>
+    <button class="filter-btn" data-filter="horror">Horror</button>
+    <button class="filter-btn" data-filter="music">Música</button>
+    <button class="filter-btn" data-filter="science">Ciência</button>
+    <button class="filter-btn" data-filter="nature">Natureza</button>
+    <button class="filter-btn" data-filter="theater">Teatro</button>
   </div>
 </div>
+
+<!-- TALENT CARDS GRID -->
+<div class="cards-grid" id="talent-grid">
+
+  <!-- I — MORA NIGHTSHADE -->
+  <div class="tarot-scene reveal" id="scene-mora" data-tags="live horror" onclick="flipCard(this)">
+    <div class="tarot-card">
+      <div class="tarot-face">
+        <div class="tarot-art" style="background-image:url('/static/talents/mora-nightshade.png')"></div>
+        <div class="tarot-gradient"></div>
+        <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <!-- Outer frame -->
+          <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="10" y="10" width="260" height="400" rx="8" fill="none" stroke="#d4af37" stroke-width=".5" stroke-opacity=".4"/>
+          <!-- Top ornaments -->
+          <path d="M30 4 L30 22 M40 4 L40 18 M250 4 L250 22 M240 4 L240 18" stroke="#d4af37" stroke-width=".8" stroke-opacity=".5"/>
+          <circle cx="30" cy="24" r="3" fill="#d4af37" fill-opacity=".4"/>
+          <circle cx="250" cy="24" r="3" fill="#d4af37" fill-opacity=".4"/>
+          <!-- Corner ornaments TL -->
+          <path d="M4 40 Q4 4 40 4" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 50 Q4 4 50 4" fill="none" stroke="#d4af37" stroke-width=".6" stroke-opacity=".3"/>
+          <path d="M18 18 L28 18 L18 28 Z" fill="#d4af37" fill-opacity=".3"/>
+          <!-- Corner ornaments TR -->
+          <path d="M276 40 Q276 4 240 4" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 50 Q276 4 230 4" fill="none" stroke="#d4af37" stroke-width=".6" stroke-opacity=".3"/>
+          <path d="M262 18 L252 18 L262 28 Z" fill="#d4af37" fill-opacity=".3"/>
+          <!-- Corner ornaments BL -->
+          <path d="M4 380 Q4 416 40 416" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 370 Q4 416 50 416" fill="none" stroke="#d4af37" stroke-width=".6" stroke-opacity=".3"/>
+          <path d="M18 402 L28 402 L18 392 Z" fill="#d4af37" fill-opacity=".3"/>
+          <!-- Corner ornaments BR -->
+          <path d="M276 380 Q276 416 240 416" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 370 Q276 416 230 416" fill="none" stroke="#d4af37" stroke-width=".6" stroke-opacity=".3"/>
+          <path d="M262 402 L252 402 L262 392 Z" fill="#d4af37" fill-opacity=".3"/>
+          <!-- Side flourishes left -->
+          <path d="M4 140 L12 140 M4 150 L8 150 M4 160 L10 160 M4 210 L10 210 M4 220 L8 220 M4 230 L12 230" stroke="#d4af37" stroke-width=".6" stroke-opacity=".3"/>
+          <!-- Side flourishes right -->
+          <path d="M276 140 L268 140 M276 150 L272 150 M276 160 L270 160 M276 210 L270 210 M276 220 L272 220 M276 230 L268 230" stroke="#d4af37" stroke-width=".6" stroke-opacity=".3"/>
+          <!-- Center diamond ornament top -->
+          <path d="M135 4 L140 12 L145 4" fill="#d4af37" fill-opacity=".5"/>
+          <!-- Center diamond ornament bottom -->
+          <path d="M135 416 L140 408 L145 416" fill="#d4af37" fill-opacity=".5"/>
+        </svg>
+        <div class="tarot-numeral">✦ I ✦</div>
+        <div class="tarot-name-wrap">
+          <div class="tarot-char-name">Mora Nightshade</div>
+          <div class="tarot-alias">The Withered Rose</div>
+          <span class="tarot-status status-live">● Live</span>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="back-top-ornament">✦ — I — ✦</div>
+        <div class="back-photo" style="background-image:url('/static/talents/mora-nightshade.png')"></div>
+        <div class="back-name">Mora Nightshade</div>
+        <div class="back-alias">The Withered Rose</div>
+        <div class="back-divider"></div>
+        <div class="back-bio">Criatura das sombras que floresce entre rosas mortas e segredos sussurrados. Sua voz carrega o peso de histórias que ninguém deveria conhecer.</div>
+        <div class="back-tags">
+          <span class="back-tag">Horror</span>
+          <span class="back-tag">Gothic</span>
+          <span class="back-tag">Dark Story</span>
+        </div>
+        <div class="back-socials">
+          <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="back-social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="back-social-link tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="back-debut">Debut: 2024</div>
+        <div class="back-bottom-ornament">✦ — TCB — ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- II — HEX DOLLMAKER -->
+  <div class="tarot-scene reveal" id="scene-hex" data-tags="new horror" onclick="flipCard(this)">
+    <div class="tarot-card">
+      <div class="tarot-face">
+        <div class="tarot-art" style="background-image:url('/static/talents/hex-dollmaker.png')"></div>
+        <div class="tarot-gradient"></div>
+        <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="10" y="10" width="260" height="400" rx="8" fill="none" stroke="#bf7fff" stroke-width=".5" stroke-opacity=".4"/>
+          <path d="M4 40 Q4 4 40 4" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 50 Q4 4 50 4" fill="none" stroke="#bf7fff" stroke-width=".6" stroke-opacity=".3"/>
+          <path d="M18 18 L28 18 L18 28 Z" fill="#bf7fff" fill-opacity=".3"/>
+          <path d="M276 40 Q276 4 240 4" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 50 Q276 4 230 4" fill="none" stroke="#bf7fff" stroke-width=".6" stroke-opacity=".3"/>
+          <path d="M262 18 L252 18 L262 28 Z" fill="#bf7fff" fill-opacity=".3"/>
+          <path d="M4 380 Q4 416 40 416" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 380 Q276 416 240 416" fill="none" stroke="#bf7fff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M18 402 L28 402 L18 392 Z" fill="#bf7fff" fill-opacity=".3"/>
+          <path d="M262 402 L252 402 L262 392 Z" fill="#bf7fff" fill-opacity=".3"/>
+          <path d="M135 4 L140 12 L145 4" fill="#bf7fff" fill-opacity=".5"/>
+          <path d="M135 416 L140 408 L145 416" fill="#bf7fff" fill-opacity=".5"/>
+          <!-- Spider web corner motif -->
+          <path d="M14 14 L30 14 M14 14 L14 30 M14 14 L28 28" stroke="#bf7fff" stroke-width=".5" stroke-opacity=".3"/>
+          <path d="M266 14 L250 14 M266 14 L266 30 M266 14 L252 28" stroke="#bf7fff" stroke-width=".5" stroke-opacity=".3"/>
+        </svg>
+        <div class="tarot-numeral">✦ II ✦</div>
+        <div class="tarot-name-wrap">
+          <div class="tarot-char-name">Hex Dollmaker</div>
+          <div class="tarot-alias">The Dream Thief</div>
+          <span class="tarot-status status-new">★ New</span>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="back-top-ornament">✦ — II — ✦</div>
+        <div class="back-photo" style="background-image:url('/static/talents/hex-dollmaker.png')"></div>
+        <div class="back-name">Hex Dollmaker</div>
+        <div class="back-alias">The Dream Thief</div>
+        <div class="back-divider"></div>
+        <div class="back-bio">Artesã de bonecas que rouba sonhos para preenchê-las. Cada peça guarda um fragmento da alma de quem passou por suas mãos.</div>
+        <div class="back-tags">
+          <span class="back-tag">Gothic Lolita</span>
+          <span class="back-tag">Horror</span>
+          <span class="back-tag">Crafts</span>
+        </div>
+        <div class="back-socials">
+          <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="back-social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="back-social-link tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="back-debut">Debut: 2025</div>
+        <div class="back-bottom-ornament">✦ — TCB — ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- III — CARVER GRIMWICK -->
+  <div class="tarot-scene reveal" id="scene-carver" data-tags="live horror" onclick="flipCard(this)">
+    <div class="tarot-card">
+      <div class="tarot-face">
+        <div class="tarot-art" style="background-image:url('/static/talents/carver-grimwick.png')"></div>
+        <div class="tarot-gradient"></div>
+        <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="10" y="10" width="260" height="400" rx="8" fill="none" stroke="#e06ad0" stroke-width=".5" stroke-opacity=".4"/>
+          <path d="M4 40 Q4 4 40 4" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 40 Q276 4 240 4" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 380 Q4 416 40 416" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 380 Q276 416 240 416" fill="none" stroke="#e06ad0" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M18 18 L28 18 L18 28 Z" fill="#e06ad0" fill-opacity=".3"/>
+          <path d="M262 18 L252 18 L262 28 Z" fill="#e06ad0" fill-opacity=".3"/>
+          <path d="M18 402 L28 402 L18 392 Z" fill="#e06ad0" fill-opacity=".3"/>
+          <path d="M262 402 L252 402 L262 392 Z" fill="#e06ad0" fill-opacity=".3"/>
+          <path d="M135 4 L140 12 L145 4" fill="#e06ad0" fill-opacity=".5"/>
+          <path d="M135 416 L140 408 L145 416" fill="#e06ad0" fill-opacity=".5"/>
+          <!-- Diagonal chaos lines -->
+          <path d="M14 30 L26 14 M266 30 L254 14" stroke="#e06ad0" stroke-width=".5" stroke-opacity=".25"/>
+          <path d="M14 390 L26 406 M266 390 L254 406" stroke="#e06ad0" stroke-width=".5" stroke-opacity=".25"/>
+        </svg>
+        <div class="tarot-numeral">✦ III ✦</div>
+        <div class="tarot-name-wrap">
+          <div class="tarot-char-name">Carver Grimwick</div>
+          <div class="tarot-alias">The Chaos Spider</div>
+          <span class="tarot-status status-live">● Live</span>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="back-top-ornament">✦ — III — ✦</div>
+        <div class="back-photo" style="background-image:url('/static/talents/carver-grimwick.png')"></div>
+        <div class="back-name">Carver Grimwick</div>
+        <div class="back-alias">The Chaos Spider</div>
+        <div class="back-divider"></div>
+        <div class="back-bio">Tecelão do caos que tece teias invisíveis com suas palavras. O que parece desordem é sempre parte de um plano mais obscuro.</div>
+        <div class="back-tags">
+          <span class="back-tag">Horror</span>
+          <span class="back-tag">Chaos</span>
+          <span class="back-tag">Gaming</span>
+        </div>
+        <div class="back-socials">
+          <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="back-social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="back-social-link tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="back-debut">Debut: 2024</div>
+        <div class="back-bottom-ornament">✦ — TCB — ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IV — SABLE LUNARIS -->
+  <div class="tarot-scene reveal" id="scene-sable" data-tags="music" onclick="flipCard(this)">
+    <div class="tarot-card">
+      <div class="tarot-face">
+        <div class="tarot-art" style="background-image:url('/static/talents/sable-lunaris.png')"></div>
+        <div class="tarot-gradient"></div>
+        <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="10" y="10" width="260" height="400" rx="8" fill="none" stroke="#80b0ff" stroke-width=".5" stroke-opacity=".4"/>
+          <path d="M4 40 Q4 4 40 4" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 40 Q276 4 240 4" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 380 Q4 416 40 416" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 380 Q276 416 240 416" fill="none" stroke="#80b0ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M18 18 L28 18 L18 28 Z" fill="#80b0ff" fill-opacity=".3"/>
+          <path d="M262 18 L252 18 L262 28 Z" fill="#80b0ff" fill-opacity=".3"/>
+          <path d="M18 402 L28 402 L18 392 Z" fill="#80b0ff" fill-opacity=".3"/>
+          <path d="M262 402 L252 402 L262 392 Z" fill="#80b0ff" fill-opacity=".3"/>
+          <path d="M135 4 L140 12 L145 4" fill="#80b0ff" fill-opacity=".5"/>
+          <path d="M135 416 L140 408 L145 416" fill="#80b0ff" fill-opacity=".5"/>
+          <!-- Moon crescent motif -->
+          <path d="M14 14 Q22 22 14 30" fill="none" stroke="#80b0ff" stroke-width=".8" stroke-opacity=".3"/>
+          <path d="M266 14 Q258 22 266 30" fill="none" stroke="#80b0ff" stroke-width=".8" stroke-opacity=".3"/>
+          <!-- Stars -->
+          <circle cx="140" cy="8" r="1.5" fill="#80b0ff" fill-opacity=".4"/>
+          <circle cx="20" cy="210" r="1" fill="#80b0ff" fill-opacity=".3"/>
+          <circle cx="260" cy="210" r="1" fill="#80b0ff" fill-opacity=".3"/>
+        </svg>
+        <div class="tarot-numeral">✦ IV ✦</div>
+        <div class="tarot-name-wrap">
+          <div class="tarot-char-name">Sable Lunaris</div>
+          <div class="tarot-alias">The Moon Singer</div>
+          <span class="tarot-status status-hiato">◌ Hiato</span>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="back-top-ornament">✦ — IV — ✦</div>
+        <div class="back-photo" style="background-image:url('/static/talents/sable-lunaris.png')"></div>
+        <div class="back-name">Sable Lunaris</div>
+        <div class="back-alias">The Moon Singer</div>
+        <div class="back-divider"></div>
+        <div class="back-bio">Sua voz chega da lua e carrega a melancolia das marés. Canta para as almas perdidas que só encontram paz sob a luz do luar.</div>
+        <div class="back-tags">
+          <span class="back-tag">Music</span>
+          <span class="back-tag">Cover</span>
+          <span class="back-tag">ASMR</span>
+        </div>
+        <div class="back-socials">
+          <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="back-social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="back-social-link tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="back-debut">Debut: 2023</div>
+        <div class="back-bottom-ornament">✦ — TCB — ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V — THORN EVERBLOOM -->
+  <div class="tarot-scene reveal" id="scene-thorn" data-tags="nature live" onclick="flipCard(this)">
+    <div class="tarot-card">
+      <div class="tarot-face">
+        <div class="tarot-art" style="background-image:url('/static/talents/thorn-everbloom.png')"></div>
+        <div class="tarot-gradient"></div>
+        <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="10" y="10" width="260" height="400" rx="8" fill="none" stroke="#70c040" stroke-width=".5" stroke-opacity=".4"/>
+          <path d="M4 40 Q4 4 40 4" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 40 Q276 4 240 4" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 380 Q4 416 40 416" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 380 Q276 416 240 416" fill="none" stroke="#70c040" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M18 18 L28 18 L18 28 Z" fill="#70c040" fill-opacity=".3"/>
+          <path d="M262 18 L252 18 L262 28 Z" fill="#70c040" fill-opacity=".3"/>
+          <path d="M18 402 L28 402 L18 392 Z" fill="#70c040" fill-opacity=".3"/>
+          <path d="M262 402 L252 402 L262 392 Z" fill="#70c040" fill-opacity=".3"/>
+          <path d="M135 4 L140 12 L145 4" fill="#70c040" fill-opacity=".5"/>
+          <path d="M135 416 L140 408 L145 416" fill="#70c040" fill-opacity=".5"/>
+          <!-- Vine motifs -->
+          <path d="M4 100 Q14 90 14 80 Q14 70 24 60" fill="none" stroke="#70c040" stroke-width=".7" stroke-opacity=".3"/>
+          <path d="M276 100 Q266 90 266 80 Q266 70 256 60" fill="none" stroke="#70c040" stroke-width=".7" stroke-opacity=".3"/>
+          <path d="M4 320 Q14 330 14 340 Q14 350 24 360" fill="none" stroke="#70c040" stroke-width=".7" stroke-opacity=".3"/>
+          <path d="M276 320 Q266 330 266 340 Q266 350 256 360" fill="none" stroke="#70c040" stroke-width=".7" stroke-opacity=".3"/>
+        </svg>
+        <div class="tarot-numeral">✦ V ✦</div>
+        <div class="tarot-name-wrap">
+          <div class="tarot-char-name">Thorn Everbloom</div>
+          <div class="tarot-alias">The Garden Witch</div>
+          <span class="tarot-status status-live">● Live</span>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="back-top-ornament">✦ — V — ✦</div>
+        <div class="back-photo" style="background-image:url('/static/talents/thorn-everbloom.png')"></div>
+        <div class="back-name">Thorn Everbloom</div>
+        <div class="back-alias">The Garden Witch</div>
+        <div class="back-divider"></div>
+        <div class="back-bio">Guardiã de um jardim que nunca para de crescer. Suas flores são belas mas cada espinho carrega um veneno com memórias alheias.</div>
+        <div class="back-tags">
+          <span class="back-tag">Nature</span>
+          <span class="back-tag">Witchcraft</span>
+          <span class="back-tag">ASMR</span>
+        </div>
+        <div class="back-socials">
+          <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="back-social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="back-social-link tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="back-debut">Debut: 2024</div>
+        <div class="back-bottom-ornament">✦ — TCB — ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VI — VEX MIRRORBORN -->
+  <div class="tarot-scene reveal" id="scene-vex" data-tags="theater new" onclick="flipCard(this)">
+    <div class="tarot-card">
+      <div class="tarot-face">
+        <div class="tarot-art" style="background-image:url('/static/talents/vex-mirrorborn.png')"></div>
+        <div class="tarot-gradient"></div>
+        <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".7"/>
+          <rect x="10" y="10" width="260" height="400" rx="8" fill="none" stroke="#c090ff" stroke-width=".5" stroke-opacity=".4"/>
+          <path d="M4 40 Q4 4 40 4" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 40 Q276 4 240 4" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 380 Q4 416 40 416" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 380 Q276 416 240 416" fill="none" stroke="#c090ff" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M18 18 L28 18 L18 28 Z" fill="#c090ff" fill-opacity=".3"/>
+          <path d="M262 18 L252 18 L262 28 Z" fill="#c090ff" fill-opacity=".3"/>
+          <path d="M18 402 L28 402 L18 392 Z" fill="#c090ff" fill-opacity=".3"/>
+          <path d="M262 402 L252 402 L262 392 Z" fill="#c090ff" fill-opacity=".3"/>
+          <path d="M135 4 L140 12 L145 4" fill="#c090ff" fill-opacity=".5"/>
+          <path d="M135 416 L140 408 L145 416" fill="#c090ff" fill-opacity=".5"/>
+          <!-- Mirror fracture lines -->
+          <path d="M140 4 L120 20 M140 4 L155 18 M140 4 L160 30" stroke="#c090ff" stroke-width=".5" stroke-opacity=".2"/>
+        </svg>
+        <div class="tarot-numeral">✦ VI ✦</div>
+        <div class="tarot-name-wrap">
+          <div class="tarot-char-name">Vex Mirrorborn</div>
+          <div class="tarot-alias">The Silver Stage</div>
+          <span class="tarot-status status-new">★ New</span>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="back-top-ornament">✦ — VI — ✦</div>
+        <div class="back-photo" style="background-image:url('/static/talents/vex-mirrorborn.png')"></div>
+        <div class="back-name">Vex Mirrorborn</div>
+        <div class="back-alias">The Silver Stage</div>
+        <div class="back-divider"></div>
+        <div class="back-bio">Nascido de um espelho partido, existe em múltiplos reflexos. Cada performance revela uma faceta diferente — mas qual delas é o real?</div>
+        <div class="back-tags">
+          <span class="back-tag">Theater</span>
+          <span class="back-tag">Comedy</span>
+          <span class="back-tag">Roleplay</span>
+        </div>
+        <div class="back-socials">
+          <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="back-social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="back-social-link tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="back-debut">Debut: 2025</div>
+        <div class="back-bottom-ornament">✦ — TCB — ✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VII — JURAKOTO & JUJU -->
+  <div class="tarot-scene reveal" id="scene-jura" data-tags="science" onclick="flipCard(this)">
+    <div class="tarot-card">
+      <div class="tarot-face">
+        <div class="tarot-art" style="background-image:url('/static/talents/jurakoto-juju.png')"></div>
+        <div class="tarot-gradient"></div>
+        <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <!-- Split gold/red frame -->
+          <rect x="4" y="4" width="272" height="412" rx="10" fill="none" stroke="url(#splitGrad)" stroke-width="1.5" stroke-opacity=".8"/>
+          <rect x="10" y="10" width="260" height="400" rx="8" fill="none" stroke="url(#splitGrad2)" stroke-width=".5" stroke-opacity=".4"/>
+          <defs>
+            <linearGradient id="splitGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="50%" stop-color="#9060c0"/>
+              <stop offset="50%" stop-color="#d04040"/>
+            </linearGradient>
+            <linearGradient id="splitGrad2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="50%" stop-color="#9060c0"/>
+              <stop offset="50%" stop-color="#d04040"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 40 Q4 4 40 4" fill="none" stroke="#9060c0" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 40 Q276 4 240 4" fill="none" stroke="#d04040" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M4 380 Q4 416 40 416" fill="none" stroke="#9060c0" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M276 380 Q276 416 240 416" fill="none" stroke="#d04040" stroke-width="1.5" stroke-opacity=".5"/>
+          <path d="M18 18 L28 18 L18 28 Z" fill="#9060c0" fill-opacity=".4"/>
+          <path d="M262 18 L252 18 L262 28 Z" fill="#d04040" fill-opacity=".4"/>
+          <path d="M18 402 L28 402 L18 392 Z" fill="#9060c0" fill-opacity=".4"/>
+          <path d="M262 402 L252 402 L262 392 Z" fill="#d04040" fill-opacity=".4"/>
+          <!-- Center divider DNA hint -->
+          <line x1="140" y1="4" x2="140" y2="15" stroke="#d4af37" stroke-width="1" stroke-opacity=".6"/>
+          <path d="M135 4 L140 12 L145 4" fill="#d4af37" fill-opacity=".6"/>
+          <path d="M135 416 L140 408 L145 416" fill="#d4af37" fill-opacity=".6"/>
+        </svg>
+        <div class="tarot-numeral">✦ VII ✦</div>
+        <div class="tarot-name-wrap">
+          <div class="tarot-char-name">Jurakoto & Juju</div>
+          <div class="tarot-alias">The Mad Scientists</div>
+          <span class="tarot-status status-live">● Live</span>
+        </div>
+      </div>
+      <div class="tarot-back">
+        <div class="back-top-ornament">✦ — VII — ✦</div>
+        <div class="back-photo" style="background-image:url('/static/talents/jurakoto-juju.png')"></div>
+        <div class="back-name">Jurakoto & Juju</div>
+        <div class="back-alias">The Mad Scientists</div>
+        <div class="back-divider"></div>
+        <div class="back-bio">Um duo de cientistas loucos cujos experimentos cruzam as fronteiras entre ciência e magia. O que pode dar errado?</div>
+        <div class="back-tags">
+          <span class="back-tag">Science</span>
+          <span class="back-tag">Comedy</span>
+          <span class="back-tag">Duo</span>
+        </div>
+        <div class="back-socials">
+          <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="back-social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="back-social-link tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        <div class="back-debut">Debut: 2024</div>
+        <div class="back-bottom-ornament">✦ — TCB — ✦</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /cards-grid -->
+
+
+<!-- STAFF SPECIAL CARDS -->
+<section class="staff-section">
+  <div class="section-header">
+    <h2>The Architects</h2>
+    <p>As mentes por trás do Wonderland Amaldiçoado</p>
+    <div class="section-divider"><span>✦ ✦ ✦</span></div>
+  </div>
+
+  <div class="staff-grid">
+
+    <!-- VIROKXY — THE JOKER -->
+    <div class="tarot-scene staff-card reveal" id="scene-virokxy" onclick="flipCard(this)">
+      <div class="tarot-card">
+        <div class="tarot-face">
+          <div class="tarot-art" style="background-image:url('/static/talents/virokxy-joker.png')"></div>
+          <div class="tarot-gradient"></div>
+          <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="jokerGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d4af37"/>
+                <stop offset="50%" stop-color="#f0d060"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="274" height="414" rx="10" fill="none" stroke="url(#jokerGrad)" stroke-width="2" stroke-opacity=".9"/>
+            <rect x="8" y="8" width="264" height="404" rx="9" fill="none" stroke="#d4af37" stroke-width=".7" stroke-opacity=".5"/>
+            <rect x="12" y="12" width="256" height="396" rx="8" fill="none" stroke="#d4af37" stroke-width=".3" stroke-opacity=".3"/>
+            <!-- Elaborate corner scrollwork -->
+            <path d="M3 50 Q3 3 50 3" fill="none" stroke="url(#jokerGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M3 60 Q3 3 60 3" fill="none" stroke="#d4af37" stroke-width=".8" stroke-opacity=".4"/>
+            <path d="M3 70 Q3 3 70 3" fill="none" stroke="#d4af37" stroke-width=".4" stroke-opacity=".2"/>
+            <path d="M277 50 Q277 3 230 3" fill="none" stroke="url(#jokerGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M277 60 Q277 3 220 3" fill="none" stroke="#d4af37" stroke-width=".8" stroke-opacity=".4"/>
+            <path d="M3 370 Q3 417 50 417" fill="none" stroke="url(#jokerGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M3 360 Q3 417 60 417" fill="none" stroke="#d4af37" stroke-width=".8" stroke-opacity=".4"/>
+            <path d="M277 370 Q277 417 230 417" fill="none" stroke="url(#jokerGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M277 360 Q277 417 220 417" fill="none" stroke="#d4af37" stroke-width=".8" stroke-opacity=".4"/>
+            <!-- Center top/bottom diamonds -->
+            <polygon points="140,1 145,8 140,15 135,8" fill="#d4af37" fill-opacity=".7"/>
+            <polygon points="140,419 145,412 140,405 135,412" fill="#d4af37" fill-opacity=".7"/>
+            <!-- Suit symbols -->
+            <text x="20" y="35" font-family="serif" font-size="10" fill="#d4af37" fill-opacity=".5">♠</text>
+            <text x="250" y="35" font-family="serif" font-size="10" fill="#d4af37" fill-opacity=".5">♦</text>
+            <text x="20" y="400" font-family="serif" font-size="10" fill="#d4af37" fill-opacity=".5">♣</text>
+            <text x="250" y="400" font-family="serif" font-size="10" fill="#d4af37" fill-opacity=".5">♥</text>
+          </svg>
+          <div class="tarot-numeral" style="color:#f0d060;letter-spacing:6px;font-size:.75rem">— JOKER —</div>
+          <div class="tarot-name-wrap">
+            <div class="tarot-char-name" style="color:#f0d060;font-size:.8rem">Virokxy</div>
+            <div class="tarot-alias">The Founder · The Queen of Chaos</div>
+          </div>
+        </div>
+        <div class="tarot-back" style="background:#0a0800;border-color:var(--gold)">
+          <div class="back-top-ornament">♠ — JOKER — ♦</div>
+          <div class="back-photo" style="background-image:url('/static/talents/virokxy-joker.png');border-color:var(--gold);box-shadow:0 0 30px rgba(212,175,55,.4)"></div>
+          <div class="back-name" style="color:var(--gold-light);font-size:.8rem">Virokxy</div>
+          <div class="back-alias">Fundadora · The Cursed Bunnies</div>
+          <div class="back-divider"></div>
+          <div class="back-bio">A mente que deu origem ao Wonderland Amaldiçoado. Sua visão transformou o caos em arte e o impossível em realidade.</div>
+          <div class="back-tags">
+            <span class="back-tag" style="border-color:rgba(212,175,55,.4);color:var(--gold)">Founder</span>
+            <span class="back-tag" style="border-color:rgba(212,175,55,.4);color:var(--gold)">Director</span>
+            <span class="back-tag" style="border-color:rgba(212,175,55,.4);color:var(--gold)">Vision</span>
+          </div>
+          <div class="back-socials">
+            <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+          <div class="back-debut" style="color:var(--gold);opacity:.7">The Cursed Bunnies · Fundadora</div>
+          <div class="back-bottom-ornament">♣ — TCB — ♥</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DUQUESA — THE LOVERS -->
+    <div class="tarot-scene staff-card reveal" id="scene-duquesa" onclick="flipCard(this)">
+      <div class="tarot-card">
+        <div class="tarot-face">
+          <div class="tarot-art" style="background-image:url('/static/talents/duquesa-lovers.png')"></div>
+          <div class="tarot-gradient"></div>
+          <svg class="frame-svg" viewBox="0 0 280 420" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="loversGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c060c0"/>
+                <stop offset="50%" stop-color="#e0a0e0"/>
+                <stop offset="100%" stop-color="#8040a0"/>
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="274" height="414" rx="10" fill="none" stroke="url(#loversGrad)" stroke-width="2" stroke-opacity=".9"/>
+            <rect x="8" y="8" width="264" height="404" rx="9" fill="none" stroke="#c060c0" stroke-width=".7" stroke-opacity=".5"/>
+            <rect x="12" y="12" width="256" height="396" rx="8" fill="none" stroke="#c060c0" stroke-width=".3" stroke-opacity=".3"/>
+            <path d="M3 50 Q3 3 50 3" fill="none" stroke="url(#loversGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M3 60 Q3 3 60 3" fill="none" stroke="#c060c0" stroke-width=".8" stroke-opacity=".4"/>
+            <path d="M277 50 Q277 3 230 3" fill="none" stroke="url(#loversGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M277 60 Q277 3 220 3" fill="none" stroke="#c060c0" stroke-width=".8" stroke-opacity=".4"/>
+            <path d="M3 370 Q3 417 50 417" fill="none" stroke="url(#loversGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <path d="M277 370 Q277 417 230 417" fill="none" stroke="url(#loversGrad)" stroke-width="2" stroke-opacity=".7"/>
+            <!-- Heart motifs -->
+            <path d="M137 6 Q140 3 143 6 Q143 9 140 12 Q137 9 137 6 Z" fill="#c060c0" fill-opacity=".5"/>
+            <path d="M137 414 Q140 417 143 414 Q143 411 140 408 Q137 411 137 414 Z" fill="#c060c0" fill-opacity=".5"/>
+            <!-- Roses -->
+            <circle cx="18" cy="22" r="4" fill="none" stroke="#c060c0" stroke-width=".6" stroke-opacity=".3"/>
+            <circle cx="262" cy="22" r="4" fill="none" stroke="#c060c0" stroke-width=".6" stroke-opacity=".3"/>
+            <circle cx="18" cy="398" r="4" fill="none" stroke="#c060c0" stroke-width=".6" stroke-opacity=".3"/>
+            <circle cx="262" cy="398" r="4" fill="none" stroke="#c060c0" stroke-width=".6" stroke-opacity=".3"/>
+          </svg>
+          <div class="tarot-numeral" style="color:#e0a0e0;letter-spacing:4px">— VI : THE LOVERS —</div>
+          <div class="tarot-name-wrap">
+            <div class="tarot-char-name" style="color:#e0a0e0;font-size:.8rem">Duquesa</div>
+            <div class="tarot-alias">The COO · The Heart of TCB</div>
+          </div>
+        </div>
+        <div class="tarot-back" style="background:#0a0010;border-color:#8040a0">
+          <div class="back-top-ornament" style="color:#c060c0;border-color:rgba(192,96,192,.2)">♥ — THE LOVERS — ♥</div>
+          <div class="back-photo" style="background-image:url('/static/talents/duquesa-lovers.png');border-color:#8040a0;box-shadow:0 0 30px rgba(192,96,192,.3)"></div>
+          <div class="back-name" style="color:#e0a0e0;font-size:.8rem">Duquesa</div>
+          <div class="back-alias">COO · The Cursed Bunnies</div>
+          <div class="back-divider" style="background:linear-gradient(to right,transparent,rgba(192,96,192,.4),transparent)"></div>
+          <div class="back-bio">O coração que mantém o Wonderland pulsando. Sua dedicação transforma sonhos em realidade e caos em harmonia.</div>
+          <div class="back-tags">
+            <span class="back-tag" style="border-color:rgba(192,96,192,.4);color:#c060c0">COO</span>
+            <span class="back-tag" style="border-color:rgba(192,96,192,.4);color:#c060c0">Strategy</span>
+            <span class="back-tag" style="border-color:rgba(192,96,192,.4);color:#c060c0">Heart</span>
+          </div>
+          <div class="back-socials">
+            <a href="#" class="back-social-link xw" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="back-social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+          <div class="back-debut" style="color:#c060c0;opacity:.7">The Cursed Bunnies · COO</div>
+          <div class="back-bottom-ornament" style="color:#c060c0;border-color:rgba(192,96,192,.2)">♥ — TCB — ♥</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /staff-grid -->
+</section>
+
+<footer>
+  <p>✦ The Cursed Bunnies ✦ — Todos os direitos reservados ✦ 2024</p>
+</footer>
 
 <script>
-const vtubers={mora:{numeral:'ARCANA I',name:'Mora Nightshade',alias:'A Rainha Sem Cora\u00e7\u00e3o',emoji:'\ud83d\udc30',color:'#8b0000',ac:'#e87878',desc:'Emerge do Jardim da Rosa Negra com uma maldi\u00e7\u00e3o de flores murchas. Mescla terror genu\u00edno com humor autodepreciativo e ASMR sussurrado que faz o sangue gelar.',tags:['RPG','Horror','ASMR','Dark Fantasy','Survival Horror'],subs:'487K',debut:'Jan 2024',status:'Live',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-twitter',l:'Twitter',u:'#'}]},hex:{numeral:'ARCANA II',name:'Hex Dollmaker',alias:'A Costureira dos Sonhos',emoji:'\ud83e\udd87',color:'#4a0e78',ac:'#bf7fff',desc:'Costura fragmentos de sonhos roubados em bonecas de pano, transformando suas streams de Minecraft em teatro g\u00f3tico que hipnotiza.',tags:['Creative','Minecraft','Lore','Art Streams','Cozy Horror'],subs:'203K',debut:'Ago 2024',status:'New',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'}]},carver:{numeral:'ARCANA III',name:'Carver Grimwick',alias:'O Escultor de Pesadelos',emoji:'\ud83d\udd77\ufe0f',color:'#640050',ac:'#e06ad0',desc:'Sess\u00f5es ca\u00f3ticas de FPS com humor absurdo profundo e trabalho paralelo como produtor musical. O caos tem m\u00e9todo.',tags:['FPS','Chaotic','Musician','Competitive','Comedy'],subs:'321K',debut:'Mar 2024',status:'Live',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'}]},sable:{numeral:'ARCANA IV',name:'Sable Lunaris',alias:'A Cantora da Lua Negra',emoji:'\ud83c\udf19',color:'#001e3c',ac:'#80b0ff',desc:'Streams de visual novel que fazem o p\u00fablico chorar e aplaudir simultaneamente. Uma voz que ecoa entre mundos.',tags:['Karaoke','Visual Novel','Cute','Cottagecore Dark','Story'],subs:'156K',debut:'Out 2024',status:'New',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-twitter',l:'Twitter',u:'#'}]},thorn:{numeral:'ARCANA V',name:'Thorn Everbloom',alias:'A Jardineira do Caos',emoji:'\ud83c\udf39',color:'#143c00',ac:'#70c040',desc:'Cultiva rosas negras e ervas imposs\u00edveis. Atualmente em hiato devido a uma misteriosa "maldi\u00e7\u00e3o sazonal" que ningu\u00e9m consegue explicar.',tags:['Cozy','Nature','Art','Botanical ASMR','Calm'],subs:'89K',debut:'Mai 2024',status:'Hiato',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'},{i:'fa-twitter',l:'Twitter',u:'#'}]},vex:{numeral:'ARCANA VI',name:'Vex Mirrorborn',alias:'O Ator do Lado Sombrio',emoji:'\ud83c\udfad',color:'#320050',ac:'#c090ff',desc:'Um reflexo distorcido que mistura horror psicol\u00f3gico com humor negro. Cada stream \u00e9 uma pe\u00e7a de teatro sombria \u00fanica.',tags:['Roleplay','Debate','IRL','Psychology','Dark Comedy'],subs:'71K',debut:'Nov 2024',status:'New',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-twitch',l:'Twitch',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'#'}]},jurajuju:{numeral:'ARCANA VII \u00b7 DUO',name:'Jurakoto & Juju',alias:'Os Experimentos do Al\u00e9m-Espelho',emoji:'\ud83e\uddec',color:'#4a0e78',ac:'#d4af37',desc:'Duas irm\u00e3s trazidas do mundo real por um laborat\u00f3rio rogue, ligadas por uma frequ\u00eancia misteriosa. Juntas navegam entre dimens\u00f5es, ci\u00eancia sombria e la\u00e7os que resistem a qualquer experimento.',tags:['Duo','Dark Sci-Fi','Sisters','Deep Lore','Gameplay','Collabs'],subs:'\u2014',debut:'Gen 1 \u00b7 TCB',status:'Duo',socials:[{i:'fa-youtube',l:'YouTube',u:'#'},{i:'fa-tiktok',l:'TikTok',u:'https://www.tiktok.com/@jurakoto'}]}};
-
-function openModal(id){
-  const v=vtubers[id];if(!v)return;
-  document.getElementById('modalNumeral').textContent=v.numeral;
-  document.getElementById('modalName').textContent=v.name;
-  document.getElementById('modalAlias').textContent=v.alias;
-  document.getElementById('modalHeroEmoji').textContent=v.emoji;
-  document.getElementById('modalDesc').textContent=v.desc;
-  document.getElementById('modalHeroBg').style.background='linear-gradient(135deg,'+v.color+' 0%,rgba(10,0,20,.8) 100%)';
-  document.getElementById('modalStats').innerHTML='<div class="modal-stat"><span class="modal-stat-val">'+v.subs+'</span><span class="modal-stat-label">Inscritos</span></div><div class="modal-stat"><span class="modal-stat-val">'+v.debut+'</span><span class="modal-stat-label">Estreia</span></div><div class="modal-stat"><span class="modal-stat-val">'+v.status+'</span><span class="modal-stat-label">Status</span></div>';
-  document.getElementById('modalTags').innerHTML=v.tags.map(t=>'<span class="modal-tag" style="border-color:'+v.ac+'40;color:'+v.ac+'aa">'+t+'</span>').join('');
-  document.getElementById('modalSocials').innerHTML=v.socials.map(s=>'<a href="'+s.u+'" target="_blank" class="modal-social" style="border-color:'+v.ac+'40;color:'+v.ac+'aa"><i class="fab '+s.i+'"></i> '+s.l+'</a>').join('');
-  document.getElementById('vtuberModal').classList.add('active');
-  document.body.style.overflow='hidden';
-}
-function closeModalDirect(){document.getElementById('vtuberModal').classList.remove('active');document.body.style.overflow='';}
-function handleModalClick(e){if(e.target===document.getElementById('vtuberModal'))closeModalDirect();}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalDirect();});
-
-function filterCards(tag,btn){
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.tarot-wrap').forEach(card=>{
-    card.style.display=(tag==='all'||card.dataset.filter===tag)?'':'none';
-  });
+// ===== FLIP CARD =====
+function flipCard(scene) {
+  const card = scene.querySelector('.tarot-card');
+  card.classList.toggle('flipped');
 }
 
-// Flip ao clicar
-document.querySelectorAll('.tarot-wrap').forEach(card=>{
-  card.addEventListener('click',function(e){
-    if(e.target.closest('a'))return;
-    this.classList.toggle('flipped');
+// ===== FOIL SHINE EFFECT =====
+document.querySelectorAll('.tarot-scene').forEach(scene => {
+  scene.addEventListener('mousemove', e => {
+    const face = scene.querySelector('.tarot-face');
+    if (!face) return;
+    const rect = scene.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    face.style.setProperty('--mx', x + '%');
+    face.style.setProperty('--my', y + '%');
   });
 });
 
-// Foil holografico
-document.querySelectorAll('.tarot-wrap').forEach(wrap=>{
-  const foil=wrap.querySelector('.card-foil');
-  if(!foil)return;
-  wrap.addEventListener('mousemove',e=>{
-    const r=wrap.getBoundingClientRect();
-    foil.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
-    foil.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+// ===== FILTERS =====
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('#talent-grid .tarot-scene');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach(card => {
+      if (filter === 'all') {
+        card.classList.remove('hidden');
+      } else {
+        const tags = card.dataset.tags || '';
+        if (tags.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      }
+    });
   });
 });
 
-// Click no card para abrir modal (duplo clique ou botao especial)
-document.querySelectorAll('.tarot-wrap').forEach(wrap=>{
-  wrap.addEventListener('dblclick',function(){
-    const id=this.id.replace('card-','');
-    closeModalDirect();
-    setTimeout(()=>openModal(id),50);
+// ===== REVEAL ON SCROLL =====
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
   });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  document.querySelector('.nav').style.borderBottomColor =
+    window.scrollY > 40 ? 'rgba(212,175,55,.35)' : 'rgba(212,175,55,.2)';
 });
-
-// Reveal
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*.08)+'s';obs.observe(el);});
-
-window.addEventListener('scroll',()=>{document.querySelector('.nav').style.background=window.scrollY>40?'rgba(10,0,16,.99)':'rgba(10,0,16,.96)';});
 </script>
 </body>
 </html>`)
