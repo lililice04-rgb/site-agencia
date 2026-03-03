@@ -1962,56 +1962,61 @@ app.get('/', (c) => {
   <div class="staff-owners">
     <div class="staff-owners-title reveal">
       <i class="fas fa-crown" style="color:var(--gold);"></i>
-      Fundadoras &amp; Donas
+      Fundação &amp; Liderança
     </div>
     <div class="owners-grid">
 
+      <!-- VIRØ-KXY -->
       <div class="owner-card reveal">
-        <div class="owner-avatar">
-          👑
+        <div class="owner-avatar" style="background:linear-gradient(135deg,rgba(139,0,0,0.5),rgba(20,20,20,0.8));font-size:2.8rem;letter-spacing:-4px;">
+          🤖🩸
           <span class="owner-crown">♛</span>
         </div>
         <div class="owner-body">
-          <div class="owner-role"><span class="owner-role-dot"></span>CEO &amp; Fundadora</div>
-          <div class="owner-name">Vesper Blackwood</div>
-          <div class="owner-handle">@VesperTCB</div>
+          <div class="owner-role"><span class="owner-role-dot"></span>Fundadora &amp; CEO</div>
+          <div class="owner-name" style="font-size:1.15rem;letter-spacing:0.05em;">VIRØ-KXY</div>
+          <div class="owner-handle">@virokzynha</div>
           <p class="owner-desc">
-            A visionária que sonhou com o Wonderland e o transformou em realidade. Gerencia toda a estratégia da agência, cuida do bem-estar dos talentos e mantém a visão artística da TCB intacta — com muito chá preto e pouco sono.
+            Não entrou no Wonderland — ela o <em>compilou</em>. VIRØ-KXY é o sistema operacional da TCB: parte código, parte sangue, inteiramente imparável. Enquanto o mundo dorme, ela está debugando a realidade e reescrevendo as regras do jogo VTuber com uma frieza que faz flores murcharem e timelines tremerem.
+            Criadora da maldição. Arquiteta do caos. A razão de tudo isso existir.
           </p>
           <div class="owner-skills">
-            <span class="skill-tag">Gestão</span>
-            <span class="skill-tag">Visão Criativa</span>
-            <span class="skill-tag">Talent Care</span>
+            <span class="skill-tag">Fundadora</span>
             <span class="skill-tag">Estratégia</span>
+            <span class="skill-tag">Visão Criativa</span>
+            <span class="skill-tag">VTuber</span>
+            <span class="skill-tag">Talent Care</span>
           </div>
           <div class="owner-socials">
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+            <a href="https://www.tiktok.com/@virokzynha" target="_blank" class="social-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.twitch.tv/viroxynha" target="_blank" class="social-btn" title="Twitch"><i class="fab fa-twitch"></i></a>
           </div>
         </div>
       </div>
 
+      <!-- DUQUESA -->
       <div class="owner-card reveal reveal-delay-2">
-        <div class="owner-avatar">
-          🌙
+        <div class="owner-avatar" style="background:linear-gradient(135deg,rgba(74,14,120,0.5),rgba(20,20,20,0.8));">
+          🐱
           <span class="owner-crown">♛</span>
         </div>
         <div class="owner-body">
-          <div class="owner-role"><span class="owner-role-dot"></span>COO &amp; Co-Fundadora</div>
-          <div class="owner-name">Nyx Ravenmoor</div>
-          <div class="owner-handle">@NyxTCB</div>
+          <div class="owner-role"><span class="owner-role-dot"></span>Co-Fundadora &amp; Duquesa</div>
+          <div class="owner-name">Duquesa</div>
+          <div class="owner-handle">VTuber • Comissões Abertas</div>
           <p class="owner-desc">
-            A engrenagem que faz a máquina girar. Responsável pelas operações do dia a dia, contratos, parcerias e pelos planos mais loucos que a TCB já colocou em prática. Se tem um evento happening, é obra da Nyx.
+            Chegou ao Wonderland de mansinho — como todo gato faz. A Duquesa não precisa de barulho para ocupar espaço: sua presença é a elegância silenciosa que equilibra o caos da agência. VTuber com alma de artista, ela vive entre comissões, sonhos e o fio invisível que mantém tudo costurado.
+            Quando a TCB precisa de coração, é ela quem aparece.
           </p>
           <div class="owner-skills">
-            <span class="skill-tag">Operações</span>
-            <span class="skill-tag">Parcerias</span>
-            <span class="skill-tag">Eventos</span>
-            <span class="skill-tag">Contratos</span>
+            <span class="skill-tag">Co-Fundadora</span>
+            <span class="skill-tag">VTuber</span>
+            <span class="skill-tag">Arte</span>
+            <span class="skill-tag">Comissões</span>
+            <span class="skill-tag">Criativa</span>
           </div>
           <div class="owner-socials">
-            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+            <span style="font-size:0.7rem;color:rgba(245,240,232,0.3);letter-spacing:0.1em;font-style:italic;">redes em breve ✦</span>
           </div>
         </div>
       </div>
@@ -2019,174 +2024,73 @@ app.get('/', (c) => {
     </div>
   </div>
 
-  <!-- TEAM DEPARTMENTS -->
+  <!-- TEAM -->
   <div class="staff-team">
 
-    <!-- Produção & Tech -->
-    <div class="team-dept reveal">
-      <div class="dept-title">
-        <span class="dept-icon"><i class="fas fa-cog"></i></span>
-        Produção &amp; Tecnologia
-      </div>
-      <div class="team-row">
-        <div class="staff-card">
-          <div class="staff-avatar-sm">⚙️</div>
-          <div class="staff-info">
-            <div class="staff-name">Orin Ashveil</div>
-            <div class="staff-role-tag">Diretor de Produção</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">💻</div>
-          <div class="staff-info">
-            <div class="staff-name">Lyra Codevane</div>
-            <div class="staff-role-tag">Engenheira de Stream</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">🎬</div>
-          <div class="staff-info">
-            <div class="staff-name">Dusk Reel</div>
-            <div class="staff-role-tag">Editor de Vídeo</div>
-            <div class="staff-status status-busy"><span class="status-dot"></span>Editando</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">🔊</div>
-          <div class="staff-info">
-            <div class="staff-name">Echos Null</div>
-            <div class="staff-role-tag">Engenheiro de Áudio</div>
-            <div class="staff-status status-away"><span class="status-dot"></span>Away</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Arte & Design -->
-    <div class="team-dept reveal">
-      <div class="dept-title">
-        <span class="dept-icon"><i class="fas fa-palette"></i></span>
-        Arte &amp; Design
-      </div>
-      <div class="team-row">
-        <div class="staff-card">
-          <div class="staff-avatar-sm">🎨</div>
-          <div class="staff-info">
-            <div class="staff-name">Crimson Sketch</div>
-            <div class="staff-role-tag">Diretora de Arte</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">✏️</div>
-          <div class="staff-info">
-            <div class="staff-name">Wren Inkblot</div>
-            <div class="staff-role-tag">Illustradora de Modelos</div>
-            <div class="staff-status status-busy"><span class="status-dot"></span>Desenhando</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">🌙</div>
-          <div class="staff-info">
-            <div class="staff-name">Mori Graphix</div>
-            <div class="staff-role-tag">Designer Gráfico</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">🖥️</div>
-          <div class="staff-info">
-            <div class="staff-name">Pixel Grave</div>
-            <div class="staff-role-tag">Rigger 2D / Live2D</div>
-            <div class="staff-status status-busy"><span class="status-dot"></span>Rigging</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Comunidade & Social -->
-    <div class="team-dept reveal">
-      <div class="dept-title">
-        <span class="dept-icon"><i class="fas fa-users"></i></span>
-        Comunidade &amp; Social Media
-      </div>
-      <div class="team-row">
-        <div class="staff-card">
-          <div class="staff-avatar-sm">💬</div>
-          <div class="staff-info">
-            <div class="staff-name">Ember Wildfire</div>
-            <div class="staff-role-tag">Community Manager</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">📱</div>
-          <div class="staff-info">
-            <div class="staff-name">Zara Voidpost</div>
-            <div class="staff-role-tag">Social Media Manager</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Postando</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">🛡️</div>
-          <div class="staff-info">
-            <div class="staff-name">Rune Moderaux</div>
-            <div class="staff-role-tag">Head Moderador</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
-          </div>
-        </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">📝</div>
-          <div class="staff-info">
-            <div class="staff-name">Lore Keeper Ash</div>
-            <div class="staff-role-tag">Escritor de Lore</div>
-            <div class="staff-status status-away"><span class="status-dot"></span>Escrevendo</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ADM & Suporte -->
+    <!-- ADM Geral -->
     <div class="team-dept reveal">
       <div class="dept-title">
         <span class="dept-icon"><i class="fas fa-briefcase"></i></span>
-        Administração &amp; Suporte
+        Administração Geral
       </div>
       <div class="team-row">
-        <div class="staff-card">
-          <div class="staff-avatar-sm">📋</div>
+
+        <!-- HUZK -->
+        <div class="staff-card" style="border-color:rgba(212,175,55,0.15);padding:1.8rem;">
+          <div class="staff-avatar-sm" style="width:58px;height:58px;font-size:2rem;">🐺</div>
           <div class="staff-info">
-            <div class="staff-name">Vale Ironquill</div>
-            <div class="staff-role-tag">Talent Manager</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+            <div class="staff-name" style="font-size:0.9rem;">Huzk</div>
+            <div class="staff-role-tag">ADM Geral • VTuber / PNGtuber • Designer</div>
+            <div style="display:flex;gap:0.5rem;margin-top:0.6rem;flex-wrap:wrap;">
+              <a href="https://x.com/eohuzk" target="_blank" class="social-btn" style="width:26px;height:26px;font-size:0.7rem;" title="Twitter/X"><i class="fab fa-twitter"></i></a>
+              <a href="https://www.youtube.com/@eohuskytv" target="_blank" class="social-btn" style="width:26px;height:26px;font-size:0.7rem;" title="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="https://www.tiktok.com/@eohuzk" target="_blank" class="social-btn" style="width:26px;height:26px;font-size:0.7rem;" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            </div>
           </div>
         </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">💰</div>
+
+      </div>
+    </div>
+
+    <!-- Staff Geral -->
+    <div class="team-dept reveal">
+      <div class="dept-title">
+        <span class="dept-icon"><i class="fas fa-users"></i></span>
+        Staff
+      </div>
+      <div class="team-row">
+
+        <!-- FIVEZIN -->
+        <div class="staff-card" style="border-color:rgba(212,175,55,0.15);padding:1.8rem;">
+          <div class="staff-avatar-sm" style="width:58px;height:58px;font-size:2rem;">🎮</div>
           <div class="staff-info">
-            <div class="staff-name">Coins Darkledger</div>
-            <div class="staff-role-tag">Financeiro</div>
-            <div class="staff-status status-away"><span class="status-dot"></span>Away</div>
+            <div class="staff-name" style="font-size:0.9rem;">Fivezin</div>
+            <div class="staff-role-tag">Staff Geral</div>
+            <div style="display:flex;gap:0.5rem;margin-top:0.6rem;">
+              <a href="https://www.youtube.com/@Fiveziin" target="_blank" class="social-btn" style="width:26px;height:26px;font-size:0.7rem;" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
           </div>
         </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">🤝</div>
+
+        <!-- SLOT ABERTO -->
+        <div class="staff-card" style="border-color:rgba(212,175,55,0.06);opacity:0.5;">
+          <div class="staff-avatar-sm" style="width:58px;height:58px;font-size:1.5rem;opacity:0.3;">?</div>
           <div class="staff-info">
-            <div class="staff-name">Pact Holloway</div>
-            <div class="staff-role-tag">Parcerias &amp; Sponsors</div>
-            <div class="staff-status status-busy"><span class="status-dot"></span>Em reunião</div>
+            <div class="staff-name" style="color:rgba(245,240,232,0.2);">Vaga Aberta</div>
+            <div class="staff-role-tag" style="color:rgba(245,240,232,0.15);">Staff Geral</div>
+            <div class="staff-status status-away" style="margin-top:0.5rem;"><span class="status-dot"></span>Em breve</div>
           </div>
         </div>
-        <div class="staff-card">
-          <div class="staff-avatar-sm">📦</div>
+
+        <div class="staff-card" style="border-color:rgba(212,175,55,0.06);opacity:0.5;">
+          <div class="staff-avatar-sm" style="width:58px;height:58px;font-size:1.5rem;opacity:0.3;">?</div>
           <div class="staff-info">
-            <div class="staff-name">Merch Thornback</div>
-            <div class="staff-role-tag">Coord. de Merch</div>
-            <div class="staff-status status-online"><span class="status-dot"></span>Online</div>
+            <div class="staff-name" style="color:rgba(245,240,232,0.2);">Vaga Aberta</div>
+            <div class="staff-role-tag" style="color:rgba(245,240,232,0.15);">Staff Geral</div>
+            <div class="staff-status status-away" style="margin-top:0.5rem;"><span class="status-dot"></span>Em breve</div>
           </div>
         </div>
+
       </div>
     </div>
 
