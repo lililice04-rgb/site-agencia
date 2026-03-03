@@ -868,38 +868,39 @@ app.get('/', (c) => {
       opacity: 0; transition: opacity 0.4s;
     }
     .duo-card:hover::before { opacity: 1; }
-    /* Área de arte do duo — mesmo padrão do vtuber-art */
+    /* Área de arte do duo — banner panorâmico */
     .duo-art {
       width: 100%;
-      aspect-ratio: 3/4;
+      aspect-ratio: 16/9;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(74,14,120,0.5) 0%, rgba(155,27,110,0.3) 50%, rgba(10,0,20,0.9) 100%);
+      background: #1a0030;
     }
     .duo-art::after {
       content: '';
       position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 50% 40%, rgba(155,27,110,0.2) 0%, transparent 70%);
+      background: linear-gradient(to bottom, transparent 55%, rgba(10,0,20,0.85) 100%);
       pointer-events: none;
+      z-index: 2;
     }
-    /* Foto de perfil circular dentro da área */
+    /* Imagem panorâmica preenchendo o card */
     .duo-profile-img {
-      width: 72%;
-      aspect-ratio: 1;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid rgba(212,175,55,0.55);
-      box-shadow: 0 0 35px rgba(155,27,110,0.65), 0 0 70px rgba(74,14,120,0.35);
-      position: relative; z-index: 2;
-      transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+      object-position: center top;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      filter: brightness(0.95);
     }
     .duo-card:hover .duo-profile-img {
-      transform: scale(1.07) translateY(-6px);
-      box-shadow: 0 0 55px rgba(155,27,110,0.95), 0 0 100px rgba(74,14,120,0.55), 0 0 25px rgba(212,175,55,0.35);
-      border-color: rgba(212,175,55,0.9);
+      transform: scale(1.04);
+      filter: brightness(1.05) drop-shadow(0 0 20px rgba(155,27,110,0.4));
     }
     /* Badge DUO centralizado */
     .duo-badge-duo {
@@ -1873,25 +1874,17 @@ app.get('/', (c) => {
 
       <!-- ===== CARD DUPLO: JURAKOTO & JUJU ===== -->
       <div class="duo-card reveal" onclick="openModal('jurajuju')">
-        <!-- Área de arte — mesmo formato que .vtuber-art -->
         <div class="duo-art">
-          <!-- Fundo radial decorativo -->
-          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(155,27,110,0.25) 0%,rgba(74,14,120,0.15) 50%,transparent 80%);z-index:1;pointer-events:none;"></div>
-          <!-- Partículas decorativas -->
-          <div class="duo-particles" style="position:absolute;inset:0;z-index:1;">
-            <span style="top:12%;left:14%;width:5px;height:5px;background:rgba(212,175,55,0.7);box-shadow:0 0 8px rgba(212,175,55,0.9);animation-delay:0s;"></span>
-            <span style="top:20%;right:16%;width:3px;height:3px;background:rgba(155,27,110,0.9);box-shadow:0 0 6px rgba(155,27,110,1);animation-delay:1s;"></span>
-            <span style="bottom:25%;left:10%;width:4px;height:4px;background:rgba(212,175,55,0.6);box-shadow:0 0 7px rgba(212,175,55,0.8);animation-delay:2s;"></span>
-            <span style="top:60%;right:12%;width:4px;height:4px;background:rgba(155,27,110,0.7);box-shadow:0 0 8px rgba(155,27,110,0.9);animation-delay:0.5s;"></span>
-            <span style="top:35%;left:8%;width:3px;height:3px;background:rgba(255,200,220,0.5);box-shadow:0 0 5px rgba(255,180,210,0.7);animation-delay:1.5s;"></span>
-          </div>
-          <!-- Foto de perfil circular -->
-          <img src="/static/jurajuju-profile.png" alt="Jurakoto & Juju"
+          <!-- Imagem panorâmica dos dois -->
+          <img src="/static/jurajuju-full.png" alt="Jurakoto & Juju"
             class="duo-profile-img"
             loading="eager"
           />
-          <!-- Badge no rodapé da arte -->
-          <span class="duo-badge-duo">✦ Duo • Gen 1</span>
+          <!-- Nomes em overlay no canto inferior -->
+          <span style="position:absolute;bottom:0.9rem;left:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Juju</span>
+          <span style="position:absolute;bottom:0.9rem;right:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Jurakoto</span>
+          <!-- Badge Duo centralizado no topo -->
+          <span class="duo-badge-duo" style="bottom:auto;top:0.8rem;">✦ Duo • Gen 1</span>
         </div>
         <!-- Informações -->
         <div class="duo-info">
@@ -2061,14 +2054,10 @@ app.get('/', (c) => {
       <!-- Card duo no painel todos -->
       <div class="duo-card reveal" onclick="openModal('jurajuju')">
         <div class="duo-art">
-          <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(155,27,110,0.25),rgba(74,14,120,0.15) 50%,transparent 80%);z-index:1;pointer-events:none;"></div>
-          <div class="duo-particles" style="position:absolute;inset:0;z-index:1;">
-            <span style="top:12%;left:14%;width:5px;height:5px;background:rgba(212,175,55,0.7);box-shadow:0 0 8px rgba(212,175,55,0.9);animation-delay:0s;"></span>
-            <span style="top:20%;right:16%;width:3px;height:3px;background:rgba(155,27,110,0.9);box-shadow:0 0 6px rgba(155,27,110,1);animation-delay:1s;"></span>
-            <span style="bottom:25%;left:10%;width:4px;height:4px;background:rgba(212,175,55,0.6);box-shadow:0 0 7px rgba(212,175,55,0.8);animation-delay:2s;"></span>
-          </div>
-          <img src="/static/jurajuju-profile.png" alt="Jurakoto & Juju" class="duo-profile-img" loading="eager" />
-          <span class="duo-badge-duo">✦ Duo • Gen 1</span>
+          <img src="/static/jurajuju-full.png" alt="Jurakoto & Juju" class="duo-profile-img" loading="eager" />
+          <span style="position:absolute;bottom:0.9rem;left:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Juju</span>
+          <span style="position:absolute;bottom:0.9rem;right:1rem;z-index:6;font-family:'Josefin Sans',sans-serif;font-size:0.6rem;letter-spacing:0.18em;color:rgba(245,240,232,0.75);text-transform:uppercase;text-shadow:0 0 8px rgba(0,0,0,0.9);">Jurakoto</span>
+          <span class="duo-badge-duo" style="bottom:auto;top:0.8rem;">✦ Duo • Gen 1</span>
         </div>
         <div class="duo-info">
           <div class="duo-title-row">
